@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useResources, useSource } from "../session";
 import { byDateDesc, formatDate, isLab, toResult, type ResultVM } from "../fhir/mappers";
-import { Card, ListCard, LoadingRows, Note, Page, QueryState, Row, SectionLabel, StatusChip } from "../components/ui";
+import { Card, ListCard, LoadingRows, Note, Page, QueryState, Row, SectionTitle, StatusChip } from "../components/ui";
 import TrendChart from "../components/TrendChart";
 
 const QUERY = "category=laboratory&_sort=-date&_count=100";
@@ -33,8 +33,8 @@ export function Results() {
             groups.set(key, [...(groups.get(key) ?? []), r]);
           }
           return [...groups.entries()].map(([g, rows]) => (
-            <Stack key={g} spacing={1}>
-              <SectionLabel>{g}</SectionLabel>
+            <Stack key={g} spacing={2}>
+              <SectionTitle>{g}</SectionTitle>
               <ListCard label={g}>
                 {rows.map((r) => (
                   <Row key={r.id} title={r.name} subtitle={r.display} trailing={r.flag ? <StatusChip tone={r.tone} label={r.flag} /> : undefined} onClick={() => navigate(`/health/results/${encodeURIComponent(r.code)}`)} />

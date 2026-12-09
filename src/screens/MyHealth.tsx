@@ -10,7 +10,7 @@ import Download from "@mui/icons-material/Download";
 import { useNavigate } from "react-router-dom";
 import { useResources, useSource, usePatient } from "../session";
 import { byDateDesc, isImaging, isLab, patientName, toAllergy, toCondition, toDocument, toImaging, toImmunization, toMedicationStatement, toResult } from "../fhir/mappers";
-import { Card, Page, Row, StatusChip } from "../components/ui";
+import { Card, Page, Row, SectionTitle, StatusChip } from "../components/ui";
 
 export function exportSummary() {
   window.print();
@@ -82,7 +82,7 @@ export default function MyHealth() {
           </Card>
         </Grid>
       </Grid>
-      <Typography variant="h4" component="h2" sx={{ pt: 1 }}>All records</Typography>
+      <SectionTitle>All records</SectionTitle>
       <Card sx={{ p: 0.5 }}>
         <List disablePadding>
           {records.map((rec) => <Row key={rec.to} icon={rec.icon} iconTone="accent" title={rec.title} subtitle={rec.sub} onClick={() => navigate(`/health/${rec.to}`)} />)}
