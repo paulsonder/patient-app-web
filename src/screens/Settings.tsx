@@ -1,13 +1,9 @@
 import { Avatar, Box, List, ListItemButton, Stack, Typography } from "@mui/material";
+import { Group, Info, Language, LocalHospital, Logout } from "../components/icons";
 import { useTheme } from "@mui/material/styles";
-import LocalHospital from "@mui/icons-material/LocalHospital";
-import Language from "@mui/icons-material/Language";
-import Info from "@mui/icons-material/Info";
-import Logout from "@mui/icons-material/Logout";
 import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePatient, usePatients, useSession, useSource } from "../session";
-import Group from "@mui/icons-material/Group";
 import { initials, patientName } from "../fhir/mappers";
 import { Page, Row, SectionLabel } from "../components/ui";
 

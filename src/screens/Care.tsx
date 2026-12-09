@@ -1,13 +1,7 @@
 import { Button, Grid2 as Grid, Skeleton, Stack, Typography, useMediaQuery } from "@mui/material";
+import { Autorenew, CalendarMonth, CreditCard, Info, Medication, Person, Place } from "../components/icons";
 import { useTheme } from "@mui/material/styles";
-import CalendarMonth from "@mui/icons-material/CalendarMonth";
-import Medication from "@mui/icons-material/Medication";
-import { ReferralIcon as Send } from "../components/navIcons";
-import CreditCard from "@mui/icons-material/CreditCard";
-import Person from "@mui/icons-material/Person";
-import Place from "@mui/icons-material/Place";
-import Info from "@mui/icons-material/Info";
-import Autorenew from "@mui/icons-material/Autorenew";
+import { Referral as Send } from "../components/icons";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { usePatient, useResources, useSource, useSupports } from "../session";
 import { patientName, toAppointment, toPrescription, toReferral, type AppointmentVM, type ReferralVM } from "../fhir/mappers";

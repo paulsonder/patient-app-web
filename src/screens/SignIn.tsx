@@ -1,10 +1,7 @@
 import { useState } from "react";
+import { ChevronRight, Favorite, LocalHospital, Search } from "../components/icons";
 import { Alert, Box, Button, List, ListItemButton, Paper, Stack, TextField, InputAdornment, Typography } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
-import Favorite from "@mui/icons-material/Favorite";
-import LocalHospital from "@mui/icons-material/LocalHospital";
-import Search from "@mui/icons-material/Search";
-import ChevronRight from "@mui/icons-material/ChevronRight";
 import { useNavigate } from "react-router-dom";
 import { appName, providers } from "../config";
 import { resumeSession, startLaunch } from "../fhir/source";

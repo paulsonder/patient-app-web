@@ -1,10 +1,7 @@
 import { useState } from "react";
+import { CheckCircle, ChevronRight, ExpandMore, Settings } from "./icons";
 import { Avatar, Box, ButtonBase, Dialog, Divider, Drawer, List, ListItemButton, Skeleton, Stack, Typography, useMediaQuery } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
-import ExpandMore from "@mui/icons-material/ExpandMore";
-import CheckCircle from "@mui/icons-material/CheckCircle";
-import Settings from "@mui/icons-material/Settings";
-import ChevronRight from "@mui/icons-material/ChevronRight";
 import { useLocation, useNavigate } from "react-router-dom";
 import { usePatients, useSession, useSource } from "../session";
 import { initials } from "../fhir/mappers";

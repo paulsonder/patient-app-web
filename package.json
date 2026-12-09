@@ -13,13 +13,13 @@
     "typecheck": "tsc -b",
     "export:fhir": "tsx scripts/export-fhir.ts",
     "validate:fhir": "python3 scripts/validate_fhir.py fhir/demo",
-    "design-system": "tsx scripts/design-system.ts"
+    "design-system": "tsx scripts/design-system.ts",
+    "icons": "tsx scripts/build-icons.ts"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@fontsource/noto-sans": "^5.3.1",
-    "@mui/icons-material": "^6.5.0",
     "@mui/material": "^6.5.0",
     "@tanstack/react-query": "^5.108.7",
     "fhirclient": "^3.0.2",
@@ -28,14 +28,15 @@
     "react-router-dom": "^6.30.6"
   },
   "devDependencies": {
+    "@material-symbols/svg-400": "^0.50.0",
     "@types/fhir": "^0.0.44",
     "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^4.7.0",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vite": "^5.4.21",
-    "vitest": "^2.1.9",
-    "tsx": "^4.23.15"
+    "vitest": "^2.1.9"
   },
   "engines": {
     "node": ">=20"

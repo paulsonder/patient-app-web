@@ -1,14 +1,7 @@
 import { Button, Chip, Stack, Typography } from "@mui/material";
-import Warning from "@mui/icons-material/Warning";
-import Assignment from "@mui/icons-material/Assignment";
-import Medication from "@mui/icons-material/Medication";
-import Vaccines from "@mui/icons-material/Vaccines";
-import Image from "@mui/icons-material/Image";
-import Description from "@mui/icons-material/Description";
+import { Assignment, Autorenew, Description, Image, Medication, Person, Vaccines, Warning } from "../components/icons";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import Autorenew from "@mui/icons-material/Autorenew";
-import Person from "@mui/icons-material/Person";
 import { useTheme } from "@mui/material/styles";
 import { useResources, useSource } from "../session";
 import { byDateDesc, isImaging, sameDrug, toAllergy, toCondition, toDocument, toImaging, toImmunization, toMedicationStatement, toPrescription } from "../fhir/mappers";

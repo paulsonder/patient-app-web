@@ -8,7 +8,7 @@ and records. The app knows nothing about the system behind the server; Ozone HIS
 
 - Web first (responsive, phone and desktop), Android later
 - Browser-only: a static build with no backend, so it can be hosted anywhere
-- NHS colour scheme on Material 3 colour roles, Noto Sans type
+- Material 3 colour roles and type scale, Noto Sans type
 - Includes an offline **demo provider** with a synthetic patient
 
 ## Quick start
@@ -140,9 +140,9 @@ Designs live in Figma (file "App"; the current screens are on the page "Version 
 Colour roles in `src/theme/tokens.ts` mirror the Figma "Theme" variable collection; keep the two in sync.
 
 **Design system page:** [`public/design-system.html`](public/design-system.html), live at
-[/design-system.html](https://patient-app-web.vercel.app/design-system.html). It covers colour roles
-(NHS), the type scale, shape and spacing, components and icons. It is generated from
-`src/theme/tokens.ts` and `src/theme/icons.ts` by `npm run design-system`, which also runs on every
+[/design-system.html](https://patient-app-web.vercel.app/design-system.html). It covers colour roles,
+the type scale, shape and spacing, components and icons. It is generated from
+`src/theme/tokens.ts` and `src/theme/symbols.ts` by `npm run design-system`, which also runs on every
 build, so it can't drift from the app. Don't edit the HTML by hand.
 
 ## Privacy and safety

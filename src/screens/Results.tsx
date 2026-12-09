@@ -1,6 +1,6 @@
 import { Box, Chip, Stack, Typography } from "@mui/material";
+import { Science } from "../components/icons";
 import { useTheme } from "@mui/material/styles";
-import Science from "@mui/icons-material/Science";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useResources, useSource } from "../session";
