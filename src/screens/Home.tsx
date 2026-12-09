@@ -8,13 +8,12 @@ import Warning from "@mui/icons-material/Warning";
 import Assignment from "@mui/icons-material/Assignment";
 import Medication from "@mui/icons-material/Medication";
 import Vaccines from "@mui/icons-material/Vaccines";
-import ChevronRight from "@mui/icons-material/ChevronRight";
 import Description from "@mui/icons-material/Description";
 import Download from "@mui/icons-material/Download";
 import { useNavigate } from "react-router-dom";
 import { useSource, usePatient, useResources } from "../session";
 import { patientName, toAllergy, toAppointment, toCondition, toDocument, toImmunization, toMedicationStatement, toResult, isLab, byDateDesc, type AppointmentVM, type ResultVM } from "../fhir/mappers";
-import { Card, IconBubble, StatusChip } from "../components/ui";
+import { Card, IconBubble, Row, StatusChip } from "../components/ui";
 import PatientSwitcher, { useViewingSelf } from "../components/PatientSwitcher";
 
 function greeting() {
@@ -147,21 +146,13 @@ function DesktopHome({ d }: { d: HomeData }) {
         <Stack spacing={3} sx={{ width: 420, flexShrink: 0 }}>
           <Card title="My health summary" sx={{ p: 2.5 }}>
             {d.summary.map((s) => (
-              <ButtonBase key={s.label} className="list-row" onClick={() => navigate(s.to)} sx={{ width: "100%", textAlign: "left", gap: 2, py: 1.25, "--divider-inset": "56px" }}>
-                <IconBubble icon={s.icon} />
-                <Box sx={{ flex: 1 }}>
-                  <Typography>{s.label}</Typography>
-                  <Typography variant="body2" color="text.secondary">{s.ok ? s.sub : "not shared"}</Typography>
-                </Box>
-                <Typography variant="h2" component="span">{s.ok ? s.n ?? "–" : "–"}</Typography>
-                {s.alert && <StatusChip tone="error" label="!" />}
-                <ChevronRight sx={{ color: "text.secondary" }} />
-              </ButtonBase>
+              <Row key={s.label} icon={s.icon} title={s.label} subtitle={s.ok ? s.sub : "not shared"} onClick={() => navigate(s.to)}
+                trailing={<Stack direction="row" spacing={1} alignItems="center"><Typography variant="h2" component="span">{s.ok ? s.n ?? "–" : "–"}</Typography>{s.alert && <StatusChip tone="error" label="!" />}</Stack>} />
             ))}
           </Card>
           <Card title="Recent documents" sx={{ p: 2.5 }}>
             {d.docs.isPending ? <Skeleton height={120} /> : d.recentDocs.length ? d.recentDocs.map((doc) => (
-              <Stack key={doc.id} className="list-row" direction="row" spacing={2} alignItems="center" sx={{ py: 1.25, "--divider-inset": "40px" }}>
+              <Stack key={doc.id} className="list-row" direction="row" spacing={2} alignItems="center" sx={{ py: 1.25, px: 2, "--divider-inset": "56px" }}>
                 <Description sx={{ color: "text.secondary" }} />
                 <Box sx={{ flex: 1 }}>
                   <Typography>{doc.title}</Typography>
@@ -202,7 +193,7 @@ function PhoneHome({ d }: { d: HomeData }) {
           <Grid container spacing={1.5}>
             {d.summary.map((t) => (
               <Grid size={6} key={t.label}>
-                <Paper component={ButtonBase} onClick={() => navigate(t.to)} sx={{ p: 2, borderRadius: 4, width: "100%", display: "block", textAlign: "left", bgcolor: r.surfaceContainerLow }}>
+                <Paper component={ButtonBase} onClick={() => navigate(t.to)} sx={{ p: 2, borderRadius: 4, width: "100%", display: "block", textAlign: "left", bgcolor: r.surfaceContainerLow, transition: "background-color 150ms", "&:hover": { bgcolor: r.surfaceContainer } }}>
                   <IconBubble icon={t.icon} size={36} />
                   <Stack direction="row" alignItems="baseline" spacing={0.75} sx={{ mt: 1 }}>
                     <Typography variant="h2" component="span">{t.ok ? t.n ?? "–" : "–"}</Typography>
@@ -216,11 +207,8 @@ function PhoneHome({ d }: { d: HomeData }) {
         </Box>
         <Card title="Latest results" action={<Button onClick={() => navigate("/health/results")}>See all</Button>}>
           {d.results.isPending ? <Skeleton height={80} /> : d.sortedResults.length ? d.sortedResults.slice(0, 3).map((res) => (
-            <ButtonBase key={res.id} className="list-row" onClick={() => navigate(`/health/results/${encodeURIComponent(res.code)}`)} sx={{ width: "100%", textAlign: "left", py: 1.5, gap: 1.5 }}>
-              <Box sx={{ flex: 1 }}><Typography>{res.name}</Typography><Typography variant="caption" color="text.secondary">{res.date}</Typography></Box>
-              <Typography variant="h4" component="span">{res.display}</Typography>
-              {res.flag && <StatusChip tone={res.tone} label={res.flag} />}
-            </ButtonBase>
+            <Row key={res.id} title={res.name} subtitle={res.date} onClick={() => navigate(`/health/results/${encodeURIComponent(res.code)}`)} chevron={false}
+              trailing={<Stack direction="row" spacing={1.5} alignItems="center"><Typography variant="h4" component="span">{res.display}</Typography>{res.flag && <StatusChip tone={res.tone} label={res.flag} />}</Stack>} />
           )) : <Typography color="text.secondary">No results yet.</Typography>}
         </Card>
       </Stack>

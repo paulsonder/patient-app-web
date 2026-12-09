@@ -88,7 +88,7 @@ export default function PatientSwitcher({ name, detailed }: { name: string; deta
   return (
     <>
       <ButtonBase onClick={() => setOpen(true)} aria-label={`Viewing ${name}. Switch person`} aria-haspopup="dialog"
-        sx={{ borderRadius: 7, bgcolor: r.surfaceContainerHigh, p: 0.5, pr: detailed ? 1.5 : 1, gap: 1 }}>
+        sx={{ borderRadius: 7, bgcolor: r.surfaceContainerHigh, p: 0.5, pr: detailed ? 1.5 : 1, gap: 1, transition: "background-color 150ms", "&:hover": { bgcolor: r.surfaceContainerHighest } }}>
         <PersonAvatar name={name} index={index} />
         {detailed && (
           <Box sx={{ textAlign: "left" }}>
