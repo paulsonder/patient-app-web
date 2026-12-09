@@ -44,7 +44,7 @@ export const providers: Provider[] = [
     ? {
         id: "demo",
         name: "Demo District Hospital",
-        description: "Synthetic demo patient · works offline",
+        description: "Demo patient: John Doe · works offline",
         kind: "demo" as const,
       }
     : null,
