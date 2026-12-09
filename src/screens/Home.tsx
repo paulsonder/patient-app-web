@@ -147,7 +147,7 @@ function DesktopHome({ d }: { d: HomeData }) {
         <Stack spacing={3} sx={{ width: 420, flexShrink: 0 }}>
           <Card title="My health summary" sx={{ p: 2.5 }}>
             {d.summary.map((s) => (
-              <ButtonBase key={s.label} onClick={() => navigate(s.to)} sx={{ width: "100%", textAlign: "left", gap: 2, py: 1, borderRadius: 3 }}>
+              <ButtonBase key={s.label} className="list-row" onClick={() => navigate(s.to)} sx={{ width: "100%", textAlign: "left", gap: 2, py: 1.25 }}>
                 <IconBubble icon={s.icon} />
                 <Box sx={{ flex: 1 }}>
                   <Typography>{s.label}</Typography>
@@ -161,7 +161,7 @@ function DesktopHome({ d }: { d: HomeData }) {
           </Card>
           <Card title="Recent documents" sx={{ p: 2.5 }}>
             {d.docs.isPending ? <Skeleton height={120} /> : d.recentDocs.length ? d.recentDocs.map((doc) => (
-              <Stack key={doc.id} direction="row" spacing={2} alignItems="center" sx={{ py: 1 }}>
+              <Stack key={doc.id} className="list-row" direction="row" spacing={2} alignItems="center" sx={{ py: 1.25 }}>
                 <Description sx={{ color: "text.secondary" }} />
                 <Box sx={{ flex: 1 }}>
                   <Typography>{doc.title}</Typography>
@@ -216,7 +216,7 @@ function PhoneHome({ d }: { d: HomeData }) {
         </Box>
         <Card title="Latest results" action={<Button onClick={() => navigate("/health/results")}>See all</Button>}>
           {d.results.isPending ? <Skeleton height={80} /> : d.sortedResults.length ? d.sortedResults.slice(0, 3).map((res) => (
-            <ButtonBase key={res.id} onClick={() => navigate(`/health/results/${encodeURIComponent(res.code)}`)} sx={{ width: "100%", textAlign: "left", py: 1.5, gap: 1.5, borderRadius: 2 }}>
+            <ButtonBase key={res.id} className="list-row" onClick={() => navigate(`/health/results/${encodeURIComponent(res.code)}`)} sx={{ width: "100%", textAlign: "left", py: 1.5, gap: 1.5 }}>
               <Box sx={{ flex: 1 }}><Typography>{res.name}</Typography><Typography variant="caption" color="text.secondary">{res.date}</Typography></Box>
               <Typography variant="h4" component="span">{res.display}</Typography>
               {res.flag && <StatusChip tone={res.tone} label={res.flag} />}
