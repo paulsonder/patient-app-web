@@ -97,7 +97,7 @@ export function Row({ icon, iconTone, title, subtitle, meta, trailing, onClick, 
 /** A list on a white card, as used for "All records" on History. */
 export function ListCard({ children, label }: { children: ReactNode; label?: string }) {
   return (
-    <Paper sx={(t) => ({ borderRadius: 4, p: 0.5, bgcolor: t.roles.surfaceContainerLow })}>
+    <Paper sx={(t) => ({ borderRadius: 4, p: 2, bgcolor: t.roles.surfaceContainerLow })}>
       <List disablePadding aria-label={label}>{children}</List>
     </Paper>
   );

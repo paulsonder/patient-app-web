@@ -82,7 +82,7 @@ export default function MyHealth() {
         </Grid>
       </Grid>
       <SectionTitle>All records</SectionTitle>
-      <Card sx={{ p: 0.5 }}>
+      <Card>
         <List disablePadding>
           {records.map((rec) => <Row key={rec.to} icon={rec.icon} iconTone="accent" title={rec.title} subtitle={rec.sub} onClick={() => navigate(`/health/${rec.to}`)} />)}
         </List>
