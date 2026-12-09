@@ -1,4 +1,5 @@
-import { Button, Grid2 as Grid, Stack, Typography } from "@mui/material";
+import { Button, Grid2 as Grid, Skeleton, Stack, Typography, useMediaQuery } from "@mui/material";
+import { useTheme } from "@mui/material/styles";
 import CalendarMonth from "@mui/icons-material/CalendarMonth";
 import Medication from "@mui/icons-material/Medication";
 import { ReferralIcon as Send } from "../components/navIcons";
@@ -34,6 +35,32 @@ const usePrescriptions = () => useResources("MedicationRequest", toPrescription)
 const useReferrals = () => useResources<fhir4.ServiceRequest, ReferralVM>("ServiceRequest", toReferral);
 const upcomingFirst = (items: AppointmentVM[]) => items.filter((a) => a.upcoming).sort((a, b) => a.start.localeCompare(b.start));
 
+/** "Next appointment" card (Figma: Next appointment). */
+function NextAppointment({ next, loading }: { next?: AppointmentVM; loading: boolean }) {
+  const r = useTheme().roles;
+  const wide = useMediaQuery(useTheme().breakpoints.up("md"));
+  if (loading) return <Skeleton variant="rounded" height={200} sx={{ borderRadius: 4 }} />;
+  if (!next) return <Card title="Next appointment"><Typography color="text.secondary">No upcoming appointments.</Typography></Card>;
+  const who = [next.who, next.title].filter(Boolean).join(" · ");
+  return (
+    <Card tone="accent" sx={{ p: 2.5 }}>
+      <Stack direction="row" alignItems="center" sx={{ mb: 1.5 }}>
+        <Typography variant="subtitle2" sx={{ flex: 1 }}>Next appointment</Typography>
+        <StatusChip tone="info" label={next.relative} />
+      </Stack>
+      <Typography variant={wide ? "h2" : "h3"} component="p" sx={{ mb: 1.5 }}>{next.when}</Typography>
+      <Stack direction={wide ? "row" : "column"} useFlexGap flexWrap="wrap" columnGap={4} rowGap={0.75} sx={{ "& > *": { flexShrink: 0 } }}>
+        {who && <Line icon={<Person />}>{who}</Line>}
+        {next.where && <Line icon={<Place />}>{next.where}</Line>}
+      </Stack>
+      <Stack direction="row" spacing={1} sx={{ mt: 1.5, flexWrap: "wrap" }}>
+        {next.where && <Button startIcon={<Place />} href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(next.where)}`} target="_blank" rel="noopener" sx={{ color: r.onSecondaryContainer, minHeight: 48, px: 2 }}>Directions</Button>}
+        <Button startIcon={<CalendarMonth />} href={icsFor(next.title, next.start)} download="appointment.ics" sx={{ minHeight: 48, px: 2 }}>Add to calendar</Button>
+      </Stack>
+    </Card>
+  );
+}
+
 // ---------- subpages ----------
 function Appointments() {
   const source = useSource();
@@ -56,7 +83,7 @@ function Appointments() {
                     {a.instruction && <Line icon={<Info />}>{a.instruction}</Line>}
                   </Stack>
                   <Stack direction="row" spacing={1} sx={{ mt: 1.5 }}>
-                    {a.where && <Button variant="contained" color="secondary" startIcon={<Place />} href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(a.where)}`} target="_blank" rel="noopener">Directions</Button>}
+                    {a.where && <Button startIcon={<Place />} href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(a.where)}`} target="_blank" rel="noopener">Directions</Button>}
                     <Button startIcon={<CalendarMonth />} href={icsFor(a.title, a.start)} download="appointment.ics">Add to calendar</Button>
                   </Stack>
                 </Card>
@@ -165,7 +192,6 @@ function CareOverview() {
   const billing = useSupports("Invoice");
 
   const upcoming = upcomingFirst(appts.data?.items ?? []);
-  const openRefs = (refs.data?.items ?? []).filter((r) => r.open);
   const activeRx = (rx.data?.items ?? []).filter((p) => p.active);
   const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
   const summary = <T,>(q: { data?: { supported: boolean; items: T[] } }, text: (items: T[]) => string) =>
@@ -181,18 +207,10 @@ function CareOverview() {
   return (
     <Page title="My care" subtitle={`${patientName(patient.data)} · from ${source.provider.name}`}>
       <Grid container spacing={2}>
-        <Grid size={{ xs: 12, md: 6 }}>
-          <Card title="Coming up">
-            {upcoming.slice(0, 2).map((a) => (
-              <Row key={a.id} icon={<CalendarMonth />} iconTone="accent" title={a.when} subtitle={a.title} trailing={<StatusChip tone="info" label={a.relative} />} onClick={() => navigate("/care/appointments")} />
-            ))}
-            {openRefs.map((r) => (
-              <Row key={r.id} icon={<Send />} title={r.name} subtitle={r.to ? `Referral to ${r.to}` : "Referral"} trailing={<StatusChip tone="info" label={r.status} />} onClick={() => navigate("/care/referrals")} />
-            ))}
-            {!appts.isPending && !refs.isPending && !upcoming.length && !openRefs.length && <Typography color="text.secondary" sx={{ px: 1 }}>Nothing coming up.</Typography>}
-          </Card>
+        <Grid size={{ xs: 12, md: 7 }}>
+          <NextAppointment next={upcoming[0]} loading={appts.isPending} />
         </Grid>
-        <Grid size={{ xs: 12, md: 6 }}>
+        <Grid size={{ xs: 12, md: 5 }}>
           <Card title="Active prescriptions" action={<Button onClick={() => navigate("/care/prescriptions")}>All prescriptions</Button>}>
             {activeRx.length ? activeRx.map((p) => (
               <Row key={p.id} icon={<Medication />} title={p.name} subtitle={[p.repeats, p.validUntil && `valid until ${p.validUntil}`].filter(Boolean).join(" · ") || p.how} onClick={() => navigate("/care/prescriptions")} />
