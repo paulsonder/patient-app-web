@@ -1,7 +1,7 @@
 import { Button, Grid2 as Grid, Stack, Typography } from "@mui/material";
 import CalendarMonth from "@mui/icons-material/CalendarMonth";
 import Medication from "@mui/icons-material/Medication";
-import Send from "@mui/icons-material/Send";
+import { ReferralIcon as Send } from "../components/navIcons";
 import CreditCard from "@mui/icons-material/CreditCard";
 import Person from "@mui/icons-material/Person";
 import Place from "@mui/icons-material/Place";
