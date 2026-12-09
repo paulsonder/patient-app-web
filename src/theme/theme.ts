@@ -70,9 +70,10 @@ export function buildTheme(name: ThemeName) {
       },
       MuiChip: {
         styleOverrides: {
-          // M3 chip: 32px tall, 8px corners, Label Large (14/20, medium), 16px side padding.
-          root: { borderRadius: 8, height: 32, fontSize: 14, lineHeight: "20px", fontWeight: 500, letterSpacing: 0.1 },
-          label: { paddingInline: 16 },
+          root: { borderRadius: 8, height: 24, fontSize: 12, fontWeight: 500 },
+          label: { paddingInline: 8 },
+          // Filter chips (clickable) use the full M3 size: 32px, Label Large, 16px side padding.
+          clickable: { height: 32, fontSize: 14, lineHeight: "20px", letterSpacing: 0.1, "& .MuiChip-label": { paddingInline: 16 } },
         },
       },
       MuiListItemButton: {
