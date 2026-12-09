@@ -182,7 +182,7 @@ footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
     <tr><td>Dividers</td><td>M3 inset: 1px Outline variant, starting at the row text (72px with an icon, 16px without)</td></tr>
     <tr><td>Page header</td><td>32px above (24px phone) · title + subtitle · person switcher on the right · 24px to first card</td></tr>
     <tr><td>Grid</td><td>Content max 1100px, centred · 16px gaps between cards · 8px spacing unit</td></tr>
-    <tr><td>Navigation</td><td>Phone: bottom bar, 80px · Desktop (≥900px): 96px navigation rail</td></tr>
+    <tr><td>Navigation</td><td>Phone: bottom bar, 80px · 900–1199px: 96px navigation rail · 1200px and wider: 256px expanded navigation rail (icon and label side by side, full-width active indicator)</td></tr>
   </table>
 </section>
 
@@ -239,7 +239,7 @@ footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
         <span class="nav-item"><span class="ind">${svg("MedicalHistory")}</span>Medical history</span>
         <span class="nav-item"><span class="ind">${svg("Inbox")}</span>Inbox</span>
       </div>
-      <p class="spec">Three destinations. Same items and icons on the desktop rail.</p>
+      <p class="spec">Three destinations. Same items and icons on the navigation rail and the expanded rail on desktop.</p>
     </div>
     <div>
       <h3>Note</h3>
