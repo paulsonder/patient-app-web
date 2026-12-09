@@ -1,4 +1,3 @@
-import { List } from "@mui/material";
 import Science from "@mui/icons-material/Science";
 import CalendarMonth from "@mui/icons-material/CalendarMonth";
 import Description from "@mui/icons-material/Description";
@@ -7,7 +6,7 @@ import { Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { useResources } from "../session";
 import { byDateDesc, formatDate, isLab, toAppointment, toDocument, toResult } from "../fhir/mappers";
-import { EmptyState, LoadingRows, Note, Page, Row } from "../components/ui";
+import { EmptyState, ListCard, LoadingRows, Note, Page, Row } from "../components/ui";
 
 // The inbox is built from recent record changes. A provider-side notice feed
 // (FHIR Communication) can be added once a server supports it.
@@ -31,9 +30,9 @@ export default function Inbox() {
   return (
     <Page title="Inbox">
       {items.length ? (
-        <List disablePadding>
+        <ListCard label="Inbox">
           {items.map((i) => <Row key={i.key} icon={i.icon} iconTone="accent" title={i.title} subtitle={i.sub} trailing={<Typography variant="overline" color="text.secondary">{formatDate(i.date, { day: "numeric", month: "short" })}</Typography>} onClick={() => navigate(i.to)} chevron={false} />)}
-        </List>
+        </ListCard>
       ) : (
         <EmptyState icon={<InboxIcon />} title="Nothing new" body="We’ll show new results, documents and reminders here." />
       )}
