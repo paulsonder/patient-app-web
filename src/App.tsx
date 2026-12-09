@@ -7,7 +7,7 @@ import AppShell from "./components/AppShell";
 import SignIn from "./screens/SignIn";
 import Home from "./screens/Home";
 import MyHealth from "./screens/MyHealth";
-import { Allergies, Conditions, Documents, Imaging, Immunizations, Medications } from "./screens/Records";
+import { Allergies, Conditions, Documents, Imaging, Immunizations, MedicationDetail, Medications } from "./screens/Records";
 import { Results, ResultDetail } from "./screens/Results";
 import Care from "./screens/Care";
 import Inbox from "./screens/Inbox";
@@ -58,6 +58,7 @@ export default function App() {
         <Route path="/health/allergies" element={<Allergies />} />
         <Route path="/health/conditions" element={<Conditions />} />
         <Route path="/health/medications" element={<Medications />} />
+        <Route path="/health/medications/:id" element={<MedicationDetail />} />
         <Route path="/health/immunizations" element={<Immunizations />} />
         <Route path="/health/results" element={<Results />} />
         <Route path="/health/results/:code" element={<ResultDetail />} />

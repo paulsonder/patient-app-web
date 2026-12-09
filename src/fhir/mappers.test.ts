@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { demoResources } from "./demoData";
-import { initials, patientName, text, toAllergy, toAppointment, toCondition, toResult } from "./mappers";
+import { initials, patientName, sameDrug, text, toAllergy, toAppointment, toCondition, toMedicationStatement, toResult } from "./mappers";
 
 const of = <T extends fhir4.FhirResource>(type: T["resourceType"]) => demoResources.filter((r) => r.resourceType === type) as T[];
 
@@ -50,5 +50,20 @@ describe("mappers", () => {
   it("copes with near-empty resources", () => {
     expect(() => toAllergy({ resourceType: "AllergyIntolerance", patient: { reference: "Patient/x" } })).not.toThrow();
     expect(toAppointment({ resourceType: "Appointment", status: "booked", participant: [] }).title).toBe("Appointment");
+  });
+});
+
+describe("medication detail", () => {
+  it("maps reason, dates, stop reason and as-needed", () => {
+    const meds = of<fhir4.MedicationStatement>("MedicationStatement").map(toMedicationStatement);
+    const metformin = meds.find((m) => m.name.startsWith("Metformin"))!;
+    expect(metformin).toMatchObject({ active: true, status: "Taking now", reason: "Type 2 diabetes", route: "By mouth" });
+    const ibu = meds.find((m) => m.name.startsWith("Ibuprofen"))!;
+    expect(ibu).toMatchObject({ active: false, status: "Stopped", stopReason: "Stomach upset", asNeeded: true });
+    expect(ibu.stopped).not.toBe("");
+  });
+  it("matches a medicine to its prescription by drug name", () => {
+    expect(sameDrug("Metformin 500 mg", "Metformin 500 mg tablets")).toBe(true);
+    expect(sameDrug("Ramipril 5 mg", "Metformin 500 mg tablets")).toBe(false);
   });
 });
