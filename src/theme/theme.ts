@@ -41,7 +41,11 @@ export function buildTheme(name: ThemeName) {
     },
     components: {
       MuiCssBaseline: {
-        styleOverrides: { body: { backgroundColor: c.surface } },
+        styleOverrides: {
+          body: { backgroundColor: c.surface },
+          // Material 3 list dividers: a 1px outline-variant line between adjacent list rows.
+          ".list-row + .list-row": { borderTop: `1px solid ${c.outlineVariant}` },
+        },
       },
       MuiPaper: {
         defaultProps: { elevation: 0 },
