@@ -141,7 +141,7 @@ export function MedicationDetail() {
               </Stack>
             )}
           </Stack>
-          <Button sx={{ mt: 1, ml: -1 }} onClick={() => navigate("/care/prescriptions")}>All prescriptions</Button>
+          <Button sx={{ mt: 1, ml: -1 }} onClick={() => navigate("/care/prescriptions")} aria-label="View all prescriptions">View all</Button>
         </Card>
       )}
       <Note>This is what {source.provider.name} has recorded. Don’t stop or change a medicine without talking to your care team.</Note>

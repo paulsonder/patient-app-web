@@ -205,7 +205,7 @@ function CareOverview() {
           <NextAppointment next={upcoming[0]} loading={appts.isPending} />
         </Grid>
         <Grid size={{ xs: 12, md: 5 }}>
-          <Card title="Active prescriptions" flush action={<Button onClick={() => navigate("/care/prescriptions")}>All prescriptions</Button>}>
+          <Card title="Active prescriptions" flush action={<Button onClick={() => navigate("/care/prescriptions")} aria-label="View all prescriptions">View all</Button>}>
             {activeRx.length ? activeRx.map((p) => (
               <Row key={p.id} icon={<Medication />} title={p.name} subtitle={[p.repeats, p.validUntil && `valid until ${p.validUntil}`].filter(Boolean).join(" · ") || p.how} onClick={() => navigate("/care/prescriptions")} />
             )) : <Typography color="text.secondary" sx={{ px: 2, py: 1.5 }}>{rx.isPending ? "Loading…" : "No active prescriptions."}</Typography>}
