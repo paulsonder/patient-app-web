@@ -94,7 +94,7 @@ export function ResultDetail() {
           <Typography variant="caption" color="text.secondary">Shaded area shows the typical range from the lab. Ask your care team what this means for you.</Typography>
         </Card>
       )}
-      <Card title="History">
+      <Card title="History" flush>
         {history.map((h) => <Row key={h.id} title={h.date} trailing={<Stack direction="row" spacing={1} alignItems="center"><Typography variant="h5" component="span">{h.display}</Typography>{h.flag && <StatusChip tone={h.tone} label={h.flag} />}</Stack>} />)}
       </Card>
       <Note>Results come from {source.provider.name}. They may appear here before your care team has discussed them with you.</Note>

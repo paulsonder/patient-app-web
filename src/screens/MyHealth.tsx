@@ -63,27 +63,27 @@ export default function MyHealth() {
     >
       <Grid container spacing={2}>
         <Grid size={{ xs: 12, md: 4 }}>
-          <Card title="Important to know">
+          <Card title="Important to know" flush>
             {highRisk.map((a) => <Row key={a.id} icon={<Warning />} iconTone="alert" title={`${a.name} allergy`} subtitle={a.reaction} trailing={<StatusChip tone="error" label="High risk" />} onClick={() => navigate("/health/allergies")} />)}
             {activeConditions.map((c) => <Row key={c.id} icon={<Assignment />} title={c.name} subtitle={c.when} trailing={<StatusChip tone="info" label="Active" />} onClick={() => navigate("/health/conditions")} />)}
-            {!highRisk.length && !activeConditions.length && <Typography color="text.secondary" sx={{ px: 1 }}>Nothing flagged by your provider.</Typography>}
+            {!highRisk.length && !activeConditions.length && <Typography color="text.secondary" sx={{ px: 2, py: 1.5 }}>Nothing flagged by your provider.</Typography>}
           </Card>
         </Grid>
         <Grid size={{ xs: 12, md: 4 }}>
-          <Card title="Taking now" action={<Button onClick={() => navigate("/health/medications")}>All medications</Button>}>
-            {taking.length ? taking.map((m) => <Row key={m.id} icon={<Medication />} title={m.name} subtitle={m.how} onClick={() => navigate(`/health/medications/${encodeURIComponent(m.id)}`)} />) : <Typography color="text.secondary" sx={{ px: 1 }}>No current medicines recorded.</Typography>}
+          <Card title="Taking now" flush action={<Button onClick={() => navigate("/health/medications")}>All medications</Button>}>
+            {taking.length ? taking.map((m) => <Row key={m.id} icon={<Medication />} title={m.name} subtitle={m.how} onClick={() => navigate(`/health/medications/${encodeURIComponent(m.id)}`)} />) : <Typography color="text.secondary" sx={{ px: 2, py: 1.5 }}>No current medicines recorded.</Typography>}
           </Card>
         </Grid>
         <Grid size={{ xs: 12, md: 4 }}>
-          <Card title="Latest">
+          <Card title="Latest" flush>
             {latestResult && <Row icon={<Science />} title={`${latestResult.name} ${latestResult.display}`} subtitle={`Lab result · ${latestResult.date}`} trailing={latestResult.flag ? <StatusChip tone={latestResult.tone} label={latestResult.flag} /> : undefined} onClick={() => navigate(`/health/results/${encodeURIComponent(latestResult.code)}`)} />}
             {latestDoc && <Row icon={<Description />} title={latestDoc.title} subtitle={`Document · ${latestDoc.date}`} onClick={() => navigate("/health/documents")} />}
-            {!latestResult && !latestDoc && <Typography color="text.secondary" sx={{ px: 1 }}>Nothing new.</Typography>}
+            {!latestResult && !latestDoc && <Typography color="text.secondary" sx={{ px: 2, py: 1.5 }}>Nothing new.</Typography>}
           </Card>
         </Grid>
       </Grid>
       <SectionTitle>All records</SectionTitle>
-      <Card>
+      <Card flush>
         <List disablePadding>
           {records.map((rec) => <Row key={rec.to} icon={rec.icon} iconTone="accent" title={rec.title} subtitle={rec.sub} onClick={() => navigate(`/health/${rec.to}`)} />)}
         </List>

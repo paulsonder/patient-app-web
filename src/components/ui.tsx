@@ -61,12 +61,13 @@ export function Page({ title, subtitle, back, actions, children, maxWidth = 1100
   );
 }
 
-export function Card({ title, action, children, tone, sx }: { title?: string; action?: ReactNode; children: ReactNode; tone?: "accent"; sx?: object }) {
+/** `flush`: for cards that hold a list — rows run edge to edge (hover and dividers reach the card edge). */
+export function Card({ title, action, children, tone, sx, flush }: { title?: string; action?: ReactNode; children: ReactNode; tone?: "accent"; sx?: object; flush?: boolean }) {
   const r = useTheme().roles;
   return (
-    <Paper sx={{ p: 2, borderRadius: 4, bgcolor: tone === "accent" ? r.secondaryContainer : r.surfaceContainerLow, color: tone === "accent" ? r.onSecondaryContainer : undefined, ...sx }}>
+    <Paper sx={{ p: 2, ...(flush && { px: 0, py: 1, overflow: "hidden" }), borderRadius: 4, bgcolor: tone === "accent" ? r.secondaryContainer : r.surfaceContainerLow, color: tone === "accent" ? r.onSecondaryContainer : undefined, ...sx }}>
       {(title || action) && (
-        <Stack direction="row" alignItems="center" sx={{ mb: 1 }}>
+        <Stack direction="row" alignItems="center" sx={{ mb: 1, ...(flush && { px: 2, pt: 1, mb: 0.5 }) }}>
           {title && (
             <Typography variant="h4" component="h2" sx={{ flex: 1 }}>
               {title}
@@ -104,7 +105,7 @@ export function Row({ icon, iconTone, title, subtitle, meta, trailing, onClick, 
 /** A list on a white card, as used for "All records" on History. */
 export function ListCard({ children, label }: { children: ReactNode; label?: string }) {
   return (
-    <Paper sx={(t) => ({ borderRadius: 4, p: 2, bgcolor: t.roles.surfaceContainerLow })}>
+    <Paper sx={(t) => ({ borderRadius: 4, py: 1, overflow: "hidden", bgcolor: t.roles.surfaceContainerLow })}>
       <List disablePadding aria-label={label}>{children}</List>
     </Paper>
   );
