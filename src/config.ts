@@ -52,7 +52,10 @@ export const providers: Provider[] = [
     "smart-sandbox",
     "SMART Health IT sandbox",
     "Public test server · pick any test patient",
-    env.VITE_SANDBOX_ISS ?? "https://launch.smarthealthit.org/v/r4/fhir",
+    env.VITE_SANDBOX_ISS ??
+      // Patient standalone launch, public client, patient picker.
+      // The /sim/<…>/ segment is the SMART launcher's base64url launch options.
+      "https://launch.smarthealthit.org/v/r4/sim/WzMsIiIsIiIsIkFVVE8iLDAsMCwwLCIiLCIiLCIiLCIiLCIiLCIiLCIiLDAsMSwiIl0/fhir",
     env.VITE_SANDBOX_CLIENT_ID,
     env.VITE_SANDBOX_SCOPE,
   ),

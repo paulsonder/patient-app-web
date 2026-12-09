@@ -39,7 +39,7 @@ Values are compiled into the browser bundle, so **never put secrets here**.
 | `VITE_APP_NAME` | Name on the sign-in screen | `Your health record` |
 | `VITE_DEFAULT_THEME` | `nhs` or `baseline` (Material 3) | `nhs` |
 | `VITE_ENABLE_DEMO` | Show the synthetic demo provider | `true` |
-| `VITE_SANDBOX_ISS` | SMART sandbox FHIR base URL | SMART Health IT R4 |
+| `VITE_SANDBOX_ISS` | SMART sandbox FHIR base URL | SMART Health IT R4, patient standalone launch |
 | `VITE_PROVIDER_NAME` / `_DESCRIPTION` | Your provider's display name | – |
 | `VITE_PROVIDER_ISS` | Your provider's FHIR base URL | – |
 | `VITE_PROVIDER_CLIENT_ID` | Client ID registered with your identity server | `fhir-patient-app` |
