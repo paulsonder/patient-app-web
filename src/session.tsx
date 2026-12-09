@@ -6,6 +6,7 @@ interface Session {
   source: DataSource | null;
   booting: boolean;
   setSource: (s: DataSource | null) => void;
+  switchPatient: (id: string) => void;
   signOut: () => void;
 }
 
@@ -28,7 +29,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     endSession();
     setSource(null);
   };
-  return <Ctx.Provider value={{ source, booting, setSource, signOut }}>{children}</Ctx.Provider>;
+  const switchPatient = (id: string) => {
+    if (source && id !== source.patientId) setSource(source.withPatient(id));
+  };
+  return <Ctx.Provider value={{ source, booting, setSource, switchPatient, signOut }}>{children}</Ctx.Provider>;
 }
 
 export function useSession() {
@@ -63,6 +67,11 @@ export function useResources<R extends fhir4.Resource, VM>(
       return { supported: true as const, items: (opts.filter ? all.filter(opts.filter) : all).map(map) };
     },
   });
+}
+
+export function usePatients() {
+  const source = useSource();
+  return useQuery({ queryKey: [source.provider.id, "patients"], queryFn: () => source.listPatients() });
 }
 
 export function useSupports(type: fhir4.FhirResource["resourceType"]) {

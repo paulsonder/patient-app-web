@@ -1,7 +1,17 @@
 import FHIR from "fhirclient/browser";
 import type Client from "fhirclient/Client";
 import { providers, type Provider } from "../config";
-import { demoResources, DEMO_PATIENT_ID } from "./demoData";
+import { DEMO_PATIENT_ID } from "./demoData";
+import { demoFamily } from "./demoFamily";
+import { ageYears, patientName } from "./mappers";
+
+/** Someone whose record this session can show. */
+export interface PatientChoice {
+  id: string;
+  name: string;
+  relation: string; // "You", "Child · 9 years"
+  isSelf: boolean;
+}
 
 // One interface for every place data can come from. Screens never talk to
 // fhirclient directly, so a new source (e.g. a backend-for-frontend) only
@@ -13,9 +23,14 @@ export interface DataSource {
   getPatient(): Promise<fhir4.Patient>;
   search<T extends fhir4.Resource>(type: T["resourceType"], query?: string): Promise<T[]>;
   supports(type: fhir4.FhirResource["resourceType"]): Promise<boolean>;
+  /** People this sign-in may view (the signed-in person first). */
+  listPatients(): Promise<PatientChoice[]>;
+  /** A source for another person from listPatients(). */
+  withPatient(id: string): DataSource;
 }
 
 const PROVIDER_KEY = "fpa.provider";
+const PATIENT_KEY = "fpa.patient";
 
 function store(key: string, value: string | null) {
   try {
@@ -36,14 +51,27 @@ function read(key: string): string | null {
 // ---------- demo ----------
 class DemoSource implements DataSource {
   kind = "demo" as const;
-  patientId = DEMO_PATIENT_ID;
-  constructor(public provider: Provider) {}
+  constructor(public provider: Provider, public patientId: string = DEMO_PATIENT_ID) {}
+  private get resources() {
+    return (demoFamily.find((p) => p.id === this.patientId) ?? demoFamily[0]!).resources;
+  }
   async getPatient() {
-    return demoResources.find((r) => r.resourceType === "Patient") as fhir4.Patient;
+    return this.resources.find((r) => r.resourceType === "Patient") as fhir4.Patient;
   }
   async search<T extends fhir4.Resource>(type: T["resourceType"]) {
     await new Promise((r) => setTimeout(r, 250)); // feel like a network call
-    return demoResources.filter((r) => r.resourceType === type) as unknown as T[];
+    return this.resources.filter((r) => r.resourceType === type) as unknown as T[];
+  }
+  async listPatients() {
+    return demoFamily.map((p) => {
+      const pt = p.resources.find((r) => r.resourceType === "Patient") as fhir4.Patient;
+      const age = ageYears(pt.birthDate);
+      return { id: p.id, name: patientName(pt), isSelf: p.relation === "self", relation: p.relation === "self" ? "You" : `Child · ${age} ${age === 1 ? "year" : "years"}` };
+    });
+  }
+  withPatient(id: string): DataSource {
+    store(PATIENT_KEY, id);
+    return new DemoSource(this.provider, id);
   }
   async supports(type: string) {
     // The demo provider deliberately shares no billing, to show the
@@ -62,6 +90,15 @@ class SmartSource implements DataSource {
   }
   getPatient() {
     return this.client.patient.read() as Promise<fhir4.Patient>;
+  }
+  async listPatients() {
+    // A SMART token is for one patient. Access to family members comes from the
+    // provider's authorization server (a token per person), not from this app.
+    const p = await this.getPatient().catch(() => undefined);
+    return [{ id: this.patientId, name: patientName(p), relation: "You", isSelf: true }];
+  }
+  withPatient(): DataSource {
+    return this;
   }
   async search<T extends fhir4.Resource>(type: T["resourceType"], query = "") {
     const sep = query ? "&" : "";
@@ -97,7 +134,7 @@ export async function resumeSession(): Promise<DataSource | null> {
   const id = read(PROVIDER_KEY);
   const provider = providers.find((p) => p.id === id);
   if (!provider) return null;
-  if (provider.kind === "demo") return new DemoSource(provider);
+  if (provider.kind === "demo") return new DemoSource(provider, read(PATIENT_KEY) ?? DEMO_PATIENT_ID);
   try {
     const client = await FHIR.oauth2.ready();
     return new SmartSource(provider, client);
@@ -109,6 +146,7 @@ export async function resumeSession(): Promise<DataSource | null> {
 
 export function endSession() {
   store(PROVIDER_KEY, null);
+  store(PATIENT_KEY, null);
   try {
     // fhirclient keeps its state under SMART_KEY and the state id.
     const key = sessionStorage.getItem("SMART_KEY");

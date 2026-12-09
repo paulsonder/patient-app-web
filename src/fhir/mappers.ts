@@ -34,6 +34,13 @@ export function patientName(p?: fhir4.Patient): string {
   if (!n) return "Patient";
   return n.text || [n.given?.join(" "), n.family].filter(Boolean).join(" ") || "Patient";
 }
+export function ageYears(birthDate?: string): number {
+  if (!birthDate) return 0;
+  const b = new Date(birthDate), now = new Date();
+  let a = now.getFullYear() - b.getFullYear();
+  if (now.getMonth() < b.getMonth() || (now.getMonth() === b.getMonth() && now.getDate() < b.getDate())) a--;
+  return Math.max(0, a);
+}
 export const initials = (name: string) =>
   name
     .split(/\s+/)

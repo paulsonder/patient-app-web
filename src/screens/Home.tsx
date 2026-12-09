@@ -1,7 +1,6 @@
-import { useState, type ReactNode } from "react";
-import { Avatar, Box, Button, ButtonBase, Dialog, DialogContent, DialogTitle, Grid2 as Grid, IconButton, List, ListItemButton, Paper, Skeleton, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography, useMediaQuery } from "@mui/material";
+import { type ReactNode } from "react";
+import { Box, Button, ButtonBase, Grid2 as Grid, IconButton, Paper, Skeleton, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography, useMediaQuery } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
-import ExpandMore from "@mui/icons-material/ExpandMore";
 import Person from "@mui/icons-material/Person";
 import Place from "@mui/icons-material/Place";
 import CalendarMonth from "@mui/icons-material/CalendarMonth";
@@ -9,15 +8,14 @@ import Warning from "@mui/icons-material/Warning";
 import Assignment from "@mui/icons-material/Assignment";
 import Medication from "@mui/icons-material/Medication";
 import Vaccines from "@mui/icons-material/Vaccines";
-import Settings from "@mui/icons-material/Settings";
-import CheckCircle from "@mui/icons-material/CheckCircle";
 import ChevronRight from "@mui/icons-material/ChevronRight";
 import Description from "@mui/icons-material/Description";
 import Download from "@mui/icons-material/Download";
 import { useNavigate } from "react-router-dom";
 import { useSource, usePatient, useResources } from "../session";
-import { initials, patientName, toAllergy, toAppointment, toCondition, toDocument, toImmunization, toMedicationStatement, toResult, isLab, byDateDesc, type AppointmentVM, type ResultVM } from "../fhir/mappers";
-import { Card, IconBubble, Note, StatusChip } from "../components/ui";
+import { patientName, toAllergy, toAppointment, toCondition, toDocument, toImmunization, toMedicationStatement, toResult, isLab, byDateDesc, type AppointmentVM, type ResultVM } from "../fhir/mappers";
+import { Card, IconBubble, StatusChip } from "../components/ui";
+import PatientSwitcher, { useViewingSelf } from "../components/PatientSwitcher";
 
 function greeting() {
   const h = new Date().getHours();
@@ -31,43 +29,6 @@ function icsFor(title: string, start: string) {
   return `data:text/calendar;charset=utf-8,${encodeURIComponent(`BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:${dt(s)}\nDTEND:${dt(e)}\nSUMMARY:${title}\nEND:VEVENT\nEND:VCALENDAR`)}`;
 }
 const mapsUrl = (where: string) => `https://www.openstreetmap.org/search?query=${encodeURIComponent(where)}`;
-
-export function PatientSwitcher({ name, detailed }: { name: string; detailed?: boolean }) {
-  const [open, setOpen] = useState(false);
-  const r = useTheme().roles;
-  const navigate = useNavigate();
-  return (
-    <>
-      <ButtonBase onClick={() => setOpen(true)} aria-label={`Viewing ${name}. Switch person`} sx={{ borderRadius: 7, bgcolor: r.surfaceContainerHigh, p: 0.5, pr: detailed ? 1.5 : 1, gap: 1 }}>
-        <Avatar sx={{ bgcolor: r.primaryContainer, color: r.onPrimaryContainer, width: 40, height: 40, fontSize: 16, fontWeight: 500 }}>{initials(name)}</Avatar>
-        {detailed && (
-          <Box sx={{ textAlign: "left" }}>
-            <Typography variant="subtitle2" component="span" sx={{ display: "block" }}>{name}</Typography>
-            <Typography variant="caption" color="text.secondary">Switch person</Typography>
-          </Box>
-        )}
-        <ExpandMore />
-      </ButtonBase>
-      <Dialog open={open} onClose={() => setOpen(false)} fullWidth maxWidth="xs" PaperProps={{ sx: { borderRadius: 7, bgcolor: r.surfaceContainerLow } }}>
-        <DialogTitle>Whose record?</DialogTitle>
-        <DialogContent sx={{ px: 0 }}>
-          <List>
-            <ListItemButton selected sx={{ gap: 2, px: 3, "&.Mui-selected": { bgcolor: r.secondaryContainer } }}>
-              <Avatar sx={{ bgcolor: r.primaryContainer, color: r.onPrimaryContainer }}>{initials(name)}</Avatar>
-              <Box sx={{ flex: 1 }}><Typography>{name}</Typography><Typography variant="body2" color="text.secondary">You</Typography></Box>
-              <CheckCircle sx={{ color: r.primary }} />
-            </ListItemButton>
-            <ListItemButton sx={{ gap: 2, px: 3 }} onClick={() => navigate("/settings")}>
-              <Settings sx={{ color: "text.secondary" }} />
-              <Typography sx={{ flex: 1 }}>Settings</Typography>
-            </ListItemButton>
-          </List>
-          <Box sx={{ px: 3 }}><Note>Who you can see is set by your provider. Ask them to add someone, such as a child.</Note></Box>
-        </DialogContent>
-      </Dialog>
-    </>
-  );
-}
 
 // ---------- shared data ----------
 function useHomeData() {
@@ -140,14 +101,15 @@ function DesktopHome({ d }: { d: HomeData }) {
   const source = useSource();
   const navigate = useNavigate();
   const r = useTheme().roles;
+  const self = useViewingSelf();
   const first = d.patient.data?.name?.[0]?.given?.[0] ?? d.name.split(" ")[0];
   const cell = { borderColor: r.outlineVariant, px: 0, py: 1.75 };
   return (
     <Box component="main" sx={{ maxWidth: 1248, pt: 4, pb: 4 }}>
       <Stack direction="row" alignItems="center" spacing={2} sx={{ mb: 3 }}>
         <Box sx={{ flex: 1 }}>
-          <Typography variant="h1">{d.patient.isPending ? <Skeleton width={280} /> : `${greeting()}, ${first}`}</Typography>
-          <Typography variant="body2" color="text.secondary">From {source.provider.name}</Typography>
+          <Typography variant="h1">{d.patient.isPending ? <Skeleton width={280} /> : self ? `${greeting()}, ${first}` : `${d.name}’s record`}</Typography>
+          <Typography variant="body2" color="text.secondary">{self ? "" : "You’re viewing as a parent or guardian · "}From {source.provider.name}</Typography>
         </Box>
         <PatientSwitcher name={d.name} detailed />
       </Stack>
@@ -220,13 +182,14 @@ function DesktopHome({ d }: { d: HomeData }) {
 // ---------- phone (matches Figma 02) ----------
 function PhoneHome({ d }: { d: HomeData }) {
   const source = useSource();
+  const self = useViewingSelf();
   const navigate = useNavigate();
   const r = useTheme().roles;
   return (
     <Box component="main" sx={{ px: 2, pt: 3, pb: 4 }}>
       <Stack direction="row" alignItems="center" spacing={2}>
         <Box sx={{ flex: 1 }}>
-          <Typography variant="subtitle2" color="text.secondary">{greeting()}</Typography>
+          <Typography variant="subtitle2" color="text.secondary">{self ? greeting() : "Viewing the record of"}</Typography>
           <Typography variant="h2" component="h1">{d.patient.isPending ? <Skeleton width={160} /> : d.name}</Typography>
         </Box>
         <PatientSwitcher name={d.name} />
