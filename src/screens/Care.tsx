@@ -200,8 +200,8 @@ function CareOverview() {
           </Card>
         </Grid>
       </Grid>
-      <SectionTitle>All care</SectionTitle>
-      <ListCard label="All care">
+      <SectionTitle>Access health services</SectionTitle>
+      <ListCard label="Access health services">
         {sections.map((s) => <Row key={s.to} icon={s.icon} iconTone="accent" title={s.title} subtitle={s.sub} onClick={() => navigate(`/care/${s.to}`)} />)}
       </ListCard>
     </Page>
