@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 
 // Deployment configuration. Everything here can be set per deployment with
 // environment variables (see .env.example) — no code changes needed.
@@ -68,4 +69,5 @@ export const providers: Provider[] = [
   ),
 ].filter((p): p is Provider => p !== null);
 
-export const appName: string = env.VITE_APP_NAME ?? "Your health record";
+/** The deployment can name the app; otherwise the default name is shown in the chosen language. */
+export const appName = (): string => env.VITE_APP_NAME ?? t("Your health record");

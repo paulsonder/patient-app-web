@@ -5,11 +5,12 @@ import { Inbox as InboxIcon, MedicalHistory as MedicalHistoryIcon, MyCare as MyC
 import { Link, Outlet, useLocation } from "react-router-dom";
 import ScrollManager from "./ScrollManager";
 import { appName } from "../config";
+import { t } from "../i18n";
 
-const destinations = [
-  { label: "My care", to: "/care", icon: <MyCareIcon /> },
-  { label: "Medical history", to: "/health", icon: <MedicalHistoryIcon /> },
-  { label: "Inbox", to: "/inbox", icon: <InboxIcon /> },
+const getDestinations = () => [
+  { label: t("My care"), to: "/care", icon: <MyCareIcon /> },
+  { label: t("Medical history"), to: "/health", icon: <MedicalHistoryIcon /> },
+  { label: t("Inbox"), to: "/inbox", icon: <InboxIcon /> },
 ];
 
 export default function AppShell() {
@@ -18,6 +19,7 @@ export default function AppShell() {
   // Expanded rail from 1200px; the compact 96px rail between 900 and 1200px.
   const expanded = useMediaQuery(theme.breakpoints.up("lg"));
   const { pathname } = useLocation();
+  const destinations = getDestinations();
   const current = destinations.findIndex((d) => pathname.startsWith(d.to));
   const r = theme.roles;
 
@@ -27,12 +29,12 @@ export default function AppShell() {
       <Box sx={{ display: "flex", minHeight: "100vh" }}>
         {expanded ? (
           // M3 expanded navigation rail: icon + label side by side, full-width active indicator.
-          <Box component="nav" aria-label="Main" sx={{ width: 256, flexShrink: 0, bgcolor: r.surfaceContainer, px: 1.5, pt: 3, position: "sticky", top: 0, height: "100vh", display: "flex", flexDirection: "column", gap: 0.5 }}>
+          <Box component="nav" aria-label={t("Main")} sx={{ width: 256, flexShrink: 0, bgcolor: r.surfaceContainer, px: 1.5, pt: 3, position: "sticky", top: 0, height: "100vh", display: "flex", flexDirection: "column", gap: 0.5 }}>
             <Stack direction="row" alignItems="center" spacing={1.5} sx={{ px: 1, pb: 3 }}>
               <Box sx={{ width: 48, height: 48, borderRadius: 4, bgcolor: r.primaryContainer, color: r.onPrimaryContainer, display: "grid", placeItems: "center", flexShrink: 0 }} aria-hidden>
                 <Favorite />
               </Box>
-              <Typography variant="h4" component="span" noWrap>{appName}</Typography>
+              <Typography variant="h4" component="span" noWrap>{appName()}</Typography>
             </Stack>
             {destinations.map((d, i) => (
               <Stack key={d.to} component={Link} to={d.to} direction="row" alignItems="center" spacing={1.5} aria-current={sel(i) ? "page" : undefined}
@@ -43,7 +45,7 @@ export default function AppShell() {
             ))}
           </Box>
         ) : (
-          <Stack component="nav" aria-label="Main" alignItems="center" spacing={1.5} sx={{ width: 96, flexShrink: 0, bgcolor: r.surfaceContainer, pt: 3, position: "sticky", top: 0, height: "100vh" }}>
+          <Stack component="nav" aria-label={t("Main")} alignItems="center" spacing={1.5} sx={{ width: 96, flexShrink: 0, bgcolor: r.surfaceContainer, pt: 3, position: "sticky", top: 0, height: "100vh" }}>
             <Box sx={{ width: 48, height: 48, borderRadius: 4, bgcolor: r.primaryContainer, color: r.onPrimaryContainer, display: "grid", placeItems: "center", mb: 3 }} aria-hidden>
               <Favorite />
             </Box>
@@ -65,7 +67,7 @@ export default function AppShell() {
   return (
     <Box sx={{ pb: "96px" }}>
       <><ScrollManager /><Outlet /></>
-      <BottomNavigation component="nav" aria-label="Main" value={current} showLabels sx={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 10 }}>
+      <BottomNavigation component="nav" aria-label={t("Main")} value={current} showLabels sx={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 10 }}>
         {destinations.map((d) => (
           <BottomNavigationAction
             key={d.to}

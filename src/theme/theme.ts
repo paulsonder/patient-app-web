@@ -25,7 +25,7 @@ export function buildTheme() {
     },
     shape: { borderRadius: 4 },
     typography: {
-      fontFamily: '"Noto Sans", Arial, sans-serif',
+      fontFamily: '"Noto Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", Arial, sans-serif',
       h1: typeScale.headlineMedium,
       h2: typeScale.headlineSmall,
       h3: typeScale.titleLarge,
