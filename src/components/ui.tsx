@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Box, Button, Chip, IconButton, ListItemButton, Paper, Skeleton, Stack, Typography } from "@mui/material";
+import { Box, Button, Chip, IconButton, List, ListItemButton, Paper, Skeleton, Stack, Typography } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import ArrowBack from "@mui/icons-material/ArrowBack";
 import ChevronRight from "@mui/icons-material/ChevronRight";
@@ -91,6 +91,15 @@ export function Row({ icon, iconTone, title, subtitle, meta, trailing, onClick, 
     <ListItemButton onClick={onClick} sx={sx}>{content}</ListItemButton>
   ) : (
     <Box sx={{ ...sx, py: 1.5 }}>{content}</Box>
+  );
+}
+
+/** A list on a white card, as used for "All records" on History. */
+export function ListCard({ children, label }: { children: ReactNode; label?: string }) {
+  return (
+    <Paper sx={(t) => ({ borderRadius: 4, p: 0.5, bgcolor: t.roles.surfaceContainerLow })}>
+      <List disablePadding aria-label={label}>{children}</List>
+    </Paper>
   );
 }
 

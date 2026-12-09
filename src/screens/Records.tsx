@@ -1,4 +1,4 @@
-import { Button, Chip, List, Stack, Typography } from "@mui/material";
+import { Button, Chip, Stack, Typography } from "@mui/material";
 import Warning from "@mui/icons-material/Warning";
 import Assignment from "@mui/icons-material/Assignment";
 import Medication from "@mui/icons-material/Medication";
@@ -13,7 +13,7 @@ import Person from "@mui/icons-material/Person";
 import { useTheme } from "@mui/material/styles";
 import { useResources, useSource } from "../session";
 import { byDateDesc, isImaging, sameDrug, toAllergy, toCondition, toDocument, toImaging, toImmunization, toMedicationStatement, toPrescription } from "../fhir/mappers";
-import { Card, LoadingRows, Note, Page, QueryState, Row, SectionLabel, StatusChip } from "../components/ui";
+import { Card, ListCard, LoadingRows, Note, Page, QueryState, Row, SectionLabel, StatusChip } from "../components/ui";
 import { exportSummary } from "./MyHealth";
 
 export function Allergies() {
@@ -24,12 +24,12 @@ export function Allergies() {
       <Note>Recorded by {source.provider.name}. If something is missing or wrong, tell your care team.</Note>
       <QueryState q={q} what="Allergies" icon={<Warning />} provider={source.provider.name}>
         {(items) => (
-          <List disablePadding>
+          <ListCard label="Allergies">
             {items.map((a) => (
               <Row key={a.id} icon={<Warning />} iconTone={a.tone === "error" ? "alert" : "neutral"} title={a.name} subtitle={a.reaction}
                 meta={<><StatusChip tone={a.tone} label={a.risk} />{a.category && <StatusChip tone="neutral" label={a.category} />}{a.unconfirmed && <StatusChip tone="neutral" label="Unconfirmed" />}</>} />
             ))}
-          </List>
+          </ListCard>
         )}
       </QueryState>
     </Page>
@@ -47,9 +47,11 @@ export function Conditions() {
           <>
             {[["Active", items.filter((c) => c.active)], ["Past", items.filter((c) => !c.active)]].map(([label, list]) =>
               (list as typeof items).length ? (
-                <Stack key={label as string}>
+                <Stack key={label as string} spacing={1}>
                   <SectionLabel>{label as string}</SectionLabel>
-                  {(list as typeof items).map((c) => <Row key={c.id} icon={<Assignment />} title={c.name} subtitle={[c.when, c.recorder].filter(Boolean).join(" · ")} meta={<StatusChip tone={c.active ? "info" : "neutral"} label={c.active ? "Active" : "Resolved"} />} />)}
+                  <ListCard label={label as string}>
+                    {(list as typeof items).map((c) => <Row key={c.id} icon={<Assignment />} title={c.name} subtitle={[c.when, c.recorder].filter(Boolean).join(" · ")} meta={<StatusChip tone={c.active ? "info" : "neutral"} label={c.active ? "Active" : "Resolved"} />} />)}
+                  </ListCard>
                 </Stack>
               ) : null,
             )}
@@ -72,9 +74,11 @@ export function Medications() {
           <>
             {[["Taking now", items.filter((m) => m.active)], ["Stopped", items.filter((m) => !m.active)]].map(([label, list]) =>
               (list as typeof items).length ? (
-                <Stack key={label as string}>
+                <Stack key={label as string} spacing={1}>
                   <SectionLabel>{label as string}</SectionLabel>
+                  <ListCard label={label as string}>
                   {(list as typeof items).map((m) => <Row key={m.id} icon={<Medication />} title={m.name} subtitle={m.how} meta={<StatusChip tone={m.active ? "success" : "neutral"} label={m.active ? "Active" : m.status} />} onClick={() => navigate(`/health/medications/${encodeURIComponent(m.id)}`)} />)}
+                  </ListCard>
                 </Stack>
               ) : null,
             )}
@@ -160,7 +164,7 @@ export function Immunizations() {
     <Page title="Immunizations" back actions={<Button startIcon={<Download />} onClick={exportSummary}>Download</Button>}>
       <Note>Download a record to share with a school, employer or travel clinic.</Note>
       <QueryState q={q} what="Immunizations" icon={<Vaccines />} provider={source.provider.name}>
-        {(items) => <List disablePadding>{items.map((i) => <Row key={i.id} icon={<Vaccines />} title={i.name} subtitle={[i.date, i.dose].filter(Boolean).join(" · ")} meta={i.lot || i.place ? <Typography variant="caption" color="text.secondary">{[i.lot, i.place].filter(Boolean).join(" · ")}</Typography> : undefined} />)}</List>}
+        {(items) => <ListCard label="Immunizations">{items.map((i) => <Row key={i.id} icon={<Vaccines />} title={i.name} subtitle={[i.date, i.dose].filter(Boolean).join(" · ")} meta={i.lot || i.place ? <Typography variant="caption" color="text.secondary">{[i.lot, i.place].filter(Boolean).join(" · ")}</Typography> : undefined} />)}</ListCard>}
       </QueryState>
     </Page>
   );
@@ -203,9 +207,9 @@ export function Documents() {
               <Stack direction="row" spacing={1} sx={{ overflowX: "auto" }}>
                 {kinds.map((k) => <Chip key={k} label={k} variant={k === filter ? "filled" : "outlined"} color={k === filter ? "secondary" : "default"} onClick={() => setFilter(k)} />)}
               </Stack>
-              <List disablePadding>
+              <ListCard label="Documents">
                 {shown.map((d) => <Row key={d.id} icon={<Description />} title={d.title} subtitle={[d.date, d.contentType, d.author].filter(Boolean).join(" · ")} onClick={d.url ? () => window.open(d.url, "_blank", "noopener") : undefined} chevron={!!d.url} />)}
-              </List>
+              </ListCard>
             </>
           );
         }}
