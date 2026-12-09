@@ -66,6 +66,6 @@ export const providers: Provider[] = [
   ),
 ].filter((p): p is Provider => p !== null);
 
-export const defaultTheme: ThemeName = env.VITE_DEFAULT_THEME === "nhs" ? "nhs" : "baseline";
+export const defaultTheme: ThemeName = env.VITE_DEFAULT_THEME === "baseline" ? "baseline" : "nhs";
 
 export const appName: string = env.VITE_APP_NAME ?? "Your health record";
