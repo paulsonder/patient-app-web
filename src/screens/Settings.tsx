@@ -7,7 +7,8 @@ import Info from "@mui/icons-material/Info";
 import Logout from "@mui/icons-material/Logout";
 import { useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { usePatient, useSession, useSource } from "../session";
+import { usePatient, usePatients, useSession, useSource } from "../session";
+import Group from "@mui/icons-material/Group";
 import { initials, patientName } from "../fhir/mappers";
 import { Page, Row, SectionLabel } from "../components/ui";
 import { useThemeMode } from "../theme/ThemeMode";
@@ -22,6 +23,7 @@ export default function Settings() {
   const navigate = useNavigate();
   const qc = useQueryClient();
   const name = patientName(patient.data);
+  const people = usePatients();
   return (
     <Page title="Settings" back>
       <Stack direction="row" spacing={2} alignItems="center" sx={{ px: 1 }}>
@@ -32,6 +34,7 @@ export default function Settings() {
         </Box>
       </Stack>
       <SectionLabel>Your account</SectionLabel>
+      <Row icon={<Group />} title="People you can see" subtitle={people.data?.map((p) => (p.isSelf ? "You" : p.name)).join(", ") ?? "…"} />
       <Row icon={<LocalHospital />} title="Connected provider" subtitle={source.kind === "demo" ? `${source.provider.name} (synthetic data)` : source.provider.name} />
       <SectionLabel>Preferences</SectionLabel>
       <Row icon={<Language />} title="Language" subtitle="English — more languages are planned" />
