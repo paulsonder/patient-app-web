@@ -86,8 +86,8 @@ section{padding:40px 0 8px}
 h2{font-size:28px;line-height:36px;font-weight:400;margin:0 0 8px}
 h3{font-size:16px;line-height:24px;font-weight:500;margin:24px 0 12px}
 p.lead{color:var(--on-surface-variant);max-width:720px;margin:0 0 16px}
-.card{background:var(--surface-container-low);border-radius:16px;padding:16px}
-.card > .title{display:flex;align-items:center;font-size:16px;line-height:24px;font-weight:500;margin-bottom:8px}
+.card{background:var(--surface-container-low);border-radius:16px;padding:8px 0;overflow:hidden}
+.card > .title{display:flex;align-items:center;font-size:16px;line-height:24px;font-weight:500;margin-bottom:4px;padding:8px 16px 0}
 .card > .title span{flex:1}
 .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
 .swatch{margin:0;background:var(--surface-container-low);border:1px solid var(--outline-variant);border-radius:12px;overflow:hidden}
@@ -175,6 +175,7 @@ footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
   <h2>Shape, spacing &amp; layout</h2>
   <table class="tokens">
     <tr><td>Cards</td><td>16px corners · 16px padding · Surface container low · no shadow</td></tr>
+    <tr><td>List cards</td><td>Flush: rows run edge to edge (8px top and bottom padding), so hover states and dividers reach the card edge; the title keeps 16px padding</td></tr>
     <tr><td>Status chips</td><td>24px tall · 8px corners · Label medium</td></tr>
     <tr><td>Filter chips</td><td>32px tall · 8px corners · Label large · 16px side padding</td></tr>
     <tr><td>Buttons</td><td>Fully rounded · 40px min height (48px in the appointment card) · 16px side padding</td></tr>
