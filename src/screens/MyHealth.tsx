@@ -7,7 +7,6 @@ import Science from "@mui/icons-material/Science";
 import Image from "@mui/icons-material/Image";
 import Description from "@mui/icons-material/Description";
 import Download from "@mui/icons-material/Download";
-import Share from "@mui/icons-material/Share";
 import { useNavigate } from "react-router-dom";
 import { useResources, useSource, usePatient } from "../session";
 import { byDateDesc, isImaging, isLab, patientName, toAllergy, toCondition, toDocument, toImaging, toImmunization, toMedicationStatement, toResult } from "../fhir/mappers";
@@ -15,11 +14,6 @@ import { Card, Page, Row, StatusChip } from "../components/ui";
 
 export function exportSummary() {
   window.print();
-}
-export async function shareSummary(title: string) {
-  const data = { title, text: "My health record", url: window.location.origin };
-  if (navigator.share) await navigator.share(data).catch(() => {});
-  else await navigator.clipboard?.writeText(window.location.origin);
 }
 
 export default function MyHealth() {
@@ -62,7 +56,6 @@ export default function MyHealth() {
       maxWidth={1100}
       actions={
         <Stack direction="row" spacing={1} sx={{ display: { xs: "none", md: "flex" } }} className="no-print">
-          <Button startIcon={<Share />} onClick={() => shareSummary(patientName(patient.data))}>Share</Button>
           <Button variant="contained" color="secondary" startIcon={<Download />} onClick={exportSummary}>Download summary</Button>
         </Stack>
       }
@@ -99,7 +92,6 @@ export default function MyHealth() {
         <Typography variant="h5" component="h2" sx={{ mb: 1 }}>Take your record with you</Typography>
         <Stack direction="row" spacing={1}>
           <Button variant="contained" color="secondary" startIcon={<Download />} onClick={exportSummary}>Download summary (PDF)</Button>
-          <Button startIcon={<Share />} onClick={() => shareSummary(patientName(patient.data))}>Share</Button>
         </Stack>
       </Box>
     </Page>
