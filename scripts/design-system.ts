@@ -200,7 +200,7 @@ footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
       <div class="appt"><div class="h"><span>Next appointment</span><span class="status s-info">In 3 days</span></div>
       <div class="when">Sat, Dec 12 · 10:00–10:30</div>
       <div class="info"><span>${svg("Person")}Dr. John Cooper Clarke · General medicine</span><span>${svg("Place")}Acme District Hospital</span></div>
-      <div class="flex" style="margin-top:12px"><a class="btn" style="color:var(--on-secondary-container)">${svg("Place")}Directions</a><a class="btn btn-text">${svg("CalendarMonth")}Add to calendar</a></div></div>
+      <div class="flex" style="margin-top:12px"><a class="btn" style="color:var(--on-secondary-container)">${svg("Place")}Directions</a><a class="btn" style="color:var(--on-secondary-container)">${svg("CalendarMonth")}Add to calendar</a></div></div>
     </div>
     <div>
       <h3>Card with list</h3>

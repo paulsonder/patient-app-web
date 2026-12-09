@@ -49,7 +49,7 @@ function NextAppointment({ next, loading }: { next?: AppointmentVM; loading: boo
       </Stack>
       <Stack direction="row" spacing={1} sx={{ mt: 1.5, flexWrap: "wrap" }}>
         {next.where && <Button startIcon={<Place />} href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(next.where)}`} target="_blank" rel="noopener" sx={{ color: r.onSecondaryContainer, minHeight: 48, px: 2 }}>Directions</Button>}
-        <Button startIcon={<CalendarMonth />} href={icsFor(next.title, next.start)} download="appointment.ics" sx={{ minHeight: 48, px: 2 }}>Add to calendar</Button>
+        <Button startIcon={<CalendarMonth />} href={icsFor(next.title, next.start)} download="appointment.ics" sx={{ color: r.onSecondaryContainer, minHeight: 48, px: 2 }}>Add to calendar</Button>
       </Stack>
     </Card>
   );
