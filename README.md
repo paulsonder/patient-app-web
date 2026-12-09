@@ -70,7 +70,7 @@ The server needs:
 
 | Screen | Resources |
 | --- | --- |
-| Home, My health | Patient, AllergyIntolerance, Condition, MedicationStatement, Immunization |
+| Home, History | Patient, AllergyIntolerance, Condition, MedicationStatement, Immunization |
 | Lab results | Observation (`category=laboratory`) |
 | Imaging | DiagnosticReport (radiology categories) |
 | Documents | DocumentReference |

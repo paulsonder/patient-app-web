@@ -58,7 +58,7 @@ export default function MyHealth() {
 
   return (
     <Page
-      title="My health"
+      title="History"
       maxWidth={1100}
       actions={
         <Stack direction="row" spacing={1} sx={{ display: { xs: "none", md: "flex" } }} className="no-print">
