@@ -5,6 +5,7 @@ import Favorite from "@mui/icons-material/Favorite";
 import CalendarMonth from "@mui/icons-material/CalendarMonth";
 import Inbox from "@mui/icons-material/Inbox";
 import { Link, Outlet, useLocation } from "react-router-dom";
+import ScrollManager from "./ScrollManager";
 
 const destinations = [
   { label: "Home", to: "/home", icon: <Home /> },
@@ -35,7 +36,7 @@ export default function AppShell() {
           ))}
         </Stack>
         <Box sx={{ flex: 1, px: 6, minWidth: 0 }}>
-          <Outlet />
+          <><ScrollManager /><Outlet /></>
         </Box>
       </Box>
     );
@@ -43,7 +44,7 @@ export default function AppShell() {
 
   return (
     <Box sx={{ pb: "96px" }}>
-      <Outlet />
+      <><ScrollManager /><Outlet /></>
       <BottomNavigation component="nav" aria-label="Main" value={current} showLabels sx={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 10 }}>
         {destinations.map((d) => (
           <BottomNavigationAction
