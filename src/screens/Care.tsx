@@ -179,8 +179,7 @@ function CareOverview() {
   ];
 
   return (
-    <Page title="My care">
-      <Typography variant="caption" color="text.secondary" sx={{ mt: -1 }}>{patientName(patient.data)} · from {source.provider.name}</Typography>
+    <Page title="My care" subtitle={`${patientName(patient.data)} · from ${source.provider.name}`}>
       <Grid container spacing={2}>
         <Grid size={{ xs: 12, md: 6 }}>
           <Card title="Coming up">

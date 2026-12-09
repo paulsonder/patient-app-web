@@ -52,14 +52,13 @@ export default function MyHealth() {
 
   return (
     <Page
-      title="History"
+      title="History" subtitle={`${patientName(patient.data)} · from ${source.provider.name}`}
       actions={
         <Stack direction="row" spacing={1} sx={{ display: { xs: "none", md: "flex" } }} className="no-print">
           <Button variant="contained" color="secondary" startIcon={<Download />} onClick={exportSummary}>Download summary</Button>
         </Stack>
       }
     >
-      <Typography variant="caption" color="text.secondary" sx={{ mt: -1 }}>{patientName(patient.data)} · from {source.provider.name}</Typography>
       <Grid container spacing={2}>
         <Grid size={{ xs: 12, md: 4 }}>
           <Card title="Important to know">

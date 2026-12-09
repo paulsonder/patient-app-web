@@ -32,24 +32,30 @@ export function IconBubble({ icon, tone = "neutral", size = 40 }: { icon: ReactN
   );
 }
 
-export function Page({ title, back, actions, children, maxWidth = 1100 }: { title: string; back?: boolean; actions?: ReactNode; children: ReactNode; maxWidth?: number }) {
+/** Page header follows the Home greeting: headline title, body subtitle, 32px above (24px on phone), 24px below. */
+export function Page({ title, subtitle, back, actions, children, maxWidth = 1100 }: { title: ReactNode; subtitle?: ReactNode; back?: boolean; actions?: ReactNode; children: ReactNode; maxWidth?: number }) {
   const navigate = useNavigate();
   return (
-    <Box component="main" sx={{ maxWidth, mx: "auto", pb: 4 }}>
-      <Stack direction="row" alignItems="center" spacing={1} sx={{ px: { xs: 1, md: 0 }, py: { xs: 1, md: 3 }, minHeight: 64 }}>
+    <Box component="main" sx={{ maxWidth, mx: "auto", pt: { xs: 3, md: 4 }, pb: 4, px: { xs: 2, md: 0 } }}>
+      <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 3 }}>
         {back && (
-          <IconButton aria-label="Back" onClick={() => navigate(-1)}>
+          <IconButton aria-label="Back" onClick={() => navigate(-1)} sx={{ ml: -1 }}>
             <ArrowBack />
           </IconButton>
         )}
-        <Typography variant="h3" component="h1" sx={{ flex: 1, pl: back ? 0 : 1, fontSize: { md: 28 } }}>
-          {title}
-        </Typography>
+        <Box sx={{ flex: 1, minWidth: 0 }}>
+          <Typography variant="h1" sx={{ fontSize: { xs: 24, md: 28 }, lineHeight: { xs: "32px", md: "36px" } }}>
+            {title}
+          </Typography>
+          {subtitle && (
+            <Typography variant="body2" color="text.secondary">
+              {subtitle}
+            </Typography>
+          )}
+        </Box>
         {actions}
       </Stack>
-      <Stack spacing={2} sx={{ px: { xs: 2, md: 0 } }}>
-        {children}
-      </Stack>
+      <Stack spacing={2}>{children}</Stack>
     </Box>
   );
 }
