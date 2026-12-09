@@ -1,17 +1,14 @@
 import { Box, BottomNavigation, BottomNavigationAction, Stack, Typography, useMediaQuery } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
-import Home from "@mui/icons-material/Home";
 import Favorite from "@mui/icons-material/Favorite";
-import CalendarMonth from "@mui/icons-material/CalendarMonth";
-import Inbox from "@mui/icons-material/Inbox";
+import { InboxIcon, MedicalHistoryIcon, MyCareIcon } from "./navIcons";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import ScrollManager from "./ScrollManager";
 
 const destinations = [
-  { label: "Home", to: "/home", icon: <Home /> },
-  { label: "History", to: "/health", icon: <Favorite /> },
-  { label: "My care", to: "/care", icon: <CalendarMonth /> },
-  { label: "Inbox", to: "/inbox", icon: <Inbox /> },
+  { label: "My care", to: "/care", icon: <MyCareIcon /> },
+  { label: "Medical history", to: "/health", icon: <MedicalHistoryIcon /> },
+  { label: "Inbox", to: "/inbox", icon: <InboxIcon /> },
 ];
 
 export default function AppShell() {

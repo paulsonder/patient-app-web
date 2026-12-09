@@ -30,7 +30,7 @@ export default function SignIn() {
       await startLaunch(p); // SMART providers redirect away here
       if (p.kind === "demo") {
         setSource(await resumeSession());
-        navigate("/home");
+        navigate("/care");
       }
     } catch (e) {
       setError(`Couldn’t start sign-in with ${p.name}. ${(e as Error).message ?? ""}`);
