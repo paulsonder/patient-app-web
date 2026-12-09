@@ -8,7 +8,7 @@ import { Link, Outlet, useLocation } from "react-router-dom";
 
 const destinations = [
   { label: "Home", to: "/home", icon: <Home /> },
-  { label: "My health", to: "/health", icon: <Favorite /> },
+  { label: "History", to: "/health", icon: <Favorite /> },
   { label: "My care", to: "/care", icon: <CalendarMonth /> },
   { label: "Inbox", to: "/inbox", icon: <Inbox /> },
 ];
