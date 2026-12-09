@@ -105,7 +105,7 @@ function DesktopHome({ d }: { d: HomeData }) {
   const first = d.patient.data?.name?.[0]?.given?.[0] ?? d.name.split(" ")[0];
   const cell = { borderColor: r.outlineVariant, px: 0, py: 1.75 };
   return (
-    <Box component="main" sx={{ maxWidth: 1248, pt: 4, pb: 4 }}>
+    <Box component="main" sx={{ maxWidth: 1100, mx: "auto", pt: 4, pb: 4 }}>
       <Stack direction="row" alignItems="center" spacing={2} sx={{ mb: 3 }}>
         <Box sx={{ flex: 1 }}>
           <Typography variant="h1">{d.patient.isPending ? <Skeleton width={280} /> : self ? `${greeting()}, ${first}` : `${d.name}’s record`}</Typography>
