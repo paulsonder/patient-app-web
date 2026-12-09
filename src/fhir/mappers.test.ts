@@ -7,8 +7,8 @@ const of = <T extends fhir4.FhirResource>(type: T["resourceType"]) => demoResour
 describe("mappers", () => {
   it("reads names and initials", () => {
     const p = of<fhir4.Patient>("Patient")[0];
-    expect(patientName(p)).toBe("Paul Adams");
-    expect(initials("Paul Adams")).toBe("PA");
+    expect(patientName(p)).toBe("John Doe");
+    expect(initials("John Doe")).toBe("JD");
     expect(patientName(undefined)).toBe("Patient");
   });
 

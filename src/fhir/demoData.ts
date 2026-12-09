@@ -1,7 +1,7 @@
 // Synthetic demo patient. No real person. Dates are relative to today so the
 // demo always has an upcoming appointment and recent results.
 
-export const DEMO_PATIENT_ID = "demo-paul-adams";
+export const DEMO_PATIENT_ID = "demo-john-doe";
 const subject = { reference: `Patient/${DEMO_PATIENT_ID}` };
 const patient = subject;
 
@@ -50,7 +50,7 @@ export const demoResources: fhir4.FhirResource[] = [
   {
     resourceType: "Patient",
     id: DEMO_PATIENT_ID,
-    name: [{ given: ["Paul"], family: "Adams", text: "Paul Adams" }],
+    name: [{ given: ["John"], family: "Doe", text: "John Doe" }],
     gender: "male",
     birthDate: "1979-04-02",
     managingOrganization: { display: "Acme District Hospital" },
@@ -163,7 +163,7 @@ export const demoResources: fhir4.FhirResource[] = [
     serviceType: [{ text: "General medicine" }],
     patientInstruction: "Bring your medication list.",
     participant: [
-      { actor: { ...subject, display: "Paul Adams" }, status: "accepted" },
+      { actor: { ...subject, display: "John Doe" }, status: "accepted" },
       { actor: { display: "Dr. John Cooper Clarke" }, status: "accepted" },
       { actor: { display: "Acme District Hospital, Outpatients" }, status: "accepted" },
     ],
@@ -175,7 +175,7 @@ export const demoResources: fhir4.FhirResource[] = [
     start: iso(21, "14:00:00"),
     description: "Diabetes education group",
     participant: [
-      { actor: { ...subject, display: "Paul Adams" }, status: "accepted" },
+      { actor: { ...subject, display: "John Doe" }, status: "accepted" },
       { actor: { display: "Riverside Health Centre, Room 2" }, status: "accepted" },
     ],
   },
@@ -186,7 +186,7 @@ export const demoResources: fhir4.FhirResource[] = [
     start: iso(-10, "10:00:00"),
     serviceType: [{ text: "General medicine" }],
     participant: [
-      { actor: { ...subject, display: "Paul Adams" }, status: "accepted" },
+      { actor: { ...subject, display: "John Doe" }, status: "accepted" },
       { actor: { display: "Dr. John Cooper Clarke" }, status: "accepted" },
     ],
   },
