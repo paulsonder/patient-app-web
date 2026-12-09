@@ -39,7 +39,7 @@ function NextAppointment({ next, loading }: { next?: AppointmentVM; loading: boo
   return (
     <Card tone="accent" sx={{ p: 2.5 }}>
       <Stack direction="row" alignItems="center" sx={{ mb: 1.5 }}>
-        <Typography variant="subtitle2" sx={{ flex: 1 }}>Next appointment</Typography>
+        <Typography variant="h4" component="h2" sx={{ flex: 1 }}>Next appointment</Typography>
         <StatusChip tone="info" label={next.relative} />
       </Stack>
       <Typography variant={wide ? "h2" : "h3"} component="p" sx={{ mb: 1.5 }}>{next.when}</Typography>
