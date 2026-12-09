@@ -8,7 +8,7 @@ and records. The app knows nothing about the system behind the server; Ozone HIS
 
 - Web first (responsive, phone and desktop), Android later
 - Browser-only: a static build with no backend, so it can be hosted anywhere
-- Themeable: NHS colour scheme by default, Material 3 baseline as an alternative, Noto Sans type
+- NHS colour scheme on Material 3 colour roles, Noto Sans type
 - Includes an offline **demo provider** with a synthetic patient
 
 ## Quick start
@@ -37,7 +37,6 @@ Values are compiled into the browser bundle, so **never put secrets here**.
 | Variable | Purpose | Default |
 | --- | --- | --- |
 | `VITE_APP_NAME` | Name on the sign-in screen | `Your health record` |
-| `VITE_DEFAULT_THEME` | `nhs` or `baseline` (Material 3) | `nhs` |
 | `VITE_ENABLE_DEMO` | Show the synthetic demo provider | `true` |
 | `VITE_SANDBOX_ISS` | SMART sandbox FHIR base URL | SMART Health IT R4, patient standalone launch |
 | `VITE_PROVIDER_NAME` / `_DESCRIPTION` | Your provider's display name | – |
@@ -138,12 +137,11 @@ fhir/demo/            exported FHIR transaction Bundles
 ## Design
 
 Designs live in Figma (file "App"; the current screens are on the page "Version 3 – As built").
-Colour roles in `src/theme/tokens.ts` mirror the Figma "Theme" variable collection; add a brand
-by adding a mode in both places.
+Colour roles in `src/theme/tokens.ts` mirror the Figma "Theme" variable collection; keep the two in sync.
 
 **Design system page:** [`public/design-system.html`](public/design-system.html), live at
 [/design-system.html](https://patient-app-web.vercel.app/design-system.html). It covers colour roles
-(NHS and M3 baseline), the type scale, shape and spacing, components and icons. It is generated from
+(NHS), the type scale, shape and spacing, components and icons. It is generated from
 `src/theme/tokens.ts` and `src/theme/icons.ts` by `npm run design-system`, which also runs on every
 build, so it can't drift from the app. Don't edit the HTML by hand.
 

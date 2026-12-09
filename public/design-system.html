@@ -8,7 +8,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--primary:#005eb8;--on-primary:#ffffff;--primary-container:#ccdff1;--on-primary-container:#003087;--secondary:#4c6272;--secondary-container:#ccdff1;--on-secondary-container:#003087;--tertiary-container:#fff1d2;--on-tertiary-container:#664a0b;--error:#d5281b;--error-container:#f7d4d1;--on-error-container:#801810;--success-container:#cce5d8;--on-success-container:#004c23;--primary-button:#007f3b;--surface:#f0f4f5;--on-surface:#212b32;--on-surface-variant:#4c6272;--surface-container:#ffffff;--surface-container-low:#ffffff;--surface-container-high:#e8edee;--surface-container-highest:#d8dde0;--outline:#768692;--outline-variant:#d8dde0;}
-:root[data-theme="baseline"]{--primary:#6750a4;--on-primary:#ffffff;--primary-container:#eaddff;--on-primary-container:#4f378a;--secondary:#625b71;--secondary-container:#e8def8;--on-secondary-container:#4a4459;--tertiary-container:#ffd8e4;--on-tertiary-container:#633b48;--error:#b3261e;--error-container:#f9dedc;--on-error-container:#852221;--success-container:#e8def8;--on-success-container:#4a4459;--primary-button:#6750a4;--surface:#fef7ff;--on-surface:#1d1b20;--on-surface-variant:#49454f;--surface-container:#f3edf7;--surface-container-low:#f7f2fa;--surface-container-high:#ece6f0;--surface-container-highest:#e6e0e9;--outline:#79747e;--outline-variant:#cac4d0;}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Noto Sans",system-ui,sans-serif;background:var(--surface);color:var(--on-surface);font-size:14px;line-height:20px}
 a{color:var(--primary)}
@@ -18,9 +17,6 @@ header.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bott
 .top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
 .top h1{font-size:22px;line-height:28px;font-weight:400;margin:0;flex:1}
 .top nav a{margin-right:16px;text-decoration:none;font-weight:500}
-.seg{display:inline-flex;border:1px solid var(--outline);border-radius:999px;overflow:hidden}
-.seg button{font:inherit;font-weight:500;border:0;background:transparent;color:var(--on-surface);padding:8px 16px;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--secondary-container);color:var(--on-secondary-container)}
 section{padding:40px 0 8px}
 h2{font-size:28px;line-height:36px;font-weight:400;margin:0 0 8px}
 h3{font-size:16px;line-height:24px;font-weight:500;margin:24px 0 12px}
@@ -90,130 +86,127 @@ footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
 <header class="top"><div class="wrap">
   <h1>Design system</h1>
   <nav><a href="#colour">Colour</a><a href="#type">Type</a><a href="#shape">Shape</a><a href="#components">Components</a><a href="#icons">Icons</a></nav>
-  <div class="seg" role="group" aria-label="Theme">
-    <button type="button" data-set="nhs" aria-pressed="true">NHS</button><button type="button" data-set="baseline" aria-pressed="false">M3 baseline</button>
-  </div>
 </div></header>
 <main class="wrap">
 <section>
   <h2>FHIR patient app</h2>
-  <p class="lead">Material 3, themed with NHS colours and set in Noto Sans. This page is generated from <code>src/theme/tokens.ts</code> and <code>src/theme/icons.ts</code>, the same files the app uses, and mirrors the “Theme” variables in Figma (file “App”). Use the switch above to preview the M3 baseline mode.</p>
+  <p class="lead">Material 3, themed with NHS colours and set in Noto Sans. This page is generated from <code>src/theme/tokens.ts</code> and <code>src/theme/icons.ts</code>, the same files the app uses, and mirrors the “Theme” variables in Figma (file “App”).</p>
   <p class="lead"><a href="/">Open the app</a> · <a href="https://github.com/paulsonder/patient-app-web">Source on GitHub</a></p>
 </section>
 
 <section id="colour">
   <h2>Colour</h2>
-  <p class="lead">Components only use colour roles, never raw hex. Add a brand by adding a mode with the same roles. Each role is paired with its “on” colour for text and icons on top of it.</p>
+  <p class="lead">NHS colours mapped to Material 3 colour roles. Components only use roles, never raw hex. Each role is paired with its “on” colour for text and icons on top of it.</p>
   
   <h3>Primary</h3>
   <div class="swatches">
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--primary);color:var(--on-primary)">Aa</div>
-      <figcaption><b>Primary</b><code>--primary</code><span class="hex" data-nhs="#005eb8" data-baseline="#6750a4">#005eb8</span><small>Links, text buttons, focus</small></figcaption>
+      <figcaption><b>Primary</b><code>--primary</code><span class="hex">#005eb8</span><small>Links, text buttons, focus</small></figcaption>
     </figure>
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--on-primary);color:var(--primary)">Aa</div>
-      <figcaption><b>On Primary</b><code>--on-primary</code><span class="hex" data-nhs="#ffffff" data-baseline="#ffffff">#ffffff</span></figcaption>
+      <figcaption><b>On Primary</b><code>--on-primary</code><span class="hex">#ffffff</span></figcaption>
     </figure>
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--primary-container);color:var(--on-primary-container)">Aa</div>
-      <figcaption><b>Primary Container</b><code>--primary-container</code><span class="hex" data-nhs="#ccdff1" data-baseline="#eaddff">#ccdff1</span><small>Info chips</small></figcaption>
+      <figcaption><b>Primary Container</b><code>--primary-container</code><span class="hex">#ccdff1</span><small>Info chips</small></figcaption>
     </figure>
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--on-primary-container);color:var(--surface)">Aa</div>
-      <figcaption><b>On Primary Container</b><code>--on-primary-container</code><span class="hex" data-nhs="#003087" data-baseline="#4f378a">#003087</span></figcaption>
+      <figcaption><b>On Primary Container</b><code>--on-primary-container</code><span class="hex">#003087</span></figcaption>
     </figure>
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--primary-button);color:var(--on-primary)">Aa</div>
-      <figcaption><b>Primary Button</b><code>--primary-button</code><span class="hex" data-nhs="#007f3b" data-baseline="#6750a4">#007f3b</span><small>Main call to action (NHS green)</small></figcaption>
+      <figcaption><b>Primary Button</b><code>--primary-button</code><span class="hex">#007f3b</span><small>Main call to action (NHS green)</small></figcaption>
     </figure>
   </div>
   <h3>Secondary & tertiary</h3>
   <div class="swatches">
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--secondary);color:var(--on-primary)">Aa</div>
-      <figcaption><b>Secondary</b><code>--secondary</code><span class="hex" data-nhs="#4c6272" data-baseline="#625b71">#4c6272</span><small>Selected filter chip</small></figcaption>
+      <figcaption><b>Secondary</b><code>--secondary</code><span class="hex">#4c6272</span><small>Selected filter chip</small></figcaption>
     </figure>
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--secondary-container);color:var(--on-secondary-container)">Aa</div>
-      <figcaption><b>Secondary Container</b><code>--secondary-container</code><span class="hex" data-nhs="#ccdff1" data-baseline="#e8def8">#ccdff1</span><small>Next appointment card, avatars, active nav indicator</small></figcaption>
+      <figcaption><b>Secondary Container</b><code>--secondary-container</code><span class="hex">#ccdff1</span><small>Next appointment card, avatars, active nav indicator</small></figcaption>
     </figure>
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--on-secondary-container);color:var(--surface)">Aa</div>
-      <figcaption><b>On Secondary Container</b><code>--on-secondary-container</code><span class="hex" data-nhs="#003087" data-baseline="#4a4459">#003087</span></figcaption>
+      <figcaption><b>On Secondary Container</b><code>--on-secondary-container</code><span class="hex">#003087</span></figcaption>
     </figure>
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--tertiary-container);color:var(--on-tertiary-container)">Aa</div>
-      <figcaption><b>Tertiary Container</b><code>--tertiary-container</code><span class="hex" data-nhs="#fff1d2" data-baseline="#ffd8e4">#fff1d2</span><small>Warning chips</small></figcaption>
+      <figcaption><b>Tertiary Container</b><code>--tertiary-container</code><span class="hex">#fff1d2</span><small>Warning chips</small></figcaption>
     </figure>
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--on-tertiary-container);color:var(--surface)">Aa</div>
-      <figcaption><b>On Tertiary Container</b><code>--on-tertiary-container</code><span class="hex" data-nhs="#664a0b" data-baseline="#633b48">#664a0b</span></figcaption>
+      <figcaption><b>On Tertiary Container</b><code>--on-tertiary-container</code><span class="hex">#664a0b</span></figcaption>
     </figure>
   </div>
   <h3>Status</h3>
   <div class="swatches">
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--error);color:var(--on-primary)">Aa</div>
-      <figcaption><b>Error</b><code>--error</code><span class="hex" data-nhs="#d5281b" data-baseline="#b3261e">#d5281b</span><small>Destructive actions, out-of-range marker</small></figcaption>
+      <figcaption><b>Error</b><code>--error</code><span class="hex">#d5281b</span><small>Destructive actions, out-of-range marker</small></figcaption>
     </figure>
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--error-container);color:var(--on-error-container)">Aa</div>
-      <figcaption><b>Error Container</b><code>--error-container</code><span class="hex" data-nhs="#f7d4d1" data-baseline="#f9dedc">#f7d4d1</span><small>High-risk / high result chips</small></figcaption>
+      <figcaption><b>Error Container</b><code>--error-container</code><span class="hex">#f7d4d1</span><small>High-risk / high result chips</small></figcaption>
     </figure>
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--on-error-container);color:var(--surface)">Aa</div>
-      <figcaption><b>On Error Container</b><code>--on-error-container</code><span class="hex" data-nhs="#801810" data-baseline="#852221">#801810</span></figcaption>
+      <figcaption><b>On Error Container</b><code>--on-error-container</code><span class="hex">#801810</span></figcaption>
     </figure>
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--success-container);color:var(--on-success-container)">Aa</div>
-      <figcaption><b>Success Container</b><code>--success-container</code><span class="hex" data-nhs="#cce5d8" data-baseline="#e8def8">#cce5d8</span><small>Active / normal chips</small></figcaption>
+      <figcaption><b>Success Container</b><code>--success-container</code><span class="hex">#cce5d8</span><small>Active / normal chips</small></figcaption>
     </figure>
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--on-success-container);color:var(--surface)">Aa</div>
-      <figcaption><b>On Success Container</b><code>--on-success-container</code><span class="hex" data-nhs="#004c23" data-baseline="#4a4459">#004c23</span></figcaption>
+      <figcaption><b>On Success Container</b><code>--on-success-container</code><span class="hex">#004c23</span></figcaption>
     </figure>
   </div>
   <h3>Surfaces</h3>
   <div class="swatches">
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--surface);color:var(--on-surface)">Aa</div>
-      <figcaption><b>Surface</b><code>--surface</code><span class="hex" data-nhs="#f0f4f5" data-baseline="#fef7ff">#f0f4f5</span><small>Page background</small></figcaption>
+      <figcaption><b>Surface</b><code>--surface</code><span class="hex">#f0f4f5</span><small>Page background</small></figcaption>
     </figure>
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--surface-container);color:var(--on-surface)">Aa</div>
-      <figcaption><b>Surface Container</b><code>--surface-container</code><span class="hex" data-nhs="#ffffff" data-baseline="#f3edf7">#ffffff</span></figcaption>
+      <figcaption><b>Surface Container</b><code>--surface-container</code><span class="hex">#ffffff</span></figcaption>
     </figure>
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--surface-container-low);color:var(--on-surface)">Aa</div>
-      <figcaption><b>Surface Container Low</b><code>--surface-container-low</code><span class="hex" data-nhs="#ffffff" data-baseline="#f7f2fa">#ffffff</span><small>Cards</small></figcaption>
+      <figcaption><b>Surface Container Low</b><code>--surface-container-low</code><span class="hex">#ffffff</span><small>Cards</small></figcaption>
     </figure>
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--surface-container-high);color:var(--on-surface)">Aa</div>
-      <figcaption><b>Surface Container High</b><code>--surface-container-high</code><span class="hex" data-nhs="#e8edee" data-baseline="#ece6f0">#e8edee</span><small>Icon bubbles, neutral chips, switcher pill</small></figcaption>
+      <figcaption><b>Surface Container High</b><code>--surface-container-high</code><span class="hex">#e8edee</span><small>Icon bubbles, neutral chips, switcher pill</small></figcaption>
     </figure>
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--surface-container-highest);color:var(--on-surface)">Aa</div>
-      <figcaption><b>Surface Container Highest</b><code>--surface-container-highest</code><span class="hex" data-nhs="#d8dde0" data-baseline="#e6e0e9">#d8dde0</span></figcaption>
+      <figcaption><b>Surface Container Highest</b><code>--surface-container-highest</code><span class="hex">#d8dde0</span></figcaption>
     </figure>
   </div>
   <h3>Text & lines</h3>
   <div class="swatches">
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--on-surface);color:var(--surface)">Aa</div>
-      <figcaption><b>On Surface</b><code>--on-surface</code><span class="hex" data-nhs="#212b32" data-baseline="#1d1b20">#212b32</span><small>Primary text</small></figcaption>
+      <figcaption><b>On Surface</b><code>--on-surface</code><span class="hex">#212b32</span><small>Primary text</small></figcaption>
     </figure>
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--on-surface-variant);color:var(--surface)">Aa</div>
-      <figcaption><b>On Surface Variant</b><code>--on-surface-variant</code><span class="hex" data-nhs="#4c6272" data-baseline="#49454f">#4c6272</span><small>Secondary text, icons</small></figcaption>
+      <figcaption><b>On Surface Variant</b><code>--on-surface-variant</code><span class="hex">#4c6272</span><small>Secondary text, icons</small></figcaption>
     </figure>
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--outline);color:var(--on-surface)">Aa</div>
-      <figcaption><b>Outline</b><code>--outline</code><span class="hex" data-nhs="#768692" data-baseline="#79747e">#768692</span></figcaption>
+      <figcaption><b>Outline</b><code>--outline</code><span class="hex">#768692</span></figcaption>
     </figure>
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--outline-variant);color:var(--on-surface)">Aa</div>
-      <figcaption><b>Outline Variant</b><code>--outline-variant</code><span class="hex" data-nhs="#d8dde0" data-baseline="#cac4d0">#d8dde0</span><small>Dividers, card outlines</small></figcaption>
+      <figcaption><b>Outline Variant</b><code>--outline-variant</code><span class="hex">#d8dde0</span><small>Dividers, card outlines</small></figcaption>
     </figure>
   </div>
 </section>
@@ -349,12 +342,5 @@ footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
 </section>
 <footer>Generated by <code>npm run design-system</code> from the app’s tokens. Don’t edit this file by hand.</footer>
 </main>
-<script>
-document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{
-  const t=b.dataset.set;document.documentElement.dataset.theme=t;
-  document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
-  document.querySelectorAll(".hex").forEach(h=>h.textContent=h.dataset[t]);
-}));
-</script>
 </body>
 </html>

@@ -3,14 +3,13 @@
  * can't drift from the code. Run: npm run design-system (also runs on build).
  */
 import { writeFileSync } from "node:fs";
-import { themes, typeScale, type ColourRoles, type ThemeName } from "../src/theme/tokens";
+import { colours, typeScale, type ColourRoles } from "../src/theme/tokens";
 import { iconPaths } from "../src/theme/icons";
 
 const kebab = (s: string) => s.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase());
 const label = (s: string) => s.replace(/([A-Z])/g, " $1").replace(/^./, (m) => m.toUpperCase());
 
-const cssVars = (name: ThemeName) =>
-  Object.entries(themes[name].colours).map(([k, v]) => `--${kebab(k)}:${v};`).join("");
+const cssVars = () => Object.entries(colours).map(([k, v]) => `--${kebab(k)}:${v};`).join("");
 
 // Material icons used across the app (filled set from @mui/icons-material).
 const mui: Record<string, string> = {
@@ -41,7 +40,7 @@ const roleGroups: [string, (keyof ColourRoles)[]][] = [
 const inkFor = (k: keyof ColourRoles): keyof ColourRoles => {
   if (k.startsWith("on")) return k === "onPrimary" ? "primary" : "surface";
   const on = ("on" + k[0].toUpperCase() + k.slice(1)) as keyof ColourRoles;
-  if (on in themes.nhs.colours) return on;
+  if (on in colours) return on;
   if (k.startsWith("surface") || k.startsWith("outline")) return "onSurface";
   return "onPrimary";
 };
@@ -68,7 +67,7 @@ const swatches = roleGroups.map(([g, keys]) => `
   <div class="swatches">${keys.map((k) => `
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--${kebab(k)});color:var(--${kebab(inkFor(k))})">Aa</div>
-      <figcaption><b>${label(k)}</b><code>--${kebab(k)}</code><span class="hex" data-nhs="${themes.nhs.colours[k]}" data-baseline="${themes.baseline.colours[k]}">${themes.nhs.colours[k]}</span>${usage[k] ? `<small>${usage[k]}</small>` : ""}</figcaption>
+      <figcaption><b>${label(k)}</b><code>--${kebab(k)}</code><span class="hex">${colours[k]}</span>${usage[k] ? `<small>${usage[k]}</small>` : ""}</figcaption>
     </figure>`).join("")}
   </div>`).join("");
 
@@ -93,8 +92,7 @@ const html = `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{${cssVars("nhs")}}
-:root[data-theme="baseline"]{${cssVars("baseline")}}
+:root{${cssVars()}}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Noto Sans",system-ui,sans-serif;background:var(--surface);color:var(--on-surface);font-size:14px;line-height:20px}
 a{color:var(--primary)}
@@ -104,9 +102,6 @@ header.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bott
 .top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
 .top h1{font-size:22px;line-height:28px;font-weight:400;margin:0;flex:1}
 .top nav a{margin-right:16px;text-decoration:none;font-weight:500}
-.seg{display:inline-flex;border:1px solid var(--outline);border-radius:999px;overflow:hidden}
-.seg button{font:inherit;font-weight:500;border:0;background:transparent;color:var(--on-surface);padding:8px 16px;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--secondary-container);color:var(--on-secondary-container)}
 section{padding:40px 0 8px}
 h2{font-size:28px;line-height:36px;font-weight:400;margin:0 0 8px}
 h3{font-size:16px;line-height:24px;font-weight:500;margin:24px 0 12px}
@@ -176,20 +171,17 @@ footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
 <header class="top"><div class="wrap">
   <h1>Design system</h1>
   <nav><a href="#colour">Colour</a><a href="#type">Type</a><a href="#shape">Shape</a><a href="#components">Components</a><a href="#icons">Icons</a></nav>
-  <div class="seg" role="group" aria-label="Theme">
-    <button type="button" data-set="nhs" aria-pressed="true">NHS</button><button type="button" data-set="baseline" aria-pressed="false">M3 baseline</button>
-  </div>
 </div></header>
 <main class="wrap">
 <section>
   <h2>FHIR patient app</h2>
-  <p class="lead">Material 3, themed with NHS colours and set in Noto Sans. This page is generated from <code>src/theme/tokens.ts</code> and <code>src/theme/icons.ts</code>, the same files the app uses, and mirrors the “Theme” variables in Figma (file “App”). Use the switch above to preview the M3 baseline mode.</p>
+  <p class="lead">Material 3, themed with NHS colours and set in Noto Sans. This page is generated from <code>src/theme/tokens.ts</code> and <code>src/theme/icons.ts</code>, the same files the app uses, and mirrors the “Theme” variables in Figma (file “App”).</p>
   <p class="lead"><a href="/">Open the app</a> · <a href="https://github.com/paulsonder/patient-app-web">Source on GitHub</a></p>
 </section>
 
 <section id="colour">
   <h2>Colour</h2>
-  <p class="lead">Components only use colour roles, never raw hex. Add a brand by adding a mode with the same roles. Each role is paired with its “on” colour for text and icons on top of it.</p>
+  <p class="lead">NHS colours mapped to Material 3 colour roles. Components only use roles, never raw hex. Each role is paired with its “on” colour for text and icons on top of it.</p>
   ${swatches}
 </section>
 
@@ -294,13 +286,6 @@ footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
 </section>
 <footer>Generated by <code>npm run design-system</code> from the app’s tokens. Don’t edit this file by hand.</footer>
 </main>
-<script>
-document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{
-  const t=b.dataset.set;document.documentElement.dataset.theme=t;
-  document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
-  document.querySelectorAll(".hex").forEach(h=>h.textContent=h.dataset[t]);
-}));
-</script>
 </body>
 </html>
 `;

@@ -1,4 +1,3 @@
-import type { ThemeName } from "./theme/tokens";
 
 // Deployment configuration. Everything here can be set per deployment with
 // environment variables (see .env.example) — no code changes needed.
@@ -68,7 +67,5 @@ export const providers: Provider[] = [
     env.VITE_PROVIDER_SCOPE,
   ),
 ].filter((p): p is Provider => p !== null);
-
-export const defaultTheme: ThemeName = env.VITE_DEFAULT_THEME === "baseline" ? "baseline" : "nhs";
 
 export const appName: string = env.VITE_APP_NAME ?? "Your health record";

@@ -1,7 +1,6 @@
-import { Avatar, Box, List, ListItemButton, MenuItem, Select, Stack, Typography } from "@mui/material";
+import { Avatar, Box, List, ListItemButton, Stack, Typography } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import LocalHospital from "@mui/icons-material/LocalHospital";
-import Palette from "@mui/icons-material/Palette";
 import Language from "@mui/icons-material/Language";
 import Info from "@mui/icons-material/Info";
 import Logout from "@mui/icons-material/Logout";
@@ -11,15 +10,12 @@ import { usePatient, usePatients, useSession, useSource } from "../session";
 import Group from "@mui/icons-material/Group";
 import { initials, patientName } from "../fhir/mappers";
 import { Page, Row, SectionLabel } from "../components/ui";
-import { useThemeMode } from "../theme/ThemeMode";
-import { themes, type ThemeName } from "../theme/tokens";
 
 export default function Settings() {
   const r = useTheme().roles;
   const source = useSource();
   const patient = usePatient();
   const { signOut } = useSession();
-  const { name: themeName, setName } = useThemeMode();
   const navigate = useNavigate();
   const qc = useQueryClient();
   const name = patientName(patient.data);
@@ -38,16 +34,6 @@ export default function Settings() {
       <Row icon={<LocalHospital />} title="Connected provider" subtitle={source.kind === "demo" ? `${source.provider.name} (synthetic data)` : source.provider.name} />
       <SectionLabel>Preferences</SectionLabel>
       <Row icon={<Language />} title="Language" subtitle="English — more languages are planned" />
-      <Row
-        icon={<Palette />}
-        title="Theme"
-        subtitle="Colour scheme"
-        trailing={
-          <Select size="small" value={themeName} onChange={(e) => setName(e.target.value as ThemeName)} aria-label="Theme">
-            {(Object.keys(themes) as ThemeName[]).map((t) => <MenuItem key={t} value={t}>{themes[t].label}</MenuItem>)}
-          </Select>
-        }
-      />
       <SectionLabel>About</SectionLabel>
       <Row icon={<Info />} title="Open-source licence" subtitle="Apache 2.0 · version 0.1.0" />
       <List disablePadding>
