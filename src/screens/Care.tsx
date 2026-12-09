@@ -179,7 +179,7 @@ function CareOverview() {
   ];
 
   return (
-    <Page title="My care" maxWidth={1100}>
+    <Page title="My care">
       <Typography variant="caption" color="text.secondary" sx={{ mt: -1 }}>{patientName(patient.data)} · from {source.provider.name}</Typography>
       <Grid container spacing={2}>
         <Grid size={{ xs: 12, md: 6 }}>

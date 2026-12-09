@@ -32,7 +32,7 @@ export function IconBubble({ icon, tone = "neutral", size = 40 }: { icon: ReactN
   );
 }
 
-export function Page({ title, back, actions, children, maxWidth = 960 }: { title: string; back?: boolean; actions?: ReactNode; children: ReactNode; maxWidth?: number }) {
+export function Page({ title, back, actions, children, maxWidth = 1100 }: { title: string; back?: boolean; actions?: ReactNode; children: ReactNode; maxWidth?: number }) {
   const navigate = useNavigate();
   return (
     <Box component="main" sx={{ maxWidth, mx: "auto", pb: 4 }}>

@@ -53,7 +53,6 @@ export default function MyHealth() {
   return (
     <Page
       title="History"
-      maxWidth={1100}
       actions={
         <Stack direction="row" spacing={1} sx={{ display: { xs: "none", md: "flex" } }} className="no-print">
           <Button variant="contained" color="secondary" startIcon={<Download />} onClick={exportSummary}>Download summary</Button>
