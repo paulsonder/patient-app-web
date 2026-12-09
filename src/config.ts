@@ -44,14 +44,14 @@ export const providers: Provider[] = [
     ? {
         id: "demo",
         name: "Demo District Hospital",
-        description: "Demo patient: John Doe · works offline",
+        description: "Demo patient John Doe · offline",
         kind: "demo" as const,
       }
     : null,
   smartProvider(
     "smart-sandbox",
     "SMART Health IT sandbox",
-    "Public test server · pick any test patient",
+    "Public test server · test patients",
     env.VITE_SANDBOX_ISS ??
       // Patient standalone launch, public client, patient picker.
       // The /sim/<…>/ segment is the SMART launcher's base64url launch options.
