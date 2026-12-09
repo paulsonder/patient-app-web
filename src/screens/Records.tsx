@@ -5,7 +5,6 @@ import Medication from "@mui/icons-material/Medication";
 import Vaccines from "@mui/icons-material/Vaccines";
 import Image from "@mui/icons-material/Image";
 import Description from "@mui/icons-material/Description";
-import Download from "@mui/icons-material/Download";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Autorenew from "@mui/icons-material/Autorenew";
@@ -14,7 +13,7 @@ import { useTheme } from "@mui/material/styles";
 import { useResources, useSource } from "../session";
 import { byDateDesc, isImaging, sameDrug, toAllergy, toCondition, toDocument, toImaging, toImmunization, toMedicationStatement, toPrescription } from "../fhir/mappers";
 import { Card, ListCard, LoadingRows, Note, Page, QueryState, Row, SectionTitle, StatusChip } from "../components/ui";
-import { exportSummary } from "./MyHealth";
+import { DownloadRecord } from "./MyHealth";
 
 export function Allergies() {
   const source = useSource();
@@ -161,11 +160,11 @@ export function Immunizations() {
   const source = useSource();
   const q = useResources("Immunization", toImmunization);
   return (
-    <Page title="Immunizations" back actions={<Button startIcon={<Download />} onClick={exportSummary}>Download</Button>}>
-      <Note>Download a record to share with a school, employer or travel clinic.</Note>
+    <Page title="Immunizations" back>
       <QueryState q={q} what="Immunizations" icon={<Vaccines />} provider={source.provider.name}>
         {(items) => <ListCard label="Immunizations">{items.map((i) => <Row key={i.id} icon={<Vaccines />} title={i.name} subtitle={[i.date, i.dose].filter(Boolean).join(" · ")} meta={i.lot || i.place ? <Typography variant="caption" color="text.secondary">{[i.lot, i.place].filter(Boolean).join(" · ")}</Typography> : undefined} />)}</ListCard>}
       </QueryState>
+      <DownloadRecord note="Download a record to share with a school, employer or travel clinic." />
     </Page>
   );
 }

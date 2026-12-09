@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Box, Button, Chip, IconButton, List, ListItemButton, Paper, Skeleton, Stack, Typography } from "@mui/material";
+import { Box, Button, Chip, useMediaQuery, IconButton, List, ListItemButton, Paper, Skeleton, Stack, Typography } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import ArrowBack from "@mui/icons-material/ArrowBack";
 import ChevronRight from "@mui/icons-material/ChevronRight";
@@ -7,7 +7,9 @@ import InfoOutlined from "@mui/icons-material/Info";
 import CloudOff from "@mui/icons-material/CloudOff";
 import Refresh from "@mui/icons-material/Refresh";
 import { useNavigate } from "react-router-dom";
-import type { Tone } from "../fhir/mappers";
+import { patientName, type Tone } from "../fhir/mappers";
+import { usePatient } from "../session";
+import PatientSwitcher from "./PatientSwitcher";
 
 export function StatusChip({ tone, label }: { tone: Tone; label: string }) {
   const r = useTheme().roles;
@@ -33,8 +35,10 @@ export function IconBubble({ icon, tone = "neutral", size = 40 }: { icon: ReactN
 }
 
 /** Page header follows the Home greeting: headline title, body subtitle, 32px above (24px on phone), 24px below. */
-export function Page({ title, subtitle, back, actions, children, maxWidth = 1100 }: { title: ReactNode; subtitle?: ReactNode; back?: boolean; actions?: ReactNode; children: ReactNode; maxWidth?: number }) {
+export function Page({ title, subtitle, back, actions, children, maxWidth = 1100, switcher = true }: { title: ReactNode; subtitle?: ReactNode; back?: boolean; actions?: ReactNode; children: ReactNode; maxWidth?: number; switcher?: boolean }) {
   const navigate = useNavigate();
+  const wide = useMediaQuery(useTheme().breakpoints.up("md"));
+  const patient = usePatient();
   return (
     <Box component="main" sx={{ maxWidth, mx: "auto", pt: { xs: 3, md: 4 }, pb: 4, px: { xs: 2, md: 0 } }}>
       <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 3 }}>
@@ -54,6 +58,7 @@ export function Page({ title, subtitle, back, actions, children, maxWidth = 1100
           )}
         </Box>
         {actions}
+        {switcher && patient.data && <PatientSwitcher name={patientName(patient.data)} detailed={wide} />}
       </Stack>
       <Stack spacing={2}>{children}</Stack>
     </Box>

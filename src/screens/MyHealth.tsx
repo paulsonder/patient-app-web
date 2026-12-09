@@ -10,7 +10,21 @@ import Download from "@mui/icons-material/Download";
 import { useNavigate } from "react-router-dom";
 import { useResources, useSource, usePatient } from "../session";
 import { byDateDesc, isImaging, isLab, patientName, toAllergy, toCondition, toDocument, toImaging, toImmunization, toMedicationStatement, toResult } from "../fhir/mappers";
-import { Card, Page, Row, SectionTitle, StatusChip } from "../components/ui";
+import type { ReactNode } from "react";
+import { Card, Note, Page, Row, SectionTitle, StatusChip } from "../components/ui";
+
+/** "Take your record with you" — sits at the bottom of a page. */
+export function DownloadRecord({ note }: { note?: ReactNode }) {
+  return (
+    <Stack spacing={2} className="no-print" sx={{ pt: 1 }}>
+      <SectionTitle>Take your record with you</SectionTitle>
+      {note && <Note>{note}</Note>}
+      <Box>
+        <Button variant="contained" color="secondary" startIcon={<Download />} onClick={exportSummary}>Download summary (PDF)</Button>
+      </Box>
+    </Stack>
+  );
+}
 
 export function exportSummary() {
   window.print();
@@ -53,11 +67,6 @@ export default function MyHealth() {
   return (
     <Page
       title="History" subtitle={`${patientName(patient.data)} · from ${source.provider.name}`}
-      actions={
-        <Stack direction="row" spacing={1} sx={{ display: { xs: "none", md: "flex" } }} className="no-print">
-          <Button variant="contained" color="secondary" startIcon={<Download />} onClick={exportSummary}>Download summary</Button>
-        </Stack>
-      }
     >
       <Grid container spacing={2}>
         <Grid size={{ xs: 12, md: 4 }}>
@@ -86,12 +95,7 @@ export default function MyHealth() {
           {records.map((rec) => <Row key={rec.to} icon={rec.icon} iconTone="accent" title={rec.title} subtitle={rec.sub} onClick={() => navigate(`/health/${rec.to}`)} />)}
         </List>
       </Card>
-      <Box sx={{ display: { md: "none" } }} className="no-print">
-        <Typography variant="h5" component="h2" sx={{ mb: 1 }}>Take your record with you</Typography>
-        <Stack direction="row" spacing={1}>
-          <Button variant="contained" color="secondary" startIcon={<Download />} onClick={exportSummary}>Download summary (PDF)</Button>
-        </Stack>
-      </Box>
+      <DownloadRecord />
     </Page>
   );
 }
