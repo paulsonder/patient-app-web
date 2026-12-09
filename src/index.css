@@ -1,0 +1,10 @@
+@media print {
+  nav,
+  .no-print,
+  .MuiBottomNavigation-root {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+}

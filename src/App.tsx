@@ -1,0 +1,74 @@
+import { useEffect, useState } from "react";
+import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
+import { Box, CircularProgress, Stack, Typography } from "@mui/material";
+import { useSession } from "./session";
+import { resumeSession } from "./fhir/source";
+import AppShell from "./components/AppShell";
+import SignIn from "./screens/SignIn";
+import Home from "./screens/Home";
+import MyHealth from "./screens/MyHealth";
+import { Allergies, Conditions, Documents, Imaging, Immunizations, Medications } from "./screens/Records";
+import { Results, ResultDetail } from "./screens/Results";
+import Care from "./screens/Care";
+import Inbox from "./screens/Inbox";
+import Settings from "./screens/Settings";
+
+function Busy({ label }: { label: string }) {
+  return (
+    <Stack alignItems="center" justifyContent="center" spacing={2} sx={{ minHeight: "100vh" }}>
+      <CircularProgress />
+      <Typography color="text.secondary">{label}</Typography>
+    </Stack>
+  );
+}
+
+function Callback() {
+  const { setSource } = useSession();
+  const navigate = useNavigate();
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    resumeSession().then((s) => {
+      if (s) {
+        setSource(s);
+        navigate("/home", { replace: true });
+      } else setFailed(true);
+    });
+  }, [navigate, setSource]);
+  if (failed)
+    return (
+      <Box sx={{ p: 4, textAlign: "center" }}>
+        <Typography variant="h3" component="h1" gutterBottom>Sign-in didn’t finish</Typography>
+        <Typography color="text.secondary">Go back and choose your provider again.</Typography>
+        <Box sx={{ mt: 2 }}><a href="/">Back to start</a></Box>
+      </Box>
+    );
+  return <Busy label="Finishing sign-in…" />;
+}
+
+export default function App() {
+  const { source, booting } = useSession();
+  if (booting) return <Busy label="Loading…" />;
+  return (
+    <Routes>
+      <Route path="/callback" element={<Callback />} />
+      <Route path="/" element={source ? <Navigate to="/home" replace /> : <SignIn />} />
+      <Route element={source ? <AppShell /> : <Navigate to="/" replace />}>
+        <Route path="/home" element={<Home />} />
+        <Route path="/health" element={<MyHealth />} />
+        <Route path="/health/allergies" element={<Allergies />} />
+        <Route path="/health/conditions" element={<Conditions />} />
+        <Route path="/health/medications" element={<Medications />} />
+        <Route path="/health/immunizations" element={<Immunizations />} />
+        <Route path="/health/results" element={<Results />} />
+        <Route path="/health/results/:code" element={<ResultDetail />} />
+        <Route path="/health/imaging" element={<Imaging />} />
+        <Route path="/health/documents" element={<Documents />} />
+        <Route path="/care" element={<Navigate to="/care/appointments" replace />} />
+        <Route path="/care/:tab" element={<Care />} />
+        <Route path="/inbox" element={<Inbox />} />
+        <Route path="/settings" element={<Settings />} />
+      </Route>
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}

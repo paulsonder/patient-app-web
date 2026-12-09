@@ -1,0 +1,101 @@
+import { Box, Chip, Stack, Typography } from "@mui/material";
+import { useTheme } from "@mui/material/styles";
+import Science from "@mui/icons-material/Science";
+import { useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { useResources, useSource } from "../session";
+import { byDateDesc, formatDate, isLab, toResult, type ResultVM } from "../fhir/mappers";
+import { Card, LoadingRows, Note, Page, QueryState, Row, SectionLabel, StatusChip } from "../components/ui";
+import TrendChart from "../components/TrendChart";
+
+const QUERY = "category=laboratory&_sort=-date&_count=100";
+
+function useLabResults() {
+  return useResources<fhir4.Observation, ResultVM>("Observation", toResult, { query: QUERY, filter: isLab });
+}
+
+export function Results() {
+  const source = useSource();
+  const navigate = useNavigate();
+  const q = useLabResults();
+  const [onlyFlagged, setOnlyFlagged] = useState(false);
+  return (
+    <Page title="Lab results" back>
+      <Stack direction="row" spacing={1}>
+        <Chip label="All" color={!onlyFlagged ? "secondary" : "default"} variant={!onlyFlagged ? "filled" : "outlined"} onClick={() => setOnlyFlagged(false)} />
+        <Chip label="Out of range" color={onlyFlagged ? "secondary" : "default"} variant={onlyFlagged ? "filled" : "outlined"} onClick={() => setOnlyFlagged(true)} />
+      </Stack>
+      <QueryState q={q} what="Lab results" icon={<Science />} provider={source.provider.name}>
+        {(items) => {
+          const groups = new Map<string, ResultVM[]>();
+          for (const r of items.filter((r) => !onlyFlagged || r.tone === "error").sort(byDateDesc)) {
+            const key = r.date + (r.lab ? ` · ${r.lab}` : "");
+            groups.set(key, [...(groups.get(key) ?? []), r]);
+          }
+          return [...groups.entries()].map(([g, rows]) => (
+            <Stack key={g}>
+              <SectionLabel>{g}</SectionLabel>
+              {rows.map((r) => (
+                <Row key={r.id} title={r.name} subtitle={r.display} trailing={r.flag ? <StatusChip tone={r.tone} label={r.flag} /> : undefined} onClick={() => navigate(`/health/results/${encodeURIComponent(r.code)}`)} />
+              ))}
+            </Stack>
+          ));
+        }}
+      </QueryState>
+    </Page>
+  );
+}
+
+function RangeBar({ value, low, high }: { value: number; low?: number; high?: number }) {
+  const r = useTheme().roles;
+  const lo = Math.min(value, low ?? value) * 0.75;
+  const hi = Math.max(value, high ?? value) * 1.25;
+  const pct = (v: number) => `${((v - lo) / (hi - lo)) * 100}%`;
+  return (
+    <Box sx={{ position: "relative", height: 20 }} aria-hidden>
+      <Box sx={{ position: "absolute", top: 6, left: 0, right: 0, height: 8, borderRadius: 4, bgcolor: r.surfaceContainerHighest }} />
+      {(low !== undefined || high !== undefined) && (
+        <Box sx={{ position: "absolute", top: 6, height: 8, borderRadius: 4, bgcolor: r.secondary, opacity: 0.45, left: pct(low ?? lo), width: `calc(${pct(high ?? hi)} - ${pct(low ?? lo)})` }} />
+      )}
+      <Box sx={{ position: "absolute", top: 2, width: 16, height: 16, ml: "-8px", borderRadius: "50%", bgcolor: r.error, border: `2px solid ${r.surface}`, left: pct(value) }} />
+    </Box>
+  );
+}
+
+export function ResultDetail() {
+  const { code = "" } = useParams();
+  const source = useSource();
+  const q = useLabResults();
+  if (q.isPending) return <Page title="Result" back><LoadingRows /></Page>;
+  const history = (q.data?.items ?? []).filter((r) => r.code === decodeURIComponent(code)).sort(byDateDesc);
+  const latest = history[0];
+  if (!latest) return <Page title="Result" back><Typography color="text.secondary">This result isn’t available.</Typography></Page>;
+  const points = history
+    .filter((h) => h.value !== null)
+    .slice(0, 12)
+    .reverse()
+    .map((h) => ({ label: formatDate(h.rawDate, { month: "short", year: "2-digit" }), value: h.value as number }));
+  return (
+    <Page title={latest.name} back>
+      <Stack spacing={1}>
+        <Stack direction="row" spacing={1.5} alignItems="center">
+          <Typography sx={{ fontSize: 36, lineHeight: "44px" }}>{latest.display}</Typography>
+          {latest.flag && <StatusChip tone={latest.tone} label={latest.tone === "error" ? (latest.flag === "Low" ? "Below range" : "Above range") : latest.flag} />}
+        </Stack>
+        <Typography variant="body2" color="text.secondary">{latest.date}{latest.lab ? ` · ${latest.lab}` : ""}</Typography>
+        {latest.value !== null && (latest.low !== undefined || latest.high !== undefined) && <RangeBar value={latest.value} low={latest.low} high={latest.high} />}
+        {latest.range && <Typography variant="caption" color="text.secondary">Typical range {latest.range} · range from the lab</Typography>}
+      </Stack>
+      {points.length > 1 && (
+        <Card title="Trend">
+          <TrendChart points={points} low={latest.low} high={latest.high} unit={latest.unit} />
+          <Typography variant="caption" color="text.secondary">Shaded area shows the typical range from the lab. Ask your care team what this means for you.</Typography>
+        </Card>
+      )}
+      <Card title="History">
+        {history.map((h) => <Row key={h.id} title={h.date} trailing={<Stack direction="row" spacing={1} alignItems="center"><Typography variant="h5" component="span">{h.display}</Typography>{h.flag && <StatusChip tone={h.tone} label={h.flag} />}</Stack>} />)}
+      </Card>
+      <Note>Results come from {source.provider.name}. They may appear here before your care team has discussed them with you.</Note>
+    </Page>
+  );
+}
