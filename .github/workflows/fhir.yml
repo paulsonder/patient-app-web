@@ -1,0 +1,44 @@
+name: FHIR demo data
+
+# Exports the demo family as FHIR R4 Bundles and validates them twice:
+#   1. scripts/validate_fhir.py — R4 data model, references, codes, units
+#   2. the official HL7 FHIR validator, including terminology checks
+#      (SNOMED CT, LOINC, CVX codes) against tx.fhir.org
+on:
+  push:
+    branches: [main]
+    paths: ["src/fhir/**", "scripts/**", ".github/workflows/fhir.yml", "package.json"]
+  pull_request:
+    paths: ["src/fhir/**", "scripts/**", ".github/workflows/fhir.yml", "package.json"]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Export demo Bundles
+        run: npm run export:fhir
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements-fhir.txt
+      - name: Check against the FHIR R4 data model
+        run: python scripts/validate_fhir.py fhir/demo
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Download the HL7 FHIR validator
+        run: curl -sSL -o validator_cli.jar https://github.com/hapifhir/org.hl7.fhir.core/releases/latest/download/validator_cli.jar
+      - name: Validate with the official HL7 validator
+        # Fails the job on any error. Display-text differences are reported as warnings.
+        run: java -jar validator_cli.jar fhir/demo/*.json -version 4.0.1 -display-issues-are-warnings

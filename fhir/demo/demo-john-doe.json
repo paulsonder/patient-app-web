@@ -1,0 +1,1961 @@
+{
+  "resourceType": "Bundle",
+  "id": "demo-john-doe-transaction",
+  "meta": {
+    "tag": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "http://example.org/fhir/Patient/demo-john-doe",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "demo-john-doe",
+        "name": [
+          {
+            "given": [
+              "John"
+            ],
+            "family": "Doe",
+            "text": "John Doe"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1979-04-02",
+        "managingOrganization": {
+          "display": "Acme District Hospital"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/demo-john-doe"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/AllergyIntolerance/allergy-0",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "allergy-0",
+        "patient": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "764146007",
+              "display": "Penicillin"
+            }
+          ],
+          "text": "Penicillin"
+        },
+        "category": [
+          "medication"
+        ],
+        "criticality": "high",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "Anaphylaxis"
+              }
+            ]
+          }
+        ],
+        "recordedDate": "2024-06-22"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "AllergyIntolerance/allergy-0"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/AllergyIntolerance/allergy-1",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "allergy-1",
+        "patient": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "111088007",
+              "display": "Latex"
+            }
+          ],
+          "text": "Latex"
+        },
+        "category": [
+          "environment"
+        ],
+        "criticality": "low",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "Skin rash"
+              }
+            ]
+          }
+        ],
+        "recordedDate": "2024-07-22"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "AllergyIntolerance/allergy-1"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/AllergyIntolerance/allergy-2",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "allergy-2",
+        "patient": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "762952008",
+              "display": "Peanut"
+            }
+          ],
+          "text": "Peanuts"
+        },
+        "category": [
+          "food"
+        ],
+        "criticality": "low",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "unconfirmed"
+            }
+          ]
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "Hives, swelling"
+              }
+            ]
+          }
+        ],
+        "recordedDate": "2024-08-21"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "AllergyIntolerance/allergy-2"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/AllergyIntolerance/allergy-3",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "allergy-3",
+        "patient": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "256303006",
+              "display": "Ragweed pollen"
+            }
+          ],
+          "text": "Ragweed pollen"
+        },
+        "category": [
+          "environment"
+        ],
+        "criticality": "low",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "Sneezing, itchy eyes"
+              }
+            ]
+          }
+        ],
+        "recordedDate": "2024-09-20"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "AllergyIntolerance/allergy-3"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Condition/condition-0",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "condition-0",
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "44054006",
+              "display": "Diabetes mellitus type 2"
+            }
+          ],
+          "text": "Type 2 diabetes"
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "onsetDateTime": "2024-03-14",
+        "recorder": {
+          "display": "Dr. John Cooper Clarke"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/condition-0"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Condition/condition-1",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "condition-1",
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "38341003",
+              "display": "Hypertensive disorder, systemic arterial"
+            }
+          ],
+          "text": "High blood pressure"
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "onsetDateTime": "2021-06-01",
+        "recorder": {
+          "display": "Dr. John Cooper Clarke"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/condition-1"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Condition/condition-2",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "condition-2",
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "233604007",
+              "display": "Pneumonia"
+            }
+          ],
+          "text": "Pneumonia"
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "resolved"
+            }
+          ]
+        },
+        "onsetDateTime": "2023-11-02",
+        "abatementDateTime": "2024-01-10",
+        "recorder": {
+          "display": "Dr. John Cooper Clarke"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/condition-2"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationStatement/medstatement-0",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "medstatement-0",
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "status": "active",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.whocc.no/atc",
+              "code": "A10BA02",
+              "display": "metformin"
+            }
+          ],
+          "text": "Metformin 500 mg"
+        },
+        "dosage": [
+          {
+            "text": "1 tablet twice a day with food",
+            "route": {
+              "text": "By mouth"
+            }
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2025-03-29"
+        },
+        "reasonCode": [
+          {
+            "text": "Type 2 diabetes"
+          }
+        ],
+        "note": [
+          {
+            "text": "Swallow whole with water."
+          }
+        ],
+        "informationSource": {
+          "display": "Dr. John Cooper Clarke"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationStatement/medstatement-0"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationStatement/medstatement-1",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "medstatement-1",
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "status": "active",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.whocc.no/atc",
+              "code": "C10AA05",
+              "display": "atorvastatin"
+            }
+          ],
+          "text": "Atorvastatin 20 mg"
+        },
+        "dosage": [
+          {
+            "text": "1 tablet at night",
+            "route": {
+              "text": "By mouth"
+            }
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2025-11-04"
+        },
+        "reasonCode": [
+          {
+            "text": "High cholesterol"
+          }
+        ],
+        "informationSource": {
+          "display": "Dr. John Cooper Clarke"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationStatement/medstatement-1"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationStatement/medstatement-2",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "medstatement-2",
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "status": "active",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.whocc.no/atc",
+              "code": "C09AA05",
+              "display": "ramipril"
+            }
+          ],
+          "text": "Ramipril 5 mg"
+        },
+        "dosage": [
+          {
+            "text": "1 tablet in the morning",
+            "route": {
+              "text": "By mouth"
+            }
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2023-08-27"
+        },
+        "reasonCode": [
+          {
+            "text": "High blood pressure"
+          }
+        ],
+        "note": [
+          {
+            "text": "You may feel dizzy when you first start taking it."
+          }
+        ],
+        "informationSource": {
+          "display": "Dr. John Cooper Clarke"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationStatement/medstatement-2"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationStatement/medstatement-3",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "medstatement-3",
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "status": "stopped",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.whocc.no/atc",
+              "code": "M01AE01",
+              "display": "ibuprofen"
+            }
+          ],
+          "text": "Ibuprofen 400 mg"
+        },
+        "dosage": [
+          {
+            "text": "1 tablet up to three times a day when needed",
+            "route": {
+              "text": "By mouth"
+            },
+            "asNeededBoolean": true
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2026-07-12",
+          "end": "2026-10-30"
+        },
+        "reasonCode": [
+          {
+            "text": "Back pain"
+          }
+        ],
+        "statusReason": [
+          {
+            "text": "Stomach upset"
+          }
+        ],
+        "informationSource": {
+          "display": "Dr. John Cooper Clarke"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationStatement/medstatement-3"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/medrequest-0",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "medrequest-0",
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.whocc.no/atc",
+              "code": "A10BA02",
+              "display": "metformin"
+            }
+          ],
+          "text": "Metformin 500 mg tablets"
+        },
+        "dosageInstruction": [
+          {
+            "text": "1 tablet twice a day with food"
+          }
+        ],
+        "authoredOn": "2026-11-09",
+        "requester": {
+          "display": "Dr. John Cooper Clarke"
+        },
+        "reasonCode": [
+          {
+            "text": "Type 2 diabetes"
+          }
+        ],
+        "dispenseRequest": {
+          "numberOfRepeatsAllowed": 5,
+          "quantity": {
+            "value": 56,
+            "unit": "tablets",
+            "system": "http://unitsofmeasure.org",
+            "code": "{tablet}"
+          },
+          "validityPeriod": {
+            "start": "2026-11-09",
+            "end": "2027-05-08"
+          }
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationRequest/medrequest-0"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/medrequest-1",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "medrequest-1",
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.whocc.no/atc",
+              "code": "C10AA05",
+              "display": "atorvastatin"
+            }
+          ],
+          "text": "Atorvastatin 20 mg tablets"
+        },
+        "dosageInstruction": [
+          {
+            "text": "1 tablet at night"
+          }
+        ],
+        "authoredOn": "2026-11-09",
+        "requester": {
+          "display": "Dr. John Cooper Clarke"
+        },
+        "reasonCode": [
+          {
+            "text": "Cholesterol"
+          }
+        ],
+        "dispenseRequest": {
+          "numberOfRepeatsAllowed": 6,
+          "quantity": {
+            "value": 28,
+            "unit": "tablets",
+            "system": "http://unitsofmeasure.org",
+            "code": "{tablet}"
+          },
+          "validityPeriod": {
+            "start": "2026-11-09",
+            "end": "2027-05-08"
+          }
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationRequest/medrequest-1"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/medrequest-2",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "medrequest-2",
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "status": "completed",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.whocc.no/atc",
+              "code": "J01CA04",
+              "display": "amoxicillin"
+            }
+          ],
+          "text": "Amoxicillin 500 mg capsules"
+        },
+        "dosageInstruction": [
+          {
+            "text": "1 capsule three times a day for 7 days"
+          }
+        ],
+        "authoredOn": "2026-01-23",
+        "requester": {
+          "display": "Dr. John Cooper Clarke"
+        },
+        "reasonCode": [
+          {
+            "text": "Chest infection"
+          }
+        ],
+        "dispenseRequest": {
+          "numberOfRepeatsAllowed": 0,
+          "quantity": {
+            "value": 21,
+            "unit": "capsules",
+            "system": "http://unitsofmeasure.org",
+            "code": "{capsule}"
+          },
+          "validityPeriod": {
+            "start": "2026-01-23",
+            "end": "2026-07-22"
+          }
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationRequest/medrequest-2"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-1",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-1",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "display": "HbA1c"
+            }
+          ],
+          "text": "HbA1c"
+        },
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "effectiveDateTime": "2025-09-05T09:00:00Z",
+        "issued": "2025-09-05T15:00:00Z",
+        "valueQuantity": {
+          "value": 6.1,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "H",
+                "display": "High"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "low": {
+              "value": 4,
+              "unit": "%",
+              "system": "http://unitsofmeasure.org",
+              "code": "%"
+            },
+            "high": {
+              "value": 5.6,
+              "unit": "%",
+              "system": "http://unitsofmeasure.org",
+              "code": "%"
+            }
+          }
+        ],
+        "performer": [
+          {
+            "display": "Acme District Hospital Lab"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/obs-1"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-2",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-2",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "display": "HbA1c"
+            }
+          ],
+          "text": "HbA1c"
+        },
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "effectiveDateTime": "2026-01-03T09:00:00Z",
+        "issued": "2026-01-03T15:00:00Z",
+        "valueQuantity": {
+          "value": 6.4,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "H",
+                "display": "High"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "low": {
+              "value": 4,
+              "unit": "%",
+              "system": "http://unitsofmeasure.org",
+              "code": "%"
+            },
+            "high": {
+              "value": 5.6,
+              "unit": "%",
+              "system": "http://unitsofmeasure.org",
+              "code": "%"
+            }
+          }
+        ],
+        "performer": [
+          {
+            "display": "Acme District Hospital Lab"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/obs-2"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-3",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-3",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "display": "HbA1c"
+            }
+          ],
+          "text": "HbA1c"
+        },
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "effectiveDateTime": "2026-05-03T09:00:00Z",
+        "issued": "2026-05-03T15:00:00Z",
+        "valueQuantity": {
+          "value": 6.6,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "H",
+                "display": "High"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "low": {
+              "value": 4,
+              "unit": "%",
+              "system": "http://unitsofmeasure.org",
+              "code": "%"
+            },
+            "high": {
+              "value": 5.6,
+              "unit": "%",
+              "system": "http://unitsofmeasure.org",
+              "code": "%"
+            }
+          }
+        ],
+        "performer": [
+          {
+            "display": "Acme District Hospital Lab"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/obs-3"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-4",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-4",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "display": "HbA1c"
+            }
+          ],
+          "text": "HbA1c"
+        },
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "effectiveDateTime": "2026-08-21T09:00:00Z",
+        "issued": "2026-08-21T15:00:00Z",
+        "valueQuantity": {
+          "value": 6.9,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "H",
+                "display": "High"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "low": {
+              "value": 4,
+              "unit": "%",
+              "system": "http://unitsofmeasure.org",
+              "code": "%"
+            },
+            "high": {
+              "value": 5.6,
+              "unit": "%",
+              "system": "http://unitsofmeasure.org",
+              "code": "%"
+            }
+          }
+        ],
+        "performer": [
+          {
+            "display": "Acme District Hospital Lab"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/obs-4"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-5",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-5",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "display": "HbA1c"
+            }
+          ],
+          "text": "HbA1c"
+        },
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "effectiveDateTime": "2026-11-29T09:00:00Z",
+        "issued": "2026-11-29T15:00:00Z",
+        "valueQuantity": {
+          "value": 7.2,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "H",
+                "display": "High"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "low": {
+              "value": 4,
+              "unit": "%",
+              "system": "http://unitsofmeasure.org",
+              "code": "%"
+            },
+            "high": {
+              "value": 5.6,
+              "unit": "%",
+              "system": "http://unitsofmeasure.org",
+              "code": "%"
+            }
+          }
+        ],
+        "performer": [
+          {
+            "display": "Acme District Hospital Lab"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/obs-5"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-6",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-6",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "1558-6",
+              "display": "Glucose, fasting"
+            }
+          ],
+          "text": "Glucose, fasting"
+        },
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "effectiveDateTime": "2026-11-29T09:00:00Z",
+        "issued": "2026-11-29T15:00:00Z",
+        "valueQuantity": {
+          "value": 6.8,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "H",
+                "display": "High"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.9,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 5.5,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ],
+        "performer": [
+          {
+            "display": "Acme District Hospital Lab"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/obs-6"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-7",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-7",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2093-3",
+              "display": "Cholesterol, total"
+            }
+          ],
+          "text": "Cholesterol, total"
+        },
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "effectiveDateTime": "2026-11-29T09:00:00Z",
+        "issued": "2026-11-29T15:00:00Z",
+        "valueQuantity": {
+          "value": 4.6,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "N",
+                "display": "Normal"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "high": {
+              "value": 5,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ],
+        "performer": [
+          {
+            "display": "Acme District Hospital Lab"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/obs-7"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-8",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-8",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2085-9",
+              "display": "HDL cholesterol"
+            }
+          ],
+          "text": "HDL cholesterol"
+        },
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "effectiveDateTime": "2026-11-29T09:00:00Z",
+        "issued": "2026-11-29T15:00:00Z",
+        "valueQuantity": {
+          "value": 1.3,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "N",
+                "display": "Normal"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "low": {
+              "value": 1,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ],
+        "performer": [
+          {
+            "display": "Acme District Hospital Lab"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/obs-8"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-9",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-9",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "718-7",
+              "display": "Haemoglobin"
+            }
+          ],
+          "text": "Haemoglobin"
+        },
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "effectiveDateTime": "2026-08-21T09:00:00Z",
+        "issued": "2026-08-21T15:00:00Z",
+        "valueQuantity": {
+          "value": 13.9,
+          "unit": "g/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "g/dL"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "N",
+                "display": "Normal"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "low": {
+              "value": 13,
+              "unit": "g/dL",
+              "system": "http://unitsofmeasure.org",
+              "code": "g/dL"
+            },
+            "high": {
+              "value": 17,
+              "unit": "g/dL",
+              "system": "http://unitsofmeasure.org",
+              "code": "g/dL"
+            }
+          }
+        ],
+        "performer": [
+          {
+            "display": "Acme District Hospital Lab"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/obs-9"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Observation/obs-10",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-10",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2160-0",
+              "display": "Creatinine"
+            }
+          ],
+          "text": "Creatinine"
+        },
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "effectiveDateTime": "2026-08-21T09:00:00Z",
+        "issued": "2026-08-21T15:00:00Z",
+        "valueQuantity": {
+          "value": 82,
+          "unit": "µmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "umol/L"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "N",
+                "display": "Normal"
+              }
+            ]
+          }
+        ],
+        "referenceRange": [
+          {
+            "low": {
+              "value": 60,
+              "unit": "µmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "umol/L"
+            },
+            "high": {
+              "value": 110,
+              "unit": "µmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "umol/L"
+            }
+          }
+        ],
+        "performer": [
+          {
+            "display": "Acme District Hospital Lab"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/obs-10"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Immunization/imm-0",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "imm-0",
+        "patient": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "213",
+              "display": "SARS-COV-2 (COVID-19) vaccine, UNSPECIFIED"
+            }
+          ],
+          "text": "COVID-19"
+        },
+        "occurrenceDateTime": "2026-09-20T09:00:00Z",
+        "lotNumber": "FK8891",
+        "protocolApplied": [
+          {
+            "doseNumberString": "Dose 3"
+          }
+        ],
+        "location": {
+          "display": "Acme District Hospital"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Immunization/imm-0"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Immunization/imm-1",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "imm-1",
+        "patient": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "88",
+              "display": "influenza virus vaccine, unspecified formulation"
+            }
+          ],
+          "text": "Influenza (flu)"
+        },
+        "occurrenceDateTime": "2026-10-10T09:00:00Z",
+        "lotNumber": "FL-17",
+        "protocolApplied": [
+          {
+            "doseNumberString": "Annual dose"
+          }
+        ],
+        "location": {
+          "display": "Riverside Health Centre"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Immunization/imm-1"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Immunization/imm-2",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "imm-2",
+        "patient": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "139",
+              "display": "Td(adult) unspecified formulation"
+            }
+          ],
+          "text": "Tetanus, diphtheria"
+        },
+        "occurrenceDateTime": "2019-07-19T09:00:00Z",
+        "protocolApplied": [
+          {
+            "doseNumberString": "Booster"
+          }
+        ],
+        "location": {
+          "display": "Acme District Hospital"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Immunization/imm-2"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Immunization/imm-3",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "imm-3",
+        "patient": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "45",
+              "display": "hepatitis B vaccine, unspecified formulation"
+            }
+          ],
+          "text": "Hepatitis B"
+        },
+        "occurrenceDateTime": "2015-12-27T09:00:00Z",
+        "protocolApplied": [
+          {
+            "doseNumberString": "Dose 3 of 3"
+          }
+        ],
+        "location": {
+          "display": "Acme District Hospital"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Immunization/imm-3"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Appointment/appt-1",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-1",
+        "status": "booked",
+        "start": "2026-12-12T09:00:00Z",
+        "end": "2026-12-12T09:30:00Z",
+        "serviceType": [
+          {
+            "text": "General medicine"
+          }
+        ],
+        "patientInstruction": "Bring your medication list.",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/demo-john-doe",
+              "display": "John Doe"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "display": "Dr. John Cooper Clarke"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "display": "Acme District Hospital, Outpatients"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-1"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Appointment/appt-2",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-2",
+        "status": "booked",
+        "start": "2026-12-30T14:00:00Z",
+        "end": "2026-12-30T15:30:00Z",
+        "description": "Diabetes education group",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/demo-john-doe",
+              "display": "John Doe"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "display": "Riverside Health Centre, Room 2"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-2"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Appointment/appt-3",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "appt-3",
+        "status": "fulfilled",
+        "start": "2026-11-29T10:00:00Z",
+        "end": "2026-11-29T10:20:00Z",
+        "serviceType": [
+          {
+            "text": "General medicine"
+          }
+        ],
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/demo-john-doe",
+              "display": "John Doe"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "display": "Dr. John Cooper Clarke"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/appt-3"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/ServiceRequest/ref-1",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "id": "ref-1",
+        "status": "active",
+        "intent": "order",
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "code": {
+          "text": "Diabetic eye screening"
+        },
+        "authoredOn": "2026-11-29",
+        "requester": {
+          "display": "Dr. John Cooper Clarke"
+        },
+        "performer": [
+          {
+            "display": "Regional Eye Clinic"
+          }
+        ],
+        "category": [
+          {
+            "text": "Referral"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "ServiceRequest/ref-1"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/ServiceRequest/ref-2",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "id": "ref-2",
+        "status": "completed",
+        "intent": "order",
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "code": {
+          "text": "Dietitian"
+        },
+        "authoredOn": "2026-03-14",
+        "performer": [
+          {
+            "display": "Riverside Health Centre"
+          }
+        ],
+        "category": [
+          {
+            "text": "Referral"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "ServiceRequest/ref-2"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/DiagnosticReport/img-1",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "img-1",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                "code": "RAD"
+              }
+            ],
+            "text": "Imaging"
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "36643-5",
+              "display": "XR Chest 2 Views"
+            }
+          ],
+          "text": "Chest X-ray"
+        },
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "effectiveDateTime": "2026-02-02T09:00:00Z",
+        "performer": [
+          {
+            "display": "Dr. A. Mensah, Radiologist"
+          }
+        ],
+        "conclusion": "Normal chest X-ray. The lungs are clear and heart size is normal."
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DiagnosticReport/img-1"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/DocumentReference/doc-0",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "doc-0",
+        "status": "current",
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "18842-5",
+              "display": "Discharge summary"
+            }
+          ],
+          "text": "Discharge summary"
+        },
+        "date": "2026-12-01T09:00:00Z",
+        "author": [
+          {
+            "display": "Acme District Hospital"
+          }
+        ],
+        "content": [
+          {
+            "attachment": {
+              "contentType": "application/pdf",
+              "title": "Discharge summary"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DocumentReference/doc-0"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/DocumentReference/doc-1",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "doc-1",
+        "status": "current",
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "18748-4",
+              "display": "Diagnostic imaging study"
+            }
+          ],
+          "text": "Chest X-ray report"
+        },
+        "date": "2026-02-02T09:00:00Z",
+        "author": [
+          {
+            "display": "Acme District Hospital"
+          }
+        ],
+        "content": [
+          {
+            "attachment": {
+              "contentType": "application/pdf",
+              "title": "Chest X-ray report"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DocumentReference/doc-1"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/DocumentReference/doc-2",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "doc-2",
+        "status": "current",
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "57133-1",
+              "display": "Referral note"
+            }
+          ],
+          "text": "Referral letter – Ophthalmology"
+        },
+        "date": "2026-11-29T09:00:00Z",
+        "author": [
+          {
+            "display": "Acme District Hospital"
+          }
+        ],
+        "content": [
+          {
+            "attachment": {
+              "contentType": "application/pdf",
+              "title": "Referral letter – Ophthalmology"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DocumentReference/doc-2"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/DocumentReference/doc-3",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "doc-3",
+        "status": "current",
+        "subject": {
+          "reference": "Patient/demo-john-doe"
+        },
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "34108-1",
+              "display": "Outpatient Note"
+            }
+          ],
+          "text": "Clinic letter"
+        },
+        "date": "2026-01-13T09:00:00Z",
+        "author": [
+          {
+            "display": "Acme District Hospital"
+          }
+        ],
+        "content": [
+          {
+            "attachment": {
+              "contentType": "application/pdf",
+              "title": "Clinic letter"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DocumentReference/doc-3"
+      }
+    }
+  ]
+}
