@@ -64,7 +64,7 @@ export default function App() {
         <Route path="/health/results/:code" element={<ResultDetail />} />
         <Route path="/health/imaging" element={<Imaging />} />
         <Route path="/health/documents" element={<Documents />} />
-        <Route path="/care" element={<Navigate to="/care/appointments" replace />} />
+        <Route path="/care" element={<Care />} />
         <Route path="/care/:tab" element={<Care />} />
         <Route path="/inbox" element={<Inbox />} />
         <Route path="/settings" element={<Settings />} />
