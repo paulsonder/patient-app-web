@@ -86,7 +86,7 @@ export function Row({ icon, iconTone, title, subtitle, meta, trailing, onClick, 
       {chevron && <ChevronRight sx={{ color: "text.secondary" }} />}
     </>
   );
-  const sx = { display: "flex", alignItems: meta ? "flex-start" : "center", gap: 2, px: 2, borderRadius: 0 };
+  const sx = { display: "flex", alignItems: meta ? "flex-start" : "center", gap: 2, px: 2, borderRadius: 0, "--divider-inset": icon ? "72px" : "16px" };
   return onClick ? (
     <ListItemButton className="list-row" onClick={onClick} sx={sx}>{content}</ListItemButton>
   ) : (
