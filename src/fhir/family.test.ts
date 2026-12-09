@@ -48,3 +48,25 @@ describe("demo source switching", () => {
     expect((await resumeSession())!.patientId).toBe(people[2]!.id);
   });
 });
+
+describe("standard codes", () => {
+  const coded: Record<string, (r: any) => fhir4.CodeableConcept | undefined> = {
+    Condition: (r) => r.code,
+    AllergyIntolerance: (r) => r.code,
+    MedicationStatement: (r) => r.medicationCodeableConcept,
+    MedicationRequest: (r) => r.medicationCodeableConcept,
+    Immunization: (r) => r.vaccineCode,
+    Observation: (r) => r.code,
+    DocumentReference: (r) => r.type,
+    DiagnosticReport: (r) => r.code,
+  };
+  it("codes every clinical concept in the demo family (except generic emollients)", () => {
+    const missing: string[] = [];
+    for (const p of demoFamily)
+      for (const r of p.resources) {
+        const cc = coded[r.resourceType]?.(r);
+        if (cc && !cc.text?.startsWith("Emollient") && !cc.coding?.some((c) => c.system && c.code)) missing.push(`${r.resourceType}/${r.id} ${cc.text}`);
+      }
+    expect(missing).toEqual([]);
+  });
+});

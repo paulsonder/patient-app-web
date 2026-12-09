@@ -125,7 +125,9 @@ export const demoResources: fhir4.FhirResource[] = [
     reasonCode: [{ text: reason }],
     dispenseRequest: {
       numberOfRepeatsAllowed: repeats,
-      quantity: { value: qty, unit: "tablets" },
+      quantity: name.includes("capsule")
+        ? { value: qty, unit: "capsules", system: "http://unitsofmeasure.org", code: "{capsule}" }
+        : { value: qty, unit: "tablets", system: "http://unitsofmeasure.org", code: "{tablet}" },
       validityPeriod: { start: date(at), end: date(at + 180) },
     },
   })),
@@ -177,6 +179,7 @@ export const demoResources: fhir4.FhirResource[] = [
     id: "appt-2",
     status: "booked",
     start: iso(21, "14:00:00"),
+    end: iso(21, "15:30:00"),
     description: "Diabetes education group",
     participant: [
       { actor: { ...subject, display: "John Doe" }, status: "accepted" },
@@ -188,6 +191,7 @@ export const demoResources: fhir4.FhirResource[] = [
     id: "appt-3",
     status: "fulfilled",
     start: iso(-10, "10:00:00"),
+    end: iso(-10, "10:20:00"),
     serviceType: [{ text: "General medicine" }],
     participant: [
       { actor: { ...subject, display: "John Doe" }, status: "accepted" },

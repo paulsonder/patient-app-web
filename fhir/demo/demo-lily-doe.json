@@ -1,0 +1,489 @@
+{
+  "resourceType": "Bundle",
+  "id": "demo-lily-doe-transaction",
+  "meta": {
+    "tag": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "http://example.org/fhir/Patient/demo-lily-doe",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "demo-lily-doe",
+        "name": [
+          {
+            "given": [
+              "Lily"
+            ],
+            "family": "Doe",
+            "text": "Lily Doe"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2024-10-29",
+        "managingOrganization": {
+          "display": "Acme District Hospital"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/demo-lily-doe"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/AllergyIntolerance/lily-allergy-0",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "lily-allergy-0",
+        "patient": {
+          "reference": "Patient/demo-lily-doe"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "102263004",
+              "display": "Eggs (edible)"
+            }
+          ],
+          "text": "Egg"
+        },
+        "category": [
+          "food"
+        ],
+        "criticality": "low",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "Rash around the mouth"
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "AllergyIntolerance/lily-allergy-0"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Condition/lily-cond-0",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "lily-cond-0",
+        "subject": {
+          "reference": "Patient/demo-lily-doe"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "43116000",
+              "display": "Eczema"
+            }
+          ],
+          "text": "Eczema"
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "onsetDateTime": "2025-10-10",
+        "recorder": {
+          "display": "Dr. Priya Shah"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/lily-cond-0"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationStatement/lily-med-0",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "lily-med-0",
+        "subject": {
+          "reference": "Patient/demo-lily-doe"
+        },
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "Emollient cream"
+        },
+        "dosage": [
+          {
+            "text": "Apply to dry skin at least twice a day",
+            "route": {
+              "text": "On the skin"
+            }
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2025-10-15"
+        },
+        "reasonCode": [
+          {
+            "text": "Eczema"
+          }
+        ],
+        "informationSource": {
+          "display": "Dr. Priya Shah"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationStatement/lily-med-0"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/lily-rx-0",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "lily-rx-0",
+        "subject": {
+          "reference": "Patient/demo-lily-doe"
+        },
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "Emollient cream 500 g"
+        },
+        "dosageInstruction": [
+          {
+            "text": "Apply to dry skin at least twice a day"
+          }
+        ],
+        "authoredOn": "2026-11-09",
+        "requester": {
+          "display": "Dr. Priya Shah"
+        },
+        "dispenseRequest": {
+          "numberOfRepeatsAllowed": 3,
+          "validityPeriod": {
+            "start": "2026-11-09",
+            "end": "2027-05-08"
+          }
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationRequest/lily-rx-0"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Immunization/lily-imm-0",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "lily-imm-0",
+        "patient": {
+          "reference": "Patient/demo-lily-doe"
+        },
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "146",
+              "display": "Diphtheria and Tetanus Toxoids and Acellular Pertussis Adsorbed, Inactivated Poliovirus, Haemophilus b Conjugate (Meningococcal Protein Conjugate), and Hepatitis B (Recombinant) Vaccine."
+            }
+          ],
+          "text": "6-in-1 (DTaP/IPV/Hib/HepB)"
+        },
+        "occurrenceDateTime": "2025-04-18T09:00:00Z",
+        "protocolApplied": [
+          {
+            "doseNumberString": "Dose 3 of 3"
+          }
+        ],
+        "location": {
+          "display": "Riverside Health Centre"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Immunization/lily-imm-0"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Immunization/lily-imm-1",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "lily-imm-1",
+        "patient": {
+          "reference": "Patient/demo-lily-doe"
+        },
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "152",
+              "display": "Pneumococcal Conjugate, unspecified formulation"
+            }
+          ],
+          "text": "Pneumococcal (PCV)"
+        },
+        "occurrenceDateTime": "2025-11-24T09:00:00Z",
+        "protocolApplied": [
+          {
+            "doseNumberString": "Booster"
+          }
+        ],
+        "location": {
+          "display": "Riverside Health Centre"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Immunization/lily-imm-1"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Immunization/lily-imm-2",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "lily-imm-2",
+        "patient": {
+          "reference": "Patient/demo-lily-doe"
+        },
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "03",
+              "display": "measles, mumps and rubella virus vaccine"
+            }
+          ],
+          "text": "Measles, mumps, rubella (MMR)"
+        },
+        "occurrenceDateTime": "2025-12-04T09:00:00Z",
+        "protocolApplied": [
+          {
+            "doseNumberString": "Dose 1 of 2"
+          }
+        ],
+        "location": {
+          "display": "Riverside Health Centre"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Immunization/lily-imm-2"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Immunization/lily-imm-3",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "lily-imm-3",
+        "patient": {
+          "reference": "Patient/demo-lily-doe"
+        },
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "164",
+              "display": "meningococcal B vaccine, unspecified formulation"
+            }
+          ],
+          "text": "Meningitis B"
+        },
+        "occurrenceDateTime": "2025-12-04T09:00:00Z",
+        "protocolApplied": [
+          {
+            "doseNumberString": "Booster"
+          }
+        ],
+        "location": {
+          "display": "Riverside Health Centre"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Immunization/lily-imm-3"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Appointment/lily-appt-0",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "lily-appt-0",
+        "status": "booked",
+        "start": "2026-12-18T10:30:00Z",
+        "end": "2026-12-18T11:00:00Z",
+        "description": "2-year development review",
+        "patientInstruction": "Bring the red book (personal child health record).",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/demo-lily-doe",
+              "display": "Lily Doe"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "display": "Health visitor team"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "display": "Riverside Health Centre, Children’s clinic"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/lily-appt-0"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Appointment/lily-appt-1",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "lily-appt-1",
+        "status": "fulfilled",
+        "start": "2026-09-05T10:30:00Z",
+        "end": "2026-09-05T11:00:00Z",
+        "description": "Eczema follow-up",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/demo-lily-doe",
+              "display": "Lily Doe"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "display": "Dr. Priya Shah"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "display": "Riverside Health Centre"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/lily-appt-1"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/DocumentReference/lily-doc-0",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "lily-doc-0",
+        "status": "current",
+        "subject": {
+          "reference": "Patient/demo-lily-doe"
+        },
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "18776-5",
+              "display": "Plan of care note"
+            }
+          ],
+          "text": "Eczema care plan"
+        },
+        "date": "2026-09-05T09:00:00Z",
+        "author": [
+          {
+            "display": "Riverside Health Centre"
+          }
+        ],
+        "content": [
+          {
+            "attachment": {
+              "contentType": "application/pdf",
+              "title": "Eczema care plan"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DocumentReference/lily-doc-0"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/DocumentReference/lily-doc-1",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "lily-doc-1",
+        "status": "current",
+        "subject": {
+          "reference": "Patient/demo-lily-doe"
+        },
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "34133-9",
+              "display": "Summary of episode note"
+            }
+          ],
+          "text": "1-year review summary"
+        },
+        "date": "2025-11-04T09:00:00Z",
+        "author": [
+          {
+            "display": "Health visitor team"
+          }
+        ],
+        "content": [
+          {
+            "attachment": {
+              "contentType": "application/pdf",
+              "title": "1-year review summary"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DocumentReference/lily-doc-1"
+      }
+    }
+  ]
+}

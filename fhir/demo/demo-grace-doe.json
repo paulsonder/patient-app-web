@@ -1,0 +1,600 @@
+{
+  "resourceType": "Bundle",
+  "id": "demo-grace-doe-transaction",
+  "meta": {
+    "tag": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "HTEST",
+        "display": "test health data"
+      }
+    ]
+  },
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "http://example.org/fhir/Patient/demo-grace-doe",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "demo-grace-doe",
+        "name": [
+          {
+            "given": [
+              "Grace"
+            ],
+            "family": "Doe",
+            "text": "Grace Doe"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2017-08-11",
+        "managingOrganization": {
+          "display": "Acme District Hospital"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/demo-grace-doe"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/AllergyIntolerance/grace-allergy-0",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "grace-allergy-0",
+        "patient": {
+          "reference": "Patient/demo-grace-doe"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "260152009",
+              "display": "Cat dander"
+            }
+          ],
+          "text": "Cat dander"
+        },
+        "category": [
+          "environment"
+        ],
+        "criticality": "low",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "Wheezing, itchy eyes"
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "AllergyIntolerance/grace-allergy-0"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Condition/grace-cond-0",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "grace-cond-0",
+        "subject": {
+          "reference": "Patient/demo-grace-doe"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "195967001",
+              "display": "Asthma"
+            }
+          ],
+          "text": "Asthma"
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "onsetDateTime": "2022-12-09",
+        "recorder": {
+          "display": "Dr. Priya Shah"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/grace-cond-0"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Condition/grace-cond-1",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "grace-cond-1",
+        "subject": {
+          "reference": "Patient/demo-grace-doe"
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "38907003",
+              "display": "Varicella"
+            }
+          ],
+          "text": "Chickenpox"
+        },
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "resolved"
+            }
+          ]
+        },
+        "onsetDateTime": "2021-12-09",
+        "abatementDateTime": "2021-12-30"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/grace-cond-1"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationStatement/grace-med-0",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "grace-med-0",
+        "subject": {
+          "reference": "Patient/demo-grace-doe"
+        },
+        "status": "active",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.whocc.no/atc",
+              "code": "R03AC02",
+              "display": "salbutamol"
+            }
+          ],
+          "text": "Salbutamol inhaler (blue)"
+        },
+        "dosage": [
+          {
+            "text": "1–2 puffs when needed for wheeze",
+            "route": {
+              "text": "Inhaled, with a spacer"
+            },
+            "asNeededBoolean": true
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2023-02-08"
+        },
+        "reasonCode": [
+          {
+            "text": "Asthma"
+          }
+        ],
+        "note": [
+          {
+            "text": "Keep one at school."
+          }
+        ],
+        "informationSource": {
+          "display": "Dr. Priya Shah"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationStatement/grace-med-0"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationStatement/grace-med-1",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "grace-med-1",
+        "subject": {
+          "reference": "Patient/demo-grace-doe"
+        },
+        "status": "active",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.whocc.no/atc",
+              "code": "R03BA01",
+              "display": "beclometasone"
+            }
+          ],
+          "text": "Beclometasone inhaler (brown)"
+        },
+        "dosage": [
+          {
+            "text": "2 puffs twice a day, every day",
+            "route": {
+              "text": "Inhaled, with a spacer"
+            }
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2025-01-08"
+        },
+        "reasonCode": [
+          {
+            "text": "Asthma (preventer)"
+          }
+        ],
+        "note": [
+          {
+            "text": "Rinse mouth after use."
+          }
+        ],
+        "informationSource": {
+          "display": "Dr. Priya Shah"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationStatement/grace-med-1"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/grace-rx-0",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "grace-rx-0",
+        "subject": {
+          "reference": "Patient/demo-grace-doe"
+        },
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.whocc.no/atc",
+              "code": "R03AC02",
+              "display": "salbutamol"
+            }
+          ],
+          "text": "Salbutamol 100 mcg inhaler"
+        },
+        "dosageInstruction": [
+          {
+            "text": "1–2 puffs when needed"
+          }
+        ],
+        "authoredOn": "2026-10-25",
+        "requester": {
+          "display": "Dr. Priya Shah"
+        },
+        "dispenseRequest": {
+          "numberOfRepeatsAllowed": 6,
+          "validityPeriod": {
+            "start": "2026-10-25",
+            "end": "2027-10-25"
+          }
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationRequest/grace-rx-0"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/grace-rx-1",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "grace-rx-1",
+        "subject": {
+          "reference": "Patient/demo-grace-doe"
+        },
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.whocc.no/atc",
+              "code": "R03BA01",
+              "display": "beclometasone"
+            }
+          ],
+          "text": "Beclometasone 100 mcg inhaler"
+        },
+        "dosageInstruction": [
+          {
+            "text": "2 puffs twice a day"
+          }
+        ],
+        "authoredOn": "2026-10-25",
+        "requester": {
+          "display": "Dr. Priya Shah"
+        },
+        "dispenseRequest": {
+          "numberOfRepeatsAllowed": 6,
+          "validityPeriod": {
+            "start": "2026-10-25",
+            "end": "2027-10-25"
+          }
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationRequest/grace-rx-1"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Immunization/grace-imm-0",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "grace-imm-0",
+        "patient": {
+          "reference": "Patient/demo-grace-doe"
+        },
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "88",
+              "display": "influenza virus vaccine, unspecified formulation"
+            }
+          ],
+          "text": "Influenza (nasal spray)"
+        },
+        "occurrenceDateTime": "2026-09-30T09:00:00Z",
+        "protocolApplied": [
+          {
+            "doseNumberString": "Annual dose"
+          }
+        ],
+        "location": {
+          "display": "Riverside Health Centre"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Immunization/grace-imm-0"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Immunization/grace-imm-1",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "grace-imm-1",
+        "patient": {
+          "reference": "Patient/demo-grace-doe"
+        },
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "130",
+              "display": "Diphtheria, tetanus toxoids and acellular pertussis vaccine, and poliovirus vaccine, inactivated"
+            }
+          ],
+          "text": "4-in-1 pre-school booster"
+        },
+        "occurrenceDateTime": "2021-06-18T09:00:00Z",
+        "protocolApplied": [
+          {
+            "doseNumberString": "Booster"
+          }
+        ],
+        "location": {
+          "display": "Riverside Health Centre"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Immunization/grace-imm-1"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Immunization/grace-imm-2",
+      "resource": {
+        "resourceType": "Immunization",
+        "id": "grace-imm-2",
+        "patient": {
+          "reference": "Patient/demo-grace-doe"
+        },
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/cvx",
+              "code": "03",
+              "display": "measles, mumps and rubella virus vaccine"
+            }
+          ],
+          "text": "Measles, mumps, rubella (MMR)"
+        },
+        "occurrenceDateTime": "2021-06-18T09:00:00Z",
+        "protocolApplied": [
+          {
+            "doseNumberString": "Dose 2 of 2"
+          }
+        ],
+        "location": {
+          "display": "Riverside Health Centre"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Immunization/grace-imm-2"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Appointment/grace-appt-0",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "grace-appt-0",
+        "status": "booked",
+        "start": "2026-12-25T10:30:00Z",
+        "end": "2026-12-25T11:00:00Z",
+        "description": "Annual asthma review",
+        "patientInstruction": "Bring both inhalers and the spacer.",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/demo-grace-doe",
+              "display": "Grace Doe"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "display": "Asthma nurse"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "display": "Riverside Health Centre, Room 4"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/grace-appt-0"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Appointment/grace-appt-1",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "grace-appt-1",
+        "status": "fulfilled",
+        "start": "2026-05-23T10:30:00Z",
+        "end": "2026-05-23T11:00:00Z",
+        "description": "Asthma review",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/demo-grace-doe",
+              "display": "Grace Doe"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "display": "Asthma nurse"
+            },
+            "status": "accepted"
+          },
+          {
+            "actor": {
+              "display": "Riverside Health Centre"
+            },
+            "status": "accepted"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Appointment/grace-appt-1"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/DocumentReference/grace-doc-0",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "grace-doc-0",
+        "status": "current",
+        "subject": {
+          "reference": "Patient/demo-grace-doe"
+        },
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "18776-5",
+              "display": "Plan of care note"
+            }
+          ],
+          "text": "Asthma action plan"
+        },
+        "date": "2026-05-23T09:00:00Z",
+        "author": [
+          {
+            "display": "Riverside Health Centre"
+          }
+        ],
+        "content": [
+          {
+            "attachment": {
+              "contentType": "application/pdf",
+              "title": "Asthma action plan"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DocumentReference/grace-doc-0"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/DocumentReference/grace-doc-1",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "grace-doc-1",
+        "status": "current",
+        "subject": {
+          "reference": "Patient/demo-grace-doe"
+        },
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "34109-9",
+              "display": "Note"
+            }
+          ],
+          "text": "School medication letter"
+        },
+        "date": "2026-06-02T09:00:00Z",
+        "author": [
+          {
+            "display": "Dr. Priya Shah"
+          }
+        ],
+        "content": [
+          {
+            "attachment": {
+              "contentType": "application/pdf",
+              "title": "School medication letter"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DocumentReference/grace-doc-1"
+      }
+    }
+  ]
+}

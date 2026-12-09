@@ -87,6 +87,37 @@ The app reads the server's CapabilityStatement and shows a
 - If the server doesn't send CORS headers for your domain, add a proxy rewrite in `vercel.json`
 - Record any FHIR gaps found (e.g. Appointment, ServiceRequest) in this README rather than working around them in code
 
+## FHIR demo data
+
+The demo provider's synthetic family (John Doe, and his children Lily, 2, and
+Grace, 9) is standard FHIR R4 data with standard codes:
+
+| Concept | Code system |
+| --- | --- |
+| Conditions, allergy substances | SNOMED CT |
+| Medicines | WHO ATC |
+| Vaccines | CVX |
+| Lab tests, document and imaging types | LOINC |
+| Units | UCUM |
+
+`fhir/demo/` holds one FHIR **transaction Bundle** per person, ready to load into any
+FHIR R4 server (for example an Ozone/OpenMRS test instance or HAPI FHIR):
+
+```bash
+curl -X POST -H "Content-Type: application/fhir+json" \
+  --data @fhir/demo/demo-john-doe.json https://your-server/fhir
+```
+
+Dates are relative to the day of export, so refresh the files with `npm run export:fhir`.
+
+Validation:
+
+- `npm run validate:fhir` checks the Bundles against the FHIR R4 (4.0.1) data model,
+  references, required codes, standard terminologies and UCUM units
+  (`pip install -r scripts/requirements-fhir.txt` first).
+- GitHub Actions (`.github/workflows/fhir.yml`) also runs the official HL7 FHIR
+  validator, including terminology checks, whenever the demo data changes.
+
 ## Project structure
 
 ```
@@ -94,7 +125,11 @@ src/
   config.ts           providers and deployment settings (from env vars)
   fhir/source.ts      DataSource interface; demo and SMART implementations
   fhir/mappers.ts     FHIR resources → view models (tolerant of missing fields)
-  fhir/demoData.ts    synthetic demo patient
+  fhir/demoData.ts    synthetic demo patient (John Doe)
+  fhir/demoFamily.ts  demo family: John plus two children
+  fhir/demoCodes.ts   SNOMED CT / ATC / CVX / LOINC / UCUM codes for the demo data
+scripts/              FHIR Bundle export and validation
+fhir/demo/            exported FHIR transaction Bundles
   theme/tokens.ts     colour roles exported from the Figma "Theme" variables
   components/         app shell, shared UI, trend chart
   screens/            one file per area

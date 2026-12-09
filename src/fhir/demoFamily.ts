@@ -1,6 +1,7 @@
 // Synthetic demo family: John Doe (the signed-in person) and two children he can
 // view as a parent. No real people. Dates are relative to today.
 import { demoResources, DEMO_PATIENT_ID } from "./demoData";
+import { withStandardCodes } from "./demoCodes";
 
 export interface DemoPerson {
   id: string;
@@ -141,7 +142,7 @@ const grace = person(GRACE, "Grace", yearsAgo(9, 120), "female", (ref) => [
 ]);
 
 export const demoFamily: DemoPerson[] = [
-  { id: DEMO_PATIENT_ID, relation: "self", resources: demoResources },
-  { id: LILY, relation: "child", resources: lily },
-  { id: GRACE, relation: "child", resources: grace },
+  { id: DEMO_PATIENT_ID, relation: "self", resources: withStandardCodes(demoResources) },
+  { id: LILY, relation: "child", resources: withStandardCodes(lily) },
+  { id: GRACE, relation: "child", resources: withStandardCodes(grace) },
 ];
