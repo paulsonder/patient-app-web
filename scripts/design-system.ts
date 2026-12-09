@@ -125,7 +125,7 @@ td:first-child{width:160px}td:nth-child(2){width:200px;color:var(--on-surface-va
 .btn-tonal{background:var(--secondary-container);color:var(--on-secondary-container)}
 .btn-text{background:transparent;color:var(--primary)}
 .appt{background:var(--secondary-container);color:var(--on-secondary-container);border-radius:16px;padding:20px}
-.appt .h{display:flex;align-items:center;font-weight:500}.appt .h > span:first-child{flex:1}
+.appt .h{display:flex;align-items:center;font-weight:500;font-size:16px;line-height:24px}.appt .h > span:first-child{flex:1}
 .appt .when{font-size:24px;line-height:32px;margin:12px 0}
 .appt .info{display:flex;gap:32px;flex-wrap:wrap;color:var(--on-surface-variant)}
 .appt .info span{display:flex;gap:12px;align-items:center}.appt svg{width:20px;height:20px}
