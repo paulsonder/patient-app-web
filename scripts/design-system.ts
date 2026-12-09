@@ -4,31 +4,14 @@
  */
 import { writeFileSync } from "node:fs";
 import { colours, typeScale, type ColourRoles } from "../src/theme/tokens";
-import { iconPaths } from "../src/theme/icons";
+import { symbols, type SymbolName } from "../src/theme/symbols";
 
 const kebab = (s: string) => s.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase());
 const label = (s: string) => s.replace(/([A-Z])/g, " $1").replace(/^./, (m) => m.toUpperCase());
 
 const cssVars = () => Object.entries(colours).map(([k, v]) => `--${kebab(k)}:${v};`).join("");
 
-// Material icons used across the app (filled set from @mui/icons-material).
-const mui: Record<string, string> = {
-  calendar: "M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 16H5V10h14zM9 14H7v-2h2zm4 0h-2v-2h2zm4 0h-2v-2h2zm-8 4H7v-2h2zm4 0h-2v-2h2zm4 0h-2v-2h2z",
-  medication: "M6 3h12v2H6zm11 3H7c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2m-1 9h-2.5v2.5h-3V15H8v-3h2.5V9.5h3V12H16z",
-  warning: "M1 21h22L12 2zm12-3h-2v-2h2zm0-4h-2v-4h2z",
-  condition: "M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1m2 14H7v-2h7zm3-4H7v-2h10zm0-4H7V7h10z",
-  lab: "M19.8 18.4 14 10.67V6.5l1.35-1.69c.26-.33.03-.81-.39-.81H9.04c-.42 0-.65.48-.39.81L10 6.5v4.17L4.2 18.4c-.49.66-.02 1.6.8 1.6h14c.82 0 1.29-.94.8-1.6",
-  document: "M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z",
-  imaging: "M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2M8.5 13.5l2.5 3.01L14.5 12l4.5 6H5z",
-  person: "M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4",
-  place: "M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7m0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5",
-  info: "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m1 15h-2v-6h2zm0-8h-2V7h2z",
-  chevron: "M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z",
-  expand: "M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z",
-  download: "M5 20h14v-2H5zM19 9h-4V3H9v6H5l7 7z",
-  back: "M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z",
-};
-const svg = (d: string, size = 24) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`;
+const svg = (name: SymbolName, size = 24) => `<svg viewBox="0 -960 960 960" width="${size}" height="${size}" aria-hidden="true"><path d="${symbols[name].d}" fill="currentColor"/></svg>`;
 
 const roleGroups: [string, (keyof ColourRoles)[]][] = [
   ["Primary", ["primary", "onPrimary", "primaryContainer", "onPrimaryContainer", "primaryButton"]],
@@ -46,7 +29,7 @@ const inkFor = (k: keyof ColourRoles): keyof ColourRoles => {
 };
 const usage: Partial<Record<keyof ColourRoles, string>> = {
   primary: "Links, text buttons, focus",
-  primaryButton: "Main call to action (NHS green)",
+  primaryButton: "Main call to action",
   secondaryContainer: "Next appointment card, avatars, active nav indicator",
   primaryContainer: "Info chips",
   secondary: "Selected filter chip",
@@ -75,13 +58,10 @@ const typeRows = Object.entries(typeScale).map(([k, t]) => `
   <tr><td><code>${k}</code></td><td>${t.fontSize} / ${t.lineHeight} · ${t.fontWeight === 500 ? "Medium" : "Regular"}</td>
   <td style="font-size:${t.fontSize}px;line-height:${t.lineHeight};font-weight:${t.fontWeight}">Your next appointment is on Saturday</td></tr>`).join("");
 
-const iconTiles = [
-  ...Object.entries(iconPaths).map(([k, d]) => [k, d, "Figma (Material Symbols)"] as const),
-  ...Object.entries(mui).map(([k, d]) => [k, d, "Material Icons"] as const),
-].map(([k, d, src]) => `<figure class="icon">${svg(d)}<figcaption>${label(k)}<small>${src}</small></figcaption></figure>`).join("");
+const iconTiles = (Object.keys(symbols) as SymbolName[]).map((k) => `<figure class="icon">${svg(k)}<figcaption>${label(k)}<small>${symbols[k].symbol}</small></figcaption></figure>`).join("");
 
-const row = (icon: string, tone: string, title: string, sub: string, trailing = "") => `
-  <div class="row"><span class="bubble ${tone}">${svg(icon, 20)}</span><span class="row-text"><span class="t">${title}</span><span class="s">${sub}</span></span>${trailing}<span class="chev">${svg(mui.chevron)}</span></div>`;
+const row = (icon: SymbolName, tone: string, title: string, sub: string, trailing = "") => `
+  <div class="row"><span class="bubble ${tone}">${svg(icon, 20)}</span><span class="row-text"><span class="t">${title}</span><span class="s">${sub}</span></span>${trailing}<span class="chev">${svg("ChevronRight")}</span></div>`;
 
 const html = `<!DOCTYPE html>
 <html lang="en">
@@ -175,13 +155,13 @@ footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
 <main class="wrap">
 <section>
   <h2>FHIR patient app</h2>
-  <p class="lead">Material 3, themed with NHS colours and set in Noto Sans. This page is generated from <code>src/theme/tokens.ts</code> and <code>src/theme/icons.ts</code>, the same files the app uses, and mirrors the “Theme” variables in Figma (file “App”).</p>
+  <p class="lead">Material 3 colour roles and type scale, set in Noto Sans. This page is generated from <code>src/theme/tokens.ts</code> and <code>src/theme/symbols.ts</code>, the same files the app uses, and mirrors the “Theme” variables in Figma (file “App”).</p>
   <p class="lead"><a href="/">Open the app</a> · <a href="https://github.com/paulsonder/patient-app-web">Source on GitHub</a></p>
 </section>
 
 <section id="colour">
   <h2>Colour</h2>
-  <p class="lead">NHS colours mapped to Material 3 colour roles. Components only use roles, never raw hex. Each role is paired with its “on” colour for text and icons on top of it.</p>
+  <p class="lead">The theme’s colours, as Material 3 colour roles. Components only use roles, never raw hex. Each role is paired with its “on” colour for text and icons on top of it.</p>
   ${swatches}
 </section>
 
@@ -212,31 +192,31 @@ footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
     <div>
       <h3>Page header</h3>
       <div class="pagehead"><div class="tt"><h4>My care</h4><p>John Doe · from Demo District Hospital</p></div>
-      <span class="pill"><span class="avatar">JD</span><span><span class="n">John Doe</span><span class="k">Switch person</span></span>${svg(mui.expand)}</span></div>
+      <span class="pill"><span class="avatar">JD</span><span><span class="n">John Doe</span><span class="k">Switch person</span></span>${svg("ExpandMore")}</span></div>
       <p class="spec">Every page. Back arrow sits before the title on subpages.</p>
     </div>
     <div>
       <h3>Next appointment</h3>
       <div class="appt"><div class="h"><span>Next appointment</span><span class="status s-info">In 3 days</span></div>
       <div class="when">Sat, Dec 12 · 10:00–10:30</div>
-      <div class="info"><span>${svg(mui.person)}Dr. John Cooper Clarke · General medicine</span><span>${svg(mui.place)}Acme District Hospital</span></div>
-      <div class="flex" style="margin-top:12px"><a class="btn" style="color:var(--on-secondary-container)">${svg(mui.place)}Directions</a><a class="btn btn-text">${svg(mui.calendar)}Add to calendar</a></div></div>
+      <div class="info"><span>${svg("Person")}Dr. John Cooper Clarke · General medicine</span><span>${svg("Place")}Acme District Hospital</span></div>
+      <div class="flex" style="margin-top:12px"><a class="btn" style="color:var(--on-secondary-container)">${svg("Place")}Directions</a><a class="btn btn-text">${svg("CalendarMonth")}Add to calendar</a></div></div>
     </div>
     <div>
       <h3>Card with list</h3>
       <div class="card"><div class="title"><span>Important to know</span></div>
-        ${row(mui.warning, "alert", "Penicillin allergy", "Anaphylaxis", '<span class="status s-error">High risk</span>')}
-        ${row(mui.condition, "", "Type 2 diabetes", "Since March 2024", '<span class="status s-info">Active</span>')}
-        ${row(mui.medication, "", "Metformin 500 mg", "1 tablet twice a day with food")}
+        ${row("Warning", "alert", "Penicillin allergy", "Anaphylaxis", '<span class="status s-error">High risk</span>')}
+        ${row("Assignment", "", "Type 2 diabetes", "Since March 2024", '<span class="status s-info">Active</span>')}
+        ${row("Medication", "", "Metformin 500 mg", "1 tablet twice a day with food")}
       </div>
       <p class="spec">Section titles sit above cards (Title medium, 16px below). Rows show a hover state and inset dividers.</p>
     </div>
     <div>
       <h3>Navigation list</h3>
       <div class="card">
-        ${row(mui.calendar, "accent", "Appointments", "2 upcoming · 1 past")}
-        ${row(mui.medication, "accent", "Prescriptions", "2 active · 1 past")}
-        ${row(iconPaths.referral, "accent", "Referrals", "1 open · 1 closed")}
+        ${row("CalendarMonth", "accent", "Appointments", "2 upcoming · 1 past")}
+        ${row("Medication", "accent", "Prescriptions", "2 active · 1 past")}
+        ${row("Referral", "accent", "Referrals", "1 open · 1 closed")}
       </div>
       <p class="spec">Used for “All records” and “Access health services”. Accent icon bubbles.</p>
     </div>
@@ -249,21 +229,21 @@ footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
     </div>
     <div>
       <h3>Buttons</h3>
-      <div class="flex"><button class="btn btn-primary">Continue</button><button class="btn btn-tonal">${svg(mui.download)}Download summary (PDF)</button><button class="btn btn-text">All prescriptions</button></div>
+      <div class="flex"><button class="btn btn-primary">Continue</button><button class="btn btn-tonal">${svg("Download")}Download summary (PDF)</button><button class="btn btn-text">All prescriptions</button></div>
       <p class="spec">Filled green for the main action (sign in), tonal for secondary actions, text for links in card headers.</p>
     </div>
     <div>
       <h3>Navigation bar</h3>
       <div class="navbar">
-        <span class="nav-item on"><span class="ind">${svg(iconPaths.myCare)}</span>My care</span>
-        <span class="nav-item"><span class="ind">${svg(iconPaths.medicalHistory)}</span>Medical history</span>
-        <span class="nav-item"><span class="ind">${svg(iconPaths.inbox)}</span>Inbox</span>
+        <span class="nav-item on"><span class="ind">${svg("MyCare")}</span>My care</span>
+        <span class="nav-item"><span class="ind">${svg("MedicalHistory")}</span>Medical history</span>
+        <span class="nav-item"><span class="ind">${svg("Inbox")}</span>Inbox</span>
       </div>
       <p class="spec">Three destinations. Same items and icons on the desktop rail.</p>
     </div>
     <div>
       <h3>Note</h3>
-      <div class="note">${svg(mui.info)}<span>Recorded by Demo District Hospital. If something is missing or wrong, tell your care team.</span></div>
+      <div class="note">${svg("Info")}<span>Recorded by Demo District Hospital. If something is missing or wrong, tell your care team.</span></div>
       <p class="spec">Provenance and read-only hints, Body medium, On surface variant.</p>
     </div>
   </div>
@@ -271,7 +251,7 @@ footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
 
 <section id="icons">
   <h2>Icons</h2>
-  <p class="lead">24px, filled. Navigation and referral icons come from the Figma file (Material Symbols); others are Material Icons. Icons inherit their colour from the role around them.</p>
+  <p class="lead">Material Symbols Rounded, outlined (weight 400), 24px. Generated into <code>src/theme/symbols.ts</code> by <code>npm run icons</code>; add a name in <code>scripts/build-icons.ts</code> to use a new one. Icons take their colour from the role around them.</p>
   <div class="icons">${iconTiles}</div>
 </section>
 

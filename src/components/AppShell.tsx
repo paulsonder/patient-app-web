@@ -1,7 +1,7 @@
 import { Box, BottomNavigation, BottomNavigationAction, Stack, Typography, useMediaQuery } from "@mui/material";
+import { Favorite } from "./icons";
 import { useTheme } from "@mui/material/styles";
-import Favorite from "@mui/icons-material/Favorite";
-import { InboxIcon, MedicalHistoryIcon, MyCareIcon } from "./navIcons";
+import { Inbox as InboxIcon, MedicalHistory as MedicalHistoryIcon, MyCare as MyCareIcon } from "./icons";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import ScrollManager from "./ScrollManager";
 

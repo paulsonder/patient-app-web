@@ -28,7 +28,7 @@ export interface ColourRoles {
   outlineVariant: string;
 }
 
-/** NHS colour scheme, as Material 3 colour roles. */
+/** The app theme, as Material 3 colour roles. */
 export const colours: ColourRoles = {
   primary: "#005eb8",
   onPrimary: "#ffffff",

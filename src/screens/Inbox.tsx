@@ -1,8 +1,5 @@
-import Science from "@mui/icons-material/Science";
-import CalendarMonth from "@mui/icons-material/CalendarMonth";
-import Description from "@mui/icons-material/Description";
-import InboxIcon from "@mui/icons-material/Inbox";
 import { Typography } from "@mui/material";
+import { CalendarMonth, Description, Inbox as InboxIcon, Science } from "../components/icons";
 import { useNavigate } from "react-router-dom";
 import { useResources } from "../session";
 import { byDateDesc, formatDate, isLab, toAppointment, toDocument, toResult } from "../fhir/mappers";

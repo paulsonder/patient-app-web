@@ -1,11 +1,7 @@
 import type { ReactNode } from "react";
+import { ArrowBack, ChevronRight, CloudOff, Info as InfoOutlined, Refresh } from "./icons";
 import { Box, Button, Chip, useMediaQuery, IconButton, List, ListItemButton, Paper, Skeleton, Stack, Typography } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
-import ArrowBack from "@mui/icons-material/ArrowBack";
-import ChevronRight from "@mui/icons-material/ChevronRight";
-import InfoOutlined from "@mui/icons-material/Info";
-import CloudOff from "@mui/icons-material/CloudOff";
-import Refresh from "@mui/icons-material/Refresh";
 import { useNavigate } from "react-router-dom";
 import { patientName, type Tone } from "../fhir/mappers";
 import { usePatient } from "../session";
