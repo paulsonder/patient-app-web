@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system · FHIR patient app</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#005eb8;--on-primary:#ffffff;--primary-container:#ccdff1;--on-primary-container:#003087;--secondary:#4c6272;--secondary-container:#ccdff1;--on-secondary-container:#003087;--tertiary-container:#fff1d2;--on-tertiary-container:#664a0b;--error:#d5281b;--error-container:#f7d4d1;--on-error-container:#801810;--success-container:#cce5d8;--on-success-container:#004c23;--primary-button:#007f3b;--surface:#f0f4f5;--on-surface:#212b32;--on-surface-variant:#4c6272;--surface-container:#ffffff;--surface-container-low:#ffffff;--surface-container-high:#e8edee;--surface-container-highest:#d8dde0;--outline:#768692;--outline-variant:#d8dde0;}
+:root[data-theme="baseline"]{--primary:#6750a4;--on-primary:#ffffff;--primary-container:#eaddff;--on-primary-container:#4f378a;--secondary:#625b71;--secondary-container:#e8def8;--on-secondary-container:#4a4459;--tertiary-container:#ffd8e4;--on-tertiary-container:#633b48;--error:#b3261e;--error-container:#f9dedc;--on-error-container:#852221;--success-container:#e8def8;--on-success-container:#4a4459;--primary-button:#6750a4;--surface:#fef7ff;--on-surface:#1d1b20;--on-surface-variant:#49454f;--surface-container:#f3edf7;--surface-container-low:#f7f2fa;--surface-container-high:#ece6f0;--surface-container-highest:#e6e0e9;--outline:#79747e;--outline-variant:#cac4d0;}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans",system-ui,sans-serif;background:var(--surface);color:var(--on-surface);font-size:14px;line-height:20px}
+a{color:var(--primary)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--on-surface-variant)}
+header.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--outline-variant)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.top h1{font-size:22px;line-height:28px;font-weight:400;margin:0;flex:1}
+.top nav a{margin-right:16px;text-decoration:none;font-weight:500}
+.seg{display:inline-flex;border:1px solid var(--outline);border-radius:999px;overflow:hidden}
+.seg button{font:inherit;font-weight:500;border:0;background:transparent;color:var(--on-surface);padding:8px 16px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--secondary-container);color:var(--on-secondary-container)}
+section{padding:40px 0 8px}
+h2{font-size:28px;line-height:36px;font-weight:400;margin:0 0 8px}
+h3{font-size:16px;line-height:24px;font-weight:500;margin:24px 0 12px}
+p.lead{color:var(--on-surface-variant);max-width:720px;margin:0 0 16px}
+.card{background:var(--surface-container-low);border-radius:16px;padding:16px}
+.card > .title{display:flex;align-items:center;font-size:16px;line-height:24px;font-weight:500;margin-bottom:8px}
+.card > .title span{flex:1}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.swatch{margin:0;background:var(--surface-container-low);border:1px solid var(--outline-variant);border-radius:12px;overflow:hidden}
+.chip-colour{height:80px;padding:12px;font-weight:500;font-size:16px}
+.swatch figcaption{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;font-size:12px;line-height:16px}
+.swatch b{font-weight:500;font-size:13px}
+.swatch small{color:var(--on-surface-variant)}
+.hex{color:var(--on-surface-variant)}
+table{width:100%;border-collapse:collapse;background:var(--surface-container-low);border-radius:16px;overflow:hidden}
+td{padding:12px 16px;border-bottom:1px solid var(--outline-variant);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td:first-child{width:160px}td:nth-child(2){width:200px;color:var(--on-surface-variant);font-size:12px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.spec{font-size:12px;color:var(--on-surface-variant);margin-top:8px}
+.row{display:flex;align-items:center;gap:16px;padding:12px 16px;position:relative}
+.row + .row::before{content:"";position:absolute;top:0;right:0;left:72px;border-top:1px solid var(--outline-variant)}
+.row:hover{background:color-mix(in srgb,var(--on-surface) 4%,transparent)}
+.row-text{flex:1;display:flex;flex-direction:column}.row-text .t{font-size:16px;line-height:24px}.row-text .s{color:var(--on-surface-variant)}
+.chev{color:var(--on-surface-variant);display:flex}
+.bubble{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:var(--surface-container-high);color:var(--on-surface-variant)}
+.bubble.accent{background:var(--secondary-container);color:var(--on-secondary-container)}
+.bubble.alert{background:var(--error-container);color:var(--on-error-container)}
+.status{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:8px;font-size:12px;font-weight:500}
+.s-error{background:var(--error-container);color:var(--on-error-container)}
+.s-success{background:var(--success-container);color:var(--on-success-container)}
+.s-info{background:var(--primary-container);color:var(--on-primary-container)}
+.s-warning{background:var(--tertiary-container);color:var(--on-tertiary-container)}
+.s-neutral{background:var(--surface-container-high);color:var(--on-surface-variant)}
+.filter{display:inline-flex;align-items:center;height:32px;padding:0 16px;border-radius:8px;font-size:14px;font-weight:500;letter-spacing:.1px;border:1px solid var(--outline);color:var(--on-surface);background:transparent}
+.filter.on{background:var(--secondary);border-color:var(--secondary);color:var(--on-primary)}
+.flex{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;font:inherit;font-weight:500;border:0;cursor:pointer;text-decoration:none}
+.btn svg{width:20px;height:20px}
+.btn-primary{background:var(--primary-button);color:var(--on-primary)}
+.btn-tonal{background:var(--secondary-container);color:var(--on-secondary-container)}
+.btn-text{background:transparent;color:var(--primary)}
+.appt{background:var(--secondary-container);color:var(--on-secondary-container);border-radius:16px;padding:20px}
+.appt .h{display:flex;align-items:center;font-weight:500}.appt .h > span:first-child{flex:1}
+.appt .when{font-size:24px;line-height:32px;margin:12px 0}
+.appt .info{display:flex;gap:32px;flex-wrap:wrap;color:var(--on-surface-variant)}
+.appt .info span{display:flex;gap:12px;align-items:center}.appt svg{width:20px;height:20px}
+.navbar{display:flex;background:var(--surface-container);border-radius:16px;height:80px;align-items:center;justify-content:space-around;border:1px solid var(--outline-variant)}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--on-surface-variant)}
+.nav-item .ind{width:64px;height:32px;border-radius:16px;display:grid;place-items:center}
+.nav-item.on{color:var(--on-surface)}.nav-item.on .ind{background:var(--secondary-container);color:var(--on-secondary-container)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--surface-container-high);border-radius:28px;padding:4px 12px 4px 4px}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--secondary-container);color:var(--on-secondary-container);display:grid;place-items:center;font-weight:500;font-size:16px}
+.pill .n{font-weight:500;display:block}.pill .k{font-size:12px;color:var(--on-surface-variant)}
+.note{display:flex;gap:12px;color:var(--on-surface-variant)}.note svg{width:20px;height:20px;flex-shrink:0}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.icon{margin:0;background:var(--surface-container-low);border-radius:12px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--on-surface-variant);text-align:center;font-size:12px}
+.icon small{display:block;font-size:10px;opacity:.8}
+.pagehead{display:flex;align-items:center;gap:16px}.pagehead .tt{flex:1}.pagehead h4{font-size:28px;line-height:36px;font-weight:400;margin:0}.pagehead p{margin:0;color:var(--on-surface-variant)}
+.tokens td:first-child{width:200px;font-weight:500}.tokens td:nth-child(2){width:auto;font-size:14px;color:var(--on-surface)}
+ul.rules{max-width:760px;padding-left:20px;margin:0}ul.rules li{margin-bottom:6px}
+@media (max-width:760px){.top nav{display:none}.wrap{padding:0 16px}td:nth-child(2){width:auto}}
+footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>Design system</h1>
+  <nav><a href="#colour">Colour</a><a href="#type">Type</a><a href="#shape">Shape</a><a href="#components">Components</a><a href="#icons">Icons</a></nav>
+  <div class="seg" role="group" aria-label="Theme">
+    <button type="button" data-set="nhs" aria-pressed="true">NHS</button><button type="button" data-set="baseline" aria-pressed="false">M3 baseline</button>
+  </div>
+</div></header>
+<main class="wrap">
+<section>
+  <h2>FHIR patient app</h2>
+  <p class="lead">Material 3, themed with NHS colours and set in Noto Sans. This page is generated from <code>src/theme/tokens.ts</code> and <code>src/theme/icons.ts</code>, the same files the app uses, and mirrors the “Theme” variables in Figma (file “App”). Use the switch above to preview the M3 baseline mode.</p>
+  <p class="lead"><a href="/">Open the app</a> · <a href="https://github.com/paulsonder/patient-app-web">Source on GitHub</a></p>
+</section>
+
+<section id="colour">
+  <h2>Colour</h2>
+  <p class="lead">Components only use colour roles, never raw hex. Add a brand by adding a mode with the same roles. Each role is paired with its “on” colour for text and icons on top of it.</p>
+  
+  <h3>Primary</h3>
+  <div class="swatches">
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--primary);color:var(--on-primary)">Aa</div>
+      <figcaption><b>Primary</b><code>--primary</code><span class="hex" data-nhs="#005eb8" data-baseline="#6750a4">#005eb8</span><small>Links, text buttons, focus</small></figcaption>
+    </figure>
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--on-primary);color:var(--primary)">Aa</div>
+      <figcaption><b>On Primary</b><code>--on-primary</code><span class="hex" data-nhs="#ffffff" data-baseline="#ffffff">#ffffff</span></figcaption>
+    </figure>
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--primary-container);color:var(--on-primary-container)">Aa</div>
+      <figcaption><b>Primary Container</b><code>--primary-container</code><span class="hex" data-nhs="#ccdff1" data-baseline="#eaddff">#ccdff1</span><small>Info chips</small></figcaption>
+    </figure>
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--on-primary-container);color:var(--surface)">Aa</div>
+      <figcaption><b>On Primary Container</b><code>--on-primary-container</code><span class="hex" data-nhs="#003087" data-baseline="#4f378a">#003087</span></figcaption>
+    </figure>
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--primary-button);color:var(--on-primary)">Aa</div>
+      <figcaption><b>Primary Button</b><code>--primary-button</code><span class="hex" data-nhs="#007f3b" data-baseline="#6750a4">#007f3b</span><small>Main call to action (NHS green)</small></figcaption>
+    </figure>
+  </div>
+  <h3>Secondary & tertiary</h3>
+  <div class="swatches">
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--secondary);color:var(--on-primary)">Aa</div>
+      <figcaption><b>Secondary</b><code>--secondary</code><span class="hex" data-nhs="#4c6272" data-baseline="#625b71">#4c6272</span><small>Selected filter chip</small></figcaption>
+    </figure>
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--secondary-container);color:var(--on-secondary-container)">Aa</div>
+      <figcaption><b>Secondary Container</b><code>--secondary-container</code><span class="hex" data-nhs="#ccdff1" data-baseline="#e8def8">#ccdff1</span><small>Next appointment card, avatars, active nav indicator</small></figcaption>
+    </figure>
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--on-secondary-container);color:var(--surface)">Aa</div>
+      <figcaption><b>On Secondary Container</b><code>--on-secondary-container</code><span class="hex" data-nhs="#003087" data-baseline="#4a4459">#003087</span></figcaption>
+    </figure>
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--tertiary-container);color:var(--on-tertiary-container)">Aa</div>
+      <figcaption><b>Tertiary Container</b><code>--tertiary-container</code><span class="hex" data-nhs="#fff1d2" data-baseline="#ffd8e4">#fff1d2</span><small>Warning chips</small></figcaption>
+    </figure>
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--on-tertiary-container);color:var(--surface)">Aa</div>
+      <figcaption><b>On Tertiary Container</b><code>--on-tertiary-container</code><span class="hex" data-nhs="#664a0b" data-baseline="#633b48">#664a0b</span></figcaption>
+    </figure>
+  </div>
+  <h3>Status</h3>
+  <div class="swatches">
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--error);color:var(--on-primary)">Aa</div>
+      <figcaption><b>Error</b><code>--error</code><span class="hex" data-nhs="#d5281b" data-baseline="#b3261e">#d5281b</span><small>Destructive actions, out-of-range marker</small></figcaption>
+    </figure>
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--error-container);color:var(--on-error-container)">Aa</div>
+      <figcaption><b>Error Container</b><code>--error-container</code><span class="hex" data-nhs="#f7d4d1" data-baseline="#f9dedc">#f7d4d1</span><small>High-risk / high result chips</small></figcaption>
+    </figure>
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--on-error-container);color:var(--surface)">Aa</div>
+      <figcaption><b>On Error Container</b><code>--on-error-container</code><span class="hex" data-nhs="#801810" data-baseline="#852221">#801810</span></figcaption>
+    </figure>
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--success-container);color:var(--on-success-container)">Aa</div>
+      <figcaption><b>Success Container</b><code>--success-container</code><span class="hex" data-nhs="#cce5d8" data-baseline="#e8def8">#cce5d8</span><small>Active / normal chips</small></figcaption>
+    </figure>
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--on-success-container);color:var(--surface)">Aa</div>
+      <figcaption><b>On Success Container</b><code>--on-success-container</code><span class="hex" data-nhs="#004c23" data-baseline="#4a4459">#004c23</span></figcaption>
+    </figure>
+  </div>
+  <h3>Surfaces</h3>
+  <div class="swatches">
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--surface);color:var(--on-surface)">Aa</div>
+      <figcaption><b>Surface</b><code>--surface</code><span class="hex" data-nhs="#f0f4f5" data-baseline="#fef7ff">#f0f4f5</span><small>Page background</small></figcaption>
+    </figure>
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--surface-container);color:var(--on-surface)">Aa</div>
+      <figcaption><b>Surface Container</b><code>--surface-container</code><span class="hex" data-nhs="#ffffff" data-baseline="#f3edf7">#ffffff</span></figcaption>
+    </figure>
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--surface-container-low);color:var(--on-surface)">Aa</div>
+      <figcaption><b>Surface Container Low</b><code>--surface-container-low</code><span class="hex" data-nhs="#ffffff" data-baseline="#f7f2fa">#ffffff</span><small>Cards</small></figcaption>
+    </figure>
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--surface-container-high);color:var(--on-surface)">Aa</div>
+      <figcaption><b>Surface Container High</b><code>--surface-container-high</code><span class="hex" data-nhs="#e8edee" data-baseline="#ece6f0">#e8edee</span><small>Icon bubbles, neutral chips, switcher pill</small></figcaption>
+    </figure>
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--surface-container-highest);color:var(--on-surface)">Aa</div>
+      <figcaption><b>Surface Container Highest</b><code>--surface-container-highest</code><span class="hex" data-nhs="#d8dde0" data-baseline="#e6e0e9">#d8dde0</span></figcaption>
+    </figure>
+  </div>
+  <h3>Text & lines</h3>
+  <div class="swatches">
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--on-surface);color:var(--surface)">Aa</div>
+      <figcaption><b>On Surface</b><code>--on-surface</code><span class="hex" data-nhs="#212b32" data-baseline="#1d1b20">#212b32</span><small>Primary text</small></figcaption>
+    </figure>
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--on-surface-variant);color:var(--surface)">Aa</div>
+      <figcaption><b>On Surface Variant</b><code>--on-surface-variant</code><span class="hex" data-nhs="#4c6272" data-baseline="#49454f">#4c6272</span><small>Secondary text, icons</small></figcaption>
+    </figure>
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--outline);color:var(--on-surface)">Aa</div>
+      <figcaption><b>Outline</b><code>--outline</code><span class="hex" data-nhs="#768692" data-baseline="#79747e">#768692</span></figcaption>
+    </figure>
+    <figure class="swatch">
+      <div class="chip-colour" style="background:var(--outline-variant);color:var(--on-surface)">Aa</div>
+      <figcaption><b>Outline Variant</b><code>--outline-variant</code><span class="hex" data-nhs="#d8dde0" data-baseline="#cac4d0">#d8dde0</span><small>Dividers, card outlines</small></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="type">
+  <h2>Typography</h2>
+  <p class="lead">Noto Sans, Material 3 type scale. Page titles use Headline medium (28px desktop, 24px phone); card titles Title medium; list titles Body large; secondary text Body medium in On surface variant.</p>
+  <table>
+  <tr><td><code>displaySmall</code></td><td>36 / 44px · Regular</td>
+  <td style="font-size:36px;line-height:44px;font-weight:400">Your next appointment is on Saturday</td></tr>
+  <tr><td><code>headlineMedium</code></td><td>28 / 36px · Regular</td>
+  <td style="font-size:28px;line-height:36px;font-weight:400">Your next appointment is on Saturday</td></tr>
+  <tr><td><code>headlineSmall</code></td><td>24 / 32px · Regular</td>
+  <td style="font-size:24px;line-height:32px;font-weight:400">Your next appointment is on Saturday</td></tr>
+  <tr><td><code>titleLarge</code></td><td>22 / 28px · Regular</td>
+  <td style="font-size:22px;line-height:28px;font-weight:400">Your next appointment is on Saturday</td></tr>
+  <tr><td><code>titleMedium</code></td><td>16 / 24px · Medium</td>
+  <td style="font-size:16px;line-height:24px;font-weight:500">Your next appointment is on Saturday</td></tr>
+  <tr><td><code>titleSmall</code></td><td>14 / 20px · Medium</td>
+  <td style="font-size:14px;line-height:20px;font-weight:500">Your next appointment is on Saturday</td></tr>
+  <tr><td><code>bodyLarge</code></td><td>16 / 24px · Regular</td>
+  <td style="font-size:16px;line-height:24px;font-weight:400">Your next appointment is on Saturday</td></tr>
+  <tr><td><code>bodyMedium</code></td><td>14 / 20px · Regular</td>
+  <td style="font-size:14px;line-height:20px;font-weight:400">Your next appointment is on Saturday</td></tr>
+  <tr><td><code>bodySmall</code></td><td>12 / 16px · Regular</td>
+  <td style="font-size:12px;line-height:16px;font-weight:400">Your next appointment is on Saturday</td></tr>
+  <tr><td><code>labelLarge</code></td><td>14 / 20px · Medium</td>
+  <td style="font-size:14px;line-height:20px;font-weight:500">Your next appointment is on Saturday</td></tr>
+  <tr><td><code>labelMedium</code></td><td>12 / 16px · Medium</td>
+  <td style="font-size:12px;line-height:16px;font-weight:500">Your next appointment is on Saturday</td></tr>
+  <tr><td><code>labelSmall</code></td><td>11 / 16px · Medium</td>
+  <td style="font-size:11px;line-height:16px;font-weight:500">Your next appointment is on Saturday</td></tr></table>
+</section>
+
+<section id="shape">
+  <h2>Shape, spacing &amp; layout</h2>
+  <table class="tokens">
+    <tr><td>Cards</td><td>16px corners · 16px padding · Surface container low · no shadow</td></tr>
+    <tr><td>Status chips</td><td>24px tall · 8px corners · Label medium</td></tr>
+    <tr><td>Filter chips</td><td>32px tall · 8px corners · Label large · 16px side padding</td></tr>
+    <tr><td>Buttons</td><td>Fully rounded · 40px min height (48px in the appointment card) · 16px side padding</td></tr>
+    <tr><td>List rows</td><td>12px vertical padding · 16px side padding · 40px icon bubble · 16px gap</td></tr>
+    <tr><td>Dividers</td><td>M3 inset: 1px Outline variant, starting at the row text (72px with an icon, 16px without)</td></tr>
+    <tr><td>Page header</td><td>32px above (24px phone) · title + subtitle · person switcher on the right · 24px to first card</td></tr>
+    <tr><td>Grid</td><td>Content max 1100px, centred · 16px gaps between cards · 8px spacing unit</td></tr>
+    <tr><td>Navigation</td><td>Phone: bottom bar, 80px · Desktop (≥900px): 96px navigation rail</td></tr>
+  </table>
+</section>
+
+<section id="components">
+  <h2>Components</h2>
+  <div class="grid">
+    <div>
+      <h3>Page header</h3>
+      <div class="pagehead"><div class="tt"><h4>My care</h4><p>John Doe · from Demo District Hospital</p></div>
+      <span class="pill"><span class="avatar">JD</span><span><span class="n">John Doe</span><span class="k">Switch person</span></span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z" fill="currentColor"/></svg></span></div>
+      <p class="spec">Every page. Back arrow sits before the title on subpages.</p>
+    </div>
+    <div>
+      <h3>Next appointment</h3>
+      <div class="appt"><div class="h"><span>Next appointment</span><span class="status s-info">In 3 days</span></div>
+      <div class="when">Sat, Dec 12 · 10:00–10:30</div>
+      <div class="info"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4" fill="currentColor"/></svg>Dr. John Cooper Clarke · General medicine</span><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7m0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5" fill="currentColor"/></svg>Acme District Hospital</span></div>
+      <div class="flex" style="margin-top:12px"><a class="btn" style="color:var(--on-secondary-container)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7m0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5" fill="currentColor"/></svg>Directions</a><a class="btn btn-text"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 16H5V10h14zM9 14H7v-2h2zm4 0h-2v-2h2zm4 0h-2v-2h2zm-8 4H7v-2h2zm4 0h-2v-2h2zm4 0h-2v-2h2z" fill="currentColor"/></svg>Add to calendar</a></div></div>
+    </div>
+    <div>
+      <h3>Card with list</h3>
+      <div class="card"><div class="title"><span>Important to know</span></div>
+        
+  <div class="row"><span class="bubble alert"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M1 21h22L12 2zm12-3h-2v-2h2zm0-4h-2v-4h2z" fill="currentColor"/></svg></span><span class="row-text"><span class="t">Penicillin allergy</span><span class="s">Anaphylaxis</span></span><span class="status s-error">High risk</span><span class="chev"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill="currentColor"/></svg></span></div>
+        
+  <div class="row"><span class="bubble "><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1m2 14H7v-2h7zm3-4H7v-2h10zm0-4H7V7h10z" fill="currentColor"/></svg></span><span class="row-text"><span class="t">Type 2 diabetes</span><span class="s">Since March 2024</span></span><span class="status s-info">Active</span><span class="chev"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill="currentColor"/></svg></span></div>
+        
+  <div class="row"><span class="bubble "><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 3h12v2H6zm11 3H7c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2m-1 9h-2.5v2.5h-3V15H8v-3h2.5V9.5h3V12H16z" fill="currentColor"/></svg></span><span class="row-text"><span class="t">Metformin 500 mg</span><span class="s">1 tablet twice a day with food</span></span><span class="chev"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill="currentColor"/></svg></span></div>
+      </div>
+      <p class="spec">Section titles sit above cards (Title medium, 16px below). Rows show a hover state and inset dividers.</p>
+    </div>
+    <div>
+      <h3>Navigation list</h3>
+      <div class="card">
+        
+  <div class="row"><span class="bubble accent"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 16H5V10h14zM9 14H7v-2h2zm4 0h-2v-2h2zm4 0h-2v-2h2zm-8 4H7v-2h2zm4 0h-2v-2h2zm4 0h-2v-2h2z" fill="currentColor"/></svg></span><span class="row-text"><span class="t">Appointments</span><span class="s">2 upcoming · 1 past</span></span><span class="chev"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill="currentColor"/></svg></span></div>
+        
+  <div class="row"><span class="bubble accent"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 3h12v2H6zm11 3H7c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2m-1 9h-2.5v2.5h-3V15H8v-3h2.5V9.5h3V12H16z" fill="currentColor"/></svg></span><span class="row-text"><span class="t">Prescriptions</span><span class="s">2 active · 1 past</span></span><span class="chev"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill="currentColor"/></svg></span></div>
+        
+  <div class="row"><span class="bubble accent"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M16.2 20.5L19 17.7V20H20V16H16V17H18.3L15.5 19.8L16.2 20.5ZM5 21C4.45 21 3.97917 20.8042 3.5875 20.4125C3.19583 20.0208 3 19.55 3 19V5C3 4.45 3.19583 3.97917 3.5875 3.5875C3.97917 3.19583 4.45 3 5 3H19C19.55 3 20.0208 3.19583 20.4125 3.5875C20.8042 3.97917 21 4.45 21 5V11.7C20.6833 11.55 20.3583 11.4208 20.025 11.3125C19.6917 11.2042 19.35 11.125 19 11.075V5H5V19H11.05C11.1 19.3667 11.1792 19.7167 11.2875 20.05C11.3958 20.3833 11.525 20.7 11.675 21H5ZM5 18V19V5V11.075V11V18ZM7 17H11.075C11.125 16.65 11.2042 16.3083 11.3125 15.975C11.4208 15.6417 11.5417 15.3167 11.675 15H7V17ZM7 13H13.1C13.6333 12.5 14.2292 12.0833 14.8875 11.75C15.5458 11.4167 16.25 11.1917 17 11.075V11H7V13ZM7 9H17V7H7V9ZM18 23C16.6167 23 15.4375 22.5125 14.4625 21.5375C13.4875 20.5625 13 19.3833 13 18C13 16.6167 13.4875 15.4375 14.4625 14.4625C15.4375 13.4875 16.6167 13 18 13C19.3833 13 20.5625 13.4875 21.5375 14.4625C22.5125 15.4375 23 16.6167 23 18C23 19.3833 22.5125 20.5625 21.5375 21.5375C20.5625 22.5125 19.3833 23 18 23Z" fill="currentColor"/></svg></span><span class="row-text"><span class="t">Referrals</span><span class="s">1 open · 1 closed</span></span><span class="chev"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill="currentColor"/></svg></span></div>
+      </div>
+      <p class="spec">Used for “All records” and “Access health services”. Accent icon bubbles.</p>
+    </div>
+    <div>
+      <h3>Chips</h3>
+      <div class="flex"><span class="status s-error">High risk</span><span class="status s-success">Normal</span><span class="status s-info">Active</span><span class="status s-warning">Unconfirmed</span><span class="status s-neutral">Completed</span></div>
+      <p class="spec">Status chips: small, not interactive.</p>
+      <div class="flex" style="margin-top:16px"><span class="filter on">All</span><span class="filter">Out of range</span></div>
+      <p class="spec">Filter chips: 32px, the only large chips.</p>
+    </div>
+    <div>
+      <h3>Buttons</h3>
+      <div class="flex"><button class="btn btn-primary">Continue</button><button class="btn btn-tonal"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 20h14v-2H5zM19 9h-4V3H9v6H5l7 7z" fill="currentColor"/></svg>Download summary (PDF)</button><button class="btn btn-text">All prescriptions</button></div>
+      <p class="spec">Filled green for the main action (sign in), tonal for secondary actions, text for links in card headers.</p>
+    </div>
+    <div>
+      <h3>Navigation bar</h3>
+      <div class="navbar">
+        <span class="nav-item on"><span class="ind"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M10.5 17H13.5V14.5H16V11.5H13.5V9H10.5V11.5H8V14.5H10.5V17ZM4 21V9L12 3L20 9V21H4ZM6 19H18V10L12 5.5L6 10V19Z" fill="currentColor"/></svg></span>My care</span>
+        <span class="nav-item"><span class="ind"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 18H9V16H11V14H9V12H7V14H5V16H7V18ZM13 14.5H19V13H13V14.5ZM13 17.5H17V16H13V17.5ZM4 22C3.45 22 2.97917 21.8042 2.5875 21.4125C2.19583 21.0208 2 20.55 2 20V9C2 8.45 2.19583 7.97917 2.5875 7.5875C2.97917 7.19583 3.45 7 4 7H9V4C9 3.45 9.19583 2.97917 9.5875 2.5875C9.97917 2.19583 10.45 2 11 2H13C13.55 2 14.0208 2.19583 14.4125 2.5875C14.8042 2.97917 15 3.45 15 4V7H20C20.55 7 21.0208 7.19583 21.4125 7.5875C21.8042 7.97917 22 8.45 22 9V20C22 20.55 21.8042 21.0208 21.4125 21.4125C21.0208 21.8042 20.55 22 20 22H4ZM4 20H20V9H15C15 9.55 14.8042 10.0208 14.4125 10.4125C14.0208 10.8042 13.55 11 13 11H11C10.45 11 9.97917 10.8042 9.5875 10.4125C9.19583 10.0208 9 9.55 9 9H4V20ZM11 9H13V4H11V9Z" fill="currentColor"/></svg></span>Medical history</span>
+        <span class="nav-item"><span class="ind"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20C3.45 20 2.97917 19.8042 2.5875 19.4125C2.19583 19.0208 2 18.55 2 18V6C2 5.45 2.19583 4.97917 2.5875 4.5875C2.97917 4.19583 3.45 4 4 4H20C20.55 4 21.0208 4.19583 21.4125 4.5875C21.8042 4.97917 22 5.45 22 6V18C22 18.55 21.8042 19.0208 21.4125 19.4125C21.0208 19.8042 20.55 20 20 20H4ZM12 13L4 8V18H20V8L12 13ZM12 11L20 6H4L12 11ZM4 8V6V18V8Z" fill="currentColor"/></svg></span>Inbox</span>
+      </div>
+      <p class="spec">Three destinations. Same items and icons on the desktop rail.</p>
+    </div>
+    <div>
+      <h3>Note</h3>
+      <div class="note"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m1 15h-2v-6h2zm0-8h-2V7h2z" fill="currentColor"/></svg><span>Recorded by Demo District Hospital. If something is missing or wrong, tell your care team.</span></div>
+      <p class="spec">Provenance and read-only hints, Body medium, On surface variant.</p>
+    </div>
+  </div>
+</section>
+
+<section id="icons">
+  <h2>Icons</h2>
+  <p class="lead">24px, filled. Navigation and referral icons come from the Figma file (Material Symbols); others are Material Icons. Icons inherit their colour from the role around them.</p>
+  <div class="icons"><figure class="icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M10.5 17H13.5V14.5H16V11.5H13.5V9H10.5V11.5H8V14.5H10.5V17ZM4 21V9L12 3L20 9V21H4ZM6 19H18V10L12 5.5L6 10V19Z" fill="currentColor"/></svg><figcaption>My Care<small>Figma (Material Symbols)</small></figcaption></figure><figure class="icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 18H9V16H11V14H9V12H7V14H5V16H7V18ZM13 14.5H19V13H13V14.5ZM13 17.5H17V16H13V17.5ZM4 22C3.45 22 2.97917 21.8042 2.5875 21.4125C2.19583 21.0208 2 20.55 2 20V9C2 8.45 2.19583 7.97917 2.5875 7.5875C2.97917 7.19583 3.45 7 4 7H9V4C9 3.45 9.19583 2.97917 9.5875 2.5875C9.97917 2.19583 10.45 2 11 2H13C13.55 2 14.0208 2.19583 14.4125 2.5875C14.8042 2.97917 15 3.45 15 4V7H20C20.55 7 21.0208 7.19583 21.4125 7.5875C21.8042 7.97917 22 8.45 22 9V20C22 20.55 21.8042 21.0208 21.4125 21.4125C21.0208 21.8042 20.55 22 20 22H4ZM4 20H20V9H15C15 9.55 14.8042 10.0208 14.4125 10.4125C14.0208 10.8042 13.55 11 13 11H11C10.45 11 9.97917 10.8042 9.5875 10.4125C9.19583 10.0208 9 9.55 9 9H4V20ZM11 9H13V4H11V9Z" fill="currentColor"/></svg><figcaption>Medical History<small>Figma (Material Symbols)</small></figcaption></figure><figure class="icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20C3.45 20 2.97917 19.8042 2.5875 19.4125C2.19583 19.0208 2 18.55 2 18V6C2 5.45 2.19583 4.97917 2.5875 4.5875C2.97917 4.19583 3.45 4 4 4H20C20.55 4 21.0208 4.19583 21.4125 4.5875C21.8042 4.97917 22 5.45 22 6V18C22 18.55 21.8042 19.0208 21.4125 19.4125C21.0208 19.8042 20.55 20 20 20H4ZM12 13L4 8V18H20V8L12 13ZM12 11L20 6H4L12 11ZM4 8V6V18V8Z" fill="currentColor"/></svg><figcaption>Inbox<small>Figma (Material Symbols)</small></figcaption></figure><figure class="icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M16.2 20.5L19 17.7V20H20V16H16V17H18.3L15.5 19.8L16.2 20.5ZM5 21C4.45 21 3.97917 20.8042 3.5875 20.4125C3.19583 20.0208 3 19.55 3 19V5C3 4.45 3.19583 3.97917 3.5875 3.5875C3.97917 3.19583 4.45 3 5 3H19C19.55 3 20.0208 3.19583 20.4125 3.5875C20.8042 3.97917 21 4.45 21 5V11.7C20.6833 11.55 20.3583 11.4208 20.025 11.3125C19.6917 11.2042 19.35 11.125 19 11.075V5H5V19H11.05C11.1 19.3667 11.1792 19.7167 11.2875 20.05C11.3958 20.3833 11.525 20.7 11.675 21H5ZM5 18V19V5V11.075V11V18ZM7 17H11.075C11.125 16.65 11.2042 16.3083 11.3125 15.975C11.4208 15.6417 11.5417 15.3167 11.675 15H7V17ZM7 13H13.1C13.6333 12.5 14.2292 12.0833 14.8875 11.75C15.5458 11.4167 16.25 11.1917 17 11.075V11H7V13ZM7 9H17V7H7V9ZM18 23C16.6167 23 15.4375 22.5125 14.4625 21.5375C13.4875 20.5625 13 19.3833 13 18C13 16.6167 13.4875 15.4375 14.4625 14.4625C15.4375 13.4875 16.6167 13 18 13C19.3833 13 20.5625 13.4875 21.5375 14.4625C22.5125 15.4375 23 16.6167 23 18C23 19.3833 22.5125 20.5625 21.5375 21.5375C20.5625 22.5125 19.3833 23 18 23Z" fill="currentColor"/></svg><figcaption>Referral<small>Figma (Material Symbols)</small></figcaption></figure><figure class="icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 16H5V10h14zM9 14H7v-2h2zm4 0h-2v-2h2zm4 0h-2v-2h2zm-8 4H7v-2h2zm4 0h-2v-2h2zm4 0h-2v-2h2z" fill="currentColor"/></svg><figcaption>Calendar<small>Material Icons</small></figcaption></figure><figure class="icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 3h12v2H6zm11 3H7c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2m-1 9h-2.5v2.5h-3V15H8v-3h2.5V9.5h3V12H16z" fill="currentColor"/></svg><figcaption>Medication<small>Material Icons</small></figcaption></figure><figure class="icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M1 21h22L12 2zm12-3h-2v-2h2zm0-4h-2v-4h2z" fill="currentColor"/></svg><figcaption>Warning<small>Material Icons</small></figcaption></figure><figure class="icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1m2 14H7v-2h7zm3-4H7v-2h10zm0-4H7V7h10z" fill="currentColor"/></svg><figcaption>Condition<small>Material Icons</small></figcaption></figure><figure class="icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M19.8 18.4 14 10.67V6.5l1.35-1.69c.26-.33.03-.81-.39-.81H9.04c-.42 0-.65.48-.39.81L10 6.5v4.17L4.2 18.4c-.49.66-.02 1.6.8 1.6h14c.82 0 1.29-.94.8-1.6" fill="currentColor"/></svg><figcaption>Lab<small>Material Icons</small></figcaption></figure><figure class="icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z" fill="currentColor"/></svg><figcaption>Document<small>Material Icons</small></figcaption></figure><figure class="icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2M8.5 13.5l2.5 3.01L14.5 12l4.5 6H5z" fill="currentColor"/></svg><figcaption>Imaging<small>Material Icons</small></figcaption></figure><figure class="icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4" fill="currentColor"/></svg><figcaption>Person<small>Material Icons</small></figcaption></figure><figure class="icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7m0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5" fill="currentColor"/></svg><figcaption>Place<small>Material Icons</small></figcaption></figure><figure class="icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m1 15h-2v-6h2zm0-8h-2V7h2z" fill="currentColor"/></svg><figcaption>Info<small>Material Icons</small></figcaption></figure><figure class="icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill="currentColor"/></svg><figcaption>Chevron<small>Material Icons</small></figcaption></figure><figure class="icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z" fill="currentColor"/></svg><figcaption>Expand<small>Material Icons</small></figcaption></figure><figure class="icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 20h14v-2H5zM19 9h-4V3H9v6H5l7 7z" fill="currentColor"/></svg><figcaption>Download<small>Material Icons</small></figcaption></figure><figure class="icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z" fill="currentColor"/></svg><figcaption>Back<small>Material Icons</small></figcaption></figure></div>
+</section>
+
+<section>
+  <h2>Principles</h2>
+  <ul class="rules">
+    <li>Read-only: the app shows what the provider recorded and says so; it never edits clinical data.</li>
+    <li>Plain language first; codes (SNOMED CT, LOINC) stay behind the scenes.</li>
+    <li>Colour is never the only signal: chips always carry a word (“High”, “Active”).</li>
+    <li>Everything not shared by a provider shows a clear “not shared by your provider” state, not an error.</li>
+  </ul>
+</section>
+<footer>Generated by <code>npm run design-system</code> from the app’s tokens. Don’t edit this file by hand.</footer>
+</main>
+<script>
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{
+  const t=b.dataset.set;document.documentElement.dataset.theme=t;
+  document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  document.querySelectorAll(".hex").forEach(h=>h.textContent=h.dataset[t]);
+}));
+</script>
+</body>
+</html>

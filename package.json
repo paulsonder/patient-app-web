@@ -7,12 +7,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "npm run design-system && tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -b",
     "export:fhir": "tsx scripts/export-fhir.ts",
-    "validate:fhir": "python3 scripts/validate_fhir.py fhir/demo"
+    "validate:fhir": "python3 scripts/validate_fhir.py fhir/demo",
+    "design-system": "tsx scripts/design-system.ts"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
