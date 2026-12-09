@@ -78,7 +78,7 @@ export default function MyHealth() {
         </Grid>
         <Grid size={{ xs: 12, md: 4 }}>
           <Card title="Taking now" action={<Button onClick={() => navigate("/health/medications")}>All medications</Button>}>
-            {taking.length ? taking.map((m) => <Row key={m.id} icon={<Medication />} title={m.name} subtitle={m.how} onClick={() => navigate("/health/medications")} />) : <Typography color="text.secondary" sx={{ px: 1 }}>No current medicines recorded.</Typography>}
+            {taking.length ? taking.map((m) => <Row key={m.id} icon={<Medication />} title={m.name} subtitle={m.how} onClick={() => navigate(`/health/medications/${encodeURIComponent(m.id)}`)} />) : <Typography color="text.secondary" sx={{ px: 1 }}>No current medicines recorded.</Typography>}
           </Card>
         </Grid>
         <Grid size={{ xs: 12, md: 4 }}>

@@ -7,9 +7,13 @@ import Image from "@mui/icons-material/Image";
 import Description from "@mui/icons-material/Description";
 import Download from "@mui/icons-material/Download";
 import { useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import Autorenew from "@mui/icons-material/Autorenew";
+import Person from "@mui/icons-material/Person";
+import { useTheme } from "@mui/material/styles";
 import { useResources, useSource } from "../session";
-import { byDateDesc, isImaging, toAllergy, toCondition, toDocument, toImaging, toImmunization, toMedicationStatement } from "../fhir/mappers";
-import { Card, Note, Page, QueryState, Row, SectionLabel, StatusChip } from "../components/ui";
+import { byDateDesc, isImaging, sameDrug, toAllergy, toCondition, toDocument, toImaging, toImmunization, toMedicationStatement, toPrescription } from "../fhir/mappers";
+import { Card, LoadingRows, Note, Page, QueryState, Row, SectionLabel, StatusChip } from "../components/ui";
 import { exportSummary } from "./MyHealth";
 
 export function Allergies() {
@@ -58,6 +62,7 @@ export function Conditions() {
 
 export function Medications() {
   const source = useSource();
+  const navigate = useNavigate();
   const q = useResources("MedicationStatement", toMedicationStatement);
   return (
     <Page title="Medications" back>
@@ -69,13 +74,81 @@ export function Medications() {
               (list as typeof items).length ? (
                 <Stack key={label as string}>
                   <SectionLabel>{label as string}</SectionLabel>
-                  {(list as typeof items).map((m) => <Row key={m.id} icon={<Medication />} title={m.name} subtitle={m.how} meta={<StatusChip tone={m.active ? "success" : "neutral"} label={m.active ? "Active" : "Stopped"} />} />)}
+                  {(list as typeof items).map((m) => <Row key={m.id} icon={<Medication />} title={m.name} subtitle={m.how} meta={<StatusChip tone={m.active ? "success" : "neutral"} label={m.active ? "Active" : m.status} />} onClick={() => navigate(`/health/medications/${encodeURIComponent(m.id)}`)} />)}
                 </Stack>
               ) : null,
             )}
           </>
         )}
       </QueryState>
+    </Page>
+  );
+}
+
+function Detail({ label, value }: { label: string; value: string }) {
+  if (!value) return null;
+  return (
+    <Stack direction="row" spacing={2} sx={{ py: 0.75 }}>
+      <Typography variant="body2" color="text.secondary" sx={{ width: 120, flexShrink: 0 }}>{label}</Typography>
+      <Typography variant="body2">{value}</Typography>
+    </Stack>
+  );
+}
+
+export function MedicationDetail() {
+  const { id = "" } = useParams();
+  const source = useSource();
+  const navigate = useNavigate();
+  const r = useTheme().roles;
+  const meds = useResources("MedicationStatement", toMedicationStatement);
+  const rx = useResources("MedicationRequest", toPrescription);
+  if (meds.isPending) return <Page title="Medication" back><LoadingRows /></Page>;
+  const m = meds.data?.items.find((x) => x.id === decodeURIComponent(id));
+  if (!m) return <Page title="Medication" back><Typography color="text.secondary">This medicine isn’t in your record any more.</Typography></Page>;
+  const prescriptions = (rx.data?.items ?? []).filter((p) => sameDrug(p.name, m.name));
+  const current = prescriptions.find((p) => p.active) ?? prescriptions[0];
+  return (
+    <Page title={m.name} back>
+      <Stack direction="row" spacing={1} sx={{ mt: -1 }}>
+        <StatusChip tone={m.active ? "success" : "neutral"} label={m.status} />
+        {m.asNeeded && <StatusChip tone="neutral" label="When needed" />}
+      </Stack>
+      {m.how && (
+        <Card sx={{ bgcolor: r.primaryContainer, color: r.onPrimaryContainer }}>
+          <Typography variant="subtitle2">How to take it</Typography>
+          <Typography variant="h3" component="p" sx={{ my: 0.5 }}>{m.how}</Typography>
+          {(m.route || m.note) && <Typography variant="body2">{[m.route, m.note].filter(Boolean).join(". ")}</Typography>}
+        </Card>
+      )}
+      <Card title="About this medicine">
+        <Detail label="Reason" value={m.reason} />
+        <Detail label="Started" value={m.started} />
+        <Detail label="Stopped" value={m.stopped} />
+        <Detail label="Why stopped" value={m.stopReason} />
+        <Detail label="Recorded by" value={m.recordedBy} />
+        {!m.reason && !m.started && !m.recordedBy && <Typography variant="body2" color="text.secondary">Your provider hasn’t shared more details.</Typography>}
+      </Card>
+      {current && (
+        <Card title="Prescription" action={<StatusChip tone={current.active ? "success" : "neutral"} label={current.active ? "Active" : "Completed"} />}>
+          <Stack spacing={0.75}>
+            <Typography variant="body2">{current.name}</Typography>
+            {(current.repeats || current.validUntil) && (
+              <Stack direction="row" spacing={1.5} alignItems="center" sx={{ color: "text.secondary" }}>
+                <Autorenew sx={{ fontSize: 20 }} />
+                <Typography variant="body2">{[current.repeats, current.validUntil && `valid until ${current.validUntil}`].filter(Boolean).join(" · ")}</Typography>
+              </Stack>
+            )}
+            {(current.prescriber || current.date) && (
+              <Stack direction="row" spacing={1.5} alignItems="center" sx={{ color: "text.secondary" }}>
+                <Person sx={{ fontSize: 20 }} />
+                <Typography variant="body2">{[current.prescriber, current.date].filter(Boolean).join(" · ")}</Typography>
+              </Stack>
+            )}
+          </Stack>
+          <Button sx={{ mt: 1, ml: -1 }} onClick={() => navigate("/care/prescriptions")}>All prescriptions</Button>
+        </Card>
+      )}
+      <Note>This is what {source.provider.name} has recorded. Don’t stop or change a medicine without talking to your care team.</Note>
     </Page>
   );
 }

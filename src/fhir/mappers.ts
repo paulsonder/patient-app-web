@@ -75,14 +75,31 @@ export function toCondition(c: fhir4.Condition): ConditionVM {
 
 // ---------- medications ----------
 export interface MedicationVM { id: string; name: string; how: string; active: boolean; }
-export function toMedicationStatement(m: fhir4.MedicationStatement): MedicationVM {
+export interface MedicationDetailVM extends MedicationVM {
+  status: string; reason: string; started: string; stopped: string; stopReason: string; recordedBy: string; note: string; route: string; asNeeded: boolean;
+}
+const MED_STATUS: Record<string, string> = { active: "Taking now", intended: "Planned", completed: "Finished", stopped: "Stopped", "on-hold": "Paused", "not-taken": "Not taken", unknown: "Status unknown", "entered-in-error": "Recorded in error" };
+export function toMedicationStatement(m: fhir4.MedicationStatement): MedicationDetailVM {
+  const d = m.dosage?.[0];
+  const start = m.effectivePeriod?.start ?? m.effectiveDateTime;
   return {
     id: m.id ?? "",
     name: m.medicationCodeableConcept ? text(m.medicationCodeableConcept) : m.medicationReference?.display ?? "Medicine",
-    how: m.dosage?.[0]?.text ?? "",
+    how: d?.text ?? d?.patientInstruction ?? "",
     active: m.status === "active" || m.status === "intended",
+    status: MED_STATUS[m.status] ?? m.status,
+    reason: m.reasonCode?.map((r) => text(r)).join(", ") ?? "",
+    started: start ? formatDate(start) : "",
+    stopped: m.effectivePeriod?.end ? formatDate(m.effectivePeriod.end) : "",
+    stopReason: m.statusReason?.map((r) => text(r)).join(", ") ?? "",
+    recordedBy: m.informationSource?.display ?? "",
+    note: m.note?.map((n) => n.text).filter(Boolean).join(" ") ?? "",
+    route: d?.route ? text(d.route) : "",
+    asNeeded: d?.asNeededBoolean === true || !!d?.asNeededCodeableConcept,
   };
 }
+/** Loose match between a medicine someone takes and its prescription, by the drug's first word. */
+export const sameDrug = (a: string, b: string) => a.toLowerCase().split(/\s+/)[0] === b.toLowerCase().split(/\s+/)[0];
 export interface PrescriptionVM extends MedicationVM { repeats: string; validUntil: string; prescriber: string; date: string; reason: string; quantity: string; }
 export function toPrescription(m: fhir4.MedicationRequest): PrescriptionVM {
   const d = m.dispenseRequest;

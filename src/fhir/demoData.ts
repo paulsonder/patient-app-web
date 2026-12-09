@@ -90,18 +90,22 @@ export const demoResources: fhir4.FhirResource[] = [
   })),
   // Medication statements (what the patient takes)
   ...([
-    ["Metformin 500 mg", "1 tablet twice a day with food", "active"],
-    ["Atorvastatin 20 mg", "1 tablet at night", "active"],
-    ["Ramipril 5 mg", "1 tablet in the morning", "active"],
-    ["Ibuprofen 400 mg", "Stopped — stomach upset", "stopped"],
-  ] as const).map(([name, how, status], i): fhir4.MedicationStatement => ({
+    ["Metformin 500 mg", "1 tablet twice a day with food", "active", "Type 2 diabetes", -620, null, null, "Swallow whole with water."],
+    ["Atorvastatin 20 mg", "1 tablet at night", "active", "High cholesterol", -400, null, null, null],
+    ["Ramipril 5 mg", "1 tablet in the morning", "active", "High blood pressure", -1200, null, null, "You may feel dizzy when you first start taking it."],
+    ["Ibuprofen 400 mg", "1 tablet up to three times a day when needed", "stopped", "Back pain", -150, -40, "Stomach upset", null],
+  ] as const).map(([name, how, status, reason, start, end, stopReason, note], i): fhir4.MedicationStatement => ({
     resourceType: "MedicationStatement",
     id: `medstatement-${i}`,
     subject,
     status,
     medicationCodeableConcept: { text: name },
-    dosage: [{ text: how }],
-    effectivePeriod: { start: date(-400) },
+    dosage: [{ text: how, route: { text: "By mouth" }, ...(name.startsWith("Ibuprofen") ? { asNeededBoolean: true } : {}) }],
+    effectivePeriod: { start: date(start), ...(end !== null ? { end: date(end) } : {}) },
+    reasonCode: [{ text: reason }],
+    ...(stopReason ? { statusReason: [{ text: stopReason }] } : {}),
+    ...(note ? { note: [{ text: note }] } : {}),
+    informationSource: { display: "Dr. John Cooper Clarke" },
   })),
   // Prescriptions
   ...([
