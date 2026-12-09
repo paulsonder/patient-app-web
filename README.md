@@ -8,7 +8,7 @@ and records. The app knows nothing about the system behind the server; Ozone HIS
 
 - Web first (responsive, phone and desktop), Android later
 - Browser-only: a static build with no backend, so it can be hosted anywhere
-- Themeable: Material 3 baseline and NHS colour schemes, Noto Sans type
+- Themeable: NHS colour scheme by default, Material 3 baseline as an alternative, Noto Sans type
 - Includes an offline **demo provider** with a synthetic patient
 
 ## Quick start
@@ -37,7 +37,7 @@ Values are compiled into the browser bundle, so **never put secrets here**.
 | Variable | Purpose | Default |
 | --- | --- | --- |
 | `VITE_APP_NAME` | Name on the sign-in screen | `Your health record` |
-| `VITE_DEFAULT_THEME` | `baseline` or `nhs` | `baseline` |
+| `VITE_DEFAULT_THEME` | `nhs` or `baseline` (Material 3) | `nhs` |
 | `VITE_ENABLE_DEMO` | Show the synthetic demo provider | `true` |
 | `VITE_SANDBOX_ISS` | SMART sandbox FHIR base URL | SMART Health IT R4 |
 | `VITE_PROVIDER_NAME` / `_DESCRIPTION` | Your provider's display name | – |
