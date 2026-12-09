@@ -21,7 +21,7 @@ export function StatusChip({ tone, label }: { tone: Tone; label: string }) {
     info: [r.primaryContainer, r.onPrimaryContainer],
   };
   const [bg, fg] = map[tone];
-  return <Chip size="small" label={label} sx={{ bgcolor: bg, color: fg }} />;
+  return <Chip label={label} sx={{ bgcolor: bg, color: fg }} />;
 }
 
 export function IconBubble({ icon, tone = "neutral", size = 40 }: { icon: ReactNode; tone?: "neutral" | "accent" | "alert"; size?: number }) {
