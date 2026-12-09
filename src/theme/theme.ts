@@ -1,5 +1,5 @@
 import { createTheme } from "@mui/material/styles";
-import { themes, typeScale, type ColourRoles, type ThemeName } from "./tokens";
+import { colours, typeScale, type ColourRoles } from "./tokens";
 
 declare module "@mui/material/styles" {
   interface Theme {
@@ -10,8 +10,8 @@ declare module "@mui/material/styles" {
   }
 }
 
-export function buildTheme(name: ThemeName) {
-  const c = themes[name].colours;
+export function buildTheme() {
+  const c = colours;
   return createTheme({
     roles: c,
     palette: {
