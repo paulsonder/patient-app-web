@@ -112,6 +112,15 @@ export function Note({ children }: { children: ReactNode }) {
   );
 }
 
+/** Section title above a card, as "All records" on History. Leave 16px to the card below. */
+export function SectionTitle({ children }: { children: ReactNode }) {
+  return (
+    <Typography variant="h4" component="h2" sx={{ pt: 1 }}>
+      {children}
+    </Typography>
+  );
+}
+
 export function SectionLabel({ children }: { children: ReactNode }) {
   return (
     <Typography variant="h5" component="h2" color="text.secondary" sx={{ px: 1, pt: 1 }}>

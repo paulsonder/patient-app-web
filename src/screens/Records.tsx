@@ -13,7 +13,7 @@ import Person from "@mui/icons-material/Person";
 import { useTheme } from "@mui/material/styles";
 import { useResources, useSource } from "../session";
 import { byDateDesc, isImaging, sameDrug, toAllergy, toCondition, toDocument, toImaging, toImmunization, toMedicationStatement, toPrescription } from "../fhir/mappers";
-import { Card, ListCard, LoadingRows, Note, Page, QueryState, Row, SectionLabel, StatusChip } from "../components/ui";
+import { Card, ListCard, LoadingRows, Note, Page, QueryState, Row, SectionTitle, StatusChip } from "../components/ui";
 import { exportSummary } from "./MyHealth";
 
 export function Allergies() {
@@ -47,8 +47,8 @@ export function Conditions() {
           <>
             {[["Active", items.filter((c) => c.active)], ["Past", items.filter((c) => !c.active)]].map(([label, list]) =>
               (list as typeof items).length ? (
-                <Stack key={label as string} spacing={1}>
-                  <SectionLabel>{label as string}</SectionLabel>
+                <Stack key={label as string} spacing={2}>
+                  <SectionTitle>{label as string}</SectionTitle>
                   <ListCard label={label as string}>
                     {(list as typeof items).map((c) => <Row key={c.id} icon={<Assignment />} title={c.name} subtitle={[c.when, c.recorder].filter(Boolean).join(" · ")} meta={<StatusChip tone={c.active ? "info" : "neutral"} label={c.active ? "Active" : "Resolved"} />} />)}
                   </ListCard>
@@ -74,8 +74,8 @@ export function Medications() {
           <>
             {[["Taking now", items.filter((m) => m.active)], ["Stopped", items.filter((m) => !m.active)]].map(([label, list]) =>
               (list as typeof items).length ? (
-                <Stack key={label as string} spacing={1}>
-                  <SectionLabel>{label as string}</SectionLabel>
+                <Stack key={label as string} spacing={2}>
+                  <SectionTitle>{label as string}</SectionTitle>
                   <ListCard label={label as string}>
                   {(list as typeof items).map((m) => <Row key={m.id} icon={<Medication />} title={m.name} subtitle={m.how} meta={<StatusChip tone={m.active ? "success" : "neutral"} label={m.active ? "Active" : m.status} />} onClick={() => navigate(`/health/medications/${encodeURIComponent(m.id)}`)} />)}
                   </ListCard>
