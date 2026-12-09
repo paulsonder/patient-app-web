@@ -6,6 +6,7 @@ import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { usePatient, useResources, useSource, useSupports } from "../session";
 import { patientName, toAppointment, toPrescription, toReferral, type AppointmentVM, type ReferralVM } from "../fhir/mappers";
 import { Card, ListCard, Note, NotAvailable, Page, QueryState, Row, SectionTitle, StatusChip } from "../components/ui";
+import { t } from "../i18n";
 
 function Line({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (
@@ -34,12 +35,12 @@ function NextAppointment({ next, loading }: { next?: AppointmentVM; loading: boo
   const r = useTheme().roles;
   const wide = useMediaQuery(useTheme().breakpoints.up("md"));
   if (loading) return <Skeleton variant="rounded" height={200} sx={{ borderRadius: 4 }} />;
-  if (!next) return <Card title="Next appointment"><Typography color="text.secondary">No upcoming appointments.</Typography></Card>;
+  if (!next) return <Card title={t("Next appointment")}><Typography color="text.secondary">{t("No upcoming appointments.")}</Typography></Card>;
   const who = [next.who, next.title].filter(Boolean).join(" · ");
   return (
     <Card tone="accent" sx={{ p: 2.5 }}>
       <Stack direction="row" alignItems="center" sx={{ mb: 1.5 }}>
-        <Typography variant="h4" component="h2" sx={{ flex: 1 }}>Next appointment</Typography>
+        <Typography variant="h4" component="h2" sx={{ flex: 1 }}>{t("Next appointment")}</Typography>
         <StatusChip tone="info" label={next.relative} />
       </Stack>
       <Typography variant={wide ? "h2" : "h3"} component="p" sx={{ mb: 1.5 }}>{next.when}</Typography>
@@ -48,8 +49,8 @@ function NextAppointment({ next, loading }: { next?: AppointmentVM; loading: boo
         {next.where && <Line icon={<Place />}>{next.where}</Line>}
       </Stack>
       <Stack direction="row" spacing={1} sx={{ mt: 1.5, flexWrap: "wrap" }}>
-        {next.where && <Button startIcon={<Place />} href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(next.where)}`} target="_blank" rel="noopener" sx={{ color: r.onSecondaryContainer, minHeight: 48, px: 2 }}>Directions</Button>}
-        <Button startIcon={<CalendarMonth />} href={icsFor(next.title, next.start)} download="appointment.ics" sx={{ color: r.onSecondaryContainer, minHeight: 48, px: 2 }}>Add to calendar</Button>
+        {next.where && <Button startIcon={<Place />} href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(next.where)}`} target="_blank" rel="noopener" sx={{ color: r.onSecondaryContainer, minHeight: 48, px: 2 }}>{t("Directions")}</Button>}
+        <Button startIcon={<CalendarMonth />} href={icsFor(next.title, next.start)} download="appointment.ics" sx={{ color: r.onSecondaryContainer, minHeight: 48, px: 2 }}>{t("Add to calendar")}</Button>
       </Stack>
     </Card>
   );
@@ -60,14 +61,14 @@ function Appointments() {
   const source = useSource();
   const q = useAppointments();
   return (
-    <Page title="Appointments" back>
-      <QueryState q={q} what="Appointments" icon={<CalendarMonth />} provider={source.provider.name}>
+    <Page title={t("Appointments")} back>
+      <QueryState q={q} what={t("Appointments")} icon={<CalendarMonth />} provider={source.provider.name}>
         {(items) => {
           const upcoming = upcomingFirst(items);
           const past = items.filter((a) => !a.upcoming).sort((a, b) => b.start.localeCompare(a.start));
           return (
             <>
-              <SectionTitle>Upcoming</SectionTitle>
+              <SectionTitle>{t("Upcoming")}</SectionTitle>
               {upcoming.length ? upcoming.map((a) => (
                 <Card key={a.id} title={a.when} action={<StatusChip tone="info" label={a.relative} />}>
                   <Stack spacing={0.75}>
@@ -77,15 +78,15 @@ function Appointments() {
                     {a.instruction && <Line icon={<Info />}>{a.instruction}</Line>}
                   </Stack>
                   <Stack direction="row" spacing={1} sx={{ mt: 1.5 }}>
-                    {a.where && <Button startIcon={<Place />} href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(a.where)}`} target="_blank" rel="noopener">Directions</Button>}
-                    <Button startIcon={<CalendarMonth />} href={icsFor(a.title, a.start)} download="appointment.ics">Add to calendar</Button>
+                    {a.where && <Button startIcon={<Place />} href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(a.where)}`} target="_blank" rel="noopener">{t("Directions")}</Button>}
+                    <Button startIcon={<CalendarMonth />} href={icsFor(a.title, a.start)} download="appointment.ics">{t("Add to calendar")}</Button>
                   </Stack>
                 </Card>
-              )) : <Typography color="text.secondary">No upcoming appointments.</Typography>}
+              )) : <Typography color="text.secondary">{t("No upcoming appointments.")}</Typography>}
               {past.length > 0 && (
                 <>
-                  <SectionTitle>Past</SectionTitle>
-                  <ListCard label="Past appointments">
+                  <SectionTitle>{t("Past")}</SectionTitle>
+                  <ListCard label={t("Past appointments")}>
                     {past.map((a) => <Row key={a.id} icon={<CalendarMonth />} title={a.when} subtitle={a.who || a.title} trailing={<StatusChip tone="neutral" label={a.status} />} />)}
                   </ListCard>
                 </>
@@ -102,29 +103,29 @@ function Prescriptions() {
   const source = useSource();
   const q = usePrescriptions();
   return (
-    <Page title="Prescriptions" back>
-      <QueryState q={q} what="Prescriptions" icon={<Medication />} provider={source.provider.name}>
+    <Page title={t("Prescriptions")} back>
+      <QueryState q={q} what={t("Prescriptions")} icon={<Medication />} provider={source.provider.name}>
         {(items) => (
           <>
-            {items.some((p) => p.active) && <SectionTitle>Active</SectionTitle>}
+            {items.some((p) => p.active) && <SectionTitle>{t("Active")}</SectionTitle>}
             {items.filter((p) => p.active).map((p) => (
-              <Card key={p.id} title={p.name} action={<StatusChip tone="success" label="Active" />}>
+              <Card key={p.id} title={p.name} action={<StatusChip tone="success" label={t("Active")} />}>
                 <Stack spacing={0.75}>
                   {p.how && <Line icon={<Medication />}>{p.how}</Line>}
-                  {(p.repeats || p.validUntil) && <Line icon={<Autorenew />}>{[p.repeats, p.validUntil && `valid until ${p.validUntil}`].filter(Boolean).join(" · ")}</Line>}
+                  {(p.repeats || p.validUntil) && <Line icon={<Autorenew />}>{[p.repeats, p.validUntil && t("valid until {date}", { date: p.validUntil })].filter(Boolean).join(" · ")}</Line>}
                   {(p.prescriber || p.date) && <Line icon={<Person />}>{[p.prescriber, p.date].filter(Boolean).join(" · ")}</Line>}
                 </Stack>
               </Card>
             ))}
             {items.some((p) => !p.active) && (
               <>
-                <SectionTitle>Past</SectionTitle>
-                <ListCard label="Past prescriptions">
-                  {items.filter((p) => !p.active).map((p) => <Row key={p.id} icon={<Medication />} title={p.name} subtitle={p.date} trailing={<StatusChip tone="neutral" label="Completed" />} />)}
+                <SectionTitle>{t("Past")}</SectionTitle>
+                <ListCard label={t("Past prescriptions")}>
+                  {items.filter((p) => !p.active).map((p) => <Row key={p.id} icon={<Medication />} title={p.name} subtitle={p.date} trailing={<StatusChip tone="neutral" label={t("Completed")} />} />)}
                 </ListCard>
               </>
             )}
-            <Note>To request a repeat, contact your clinic or pharmacy.</Note>
+            <Note>{t("To request a repeat, contact your clinic or pharmacy.")}</Note>
           </>
         )}
       </QueryState>
@@ -136,28 +137,28 @@ function Referrals() {
   const source = useSource();
   const q = useReferrals();
   return (
-    <Page title="Referrals" back>
-      <QueryState q={q} what="Referrals" icon={<Send />} provider={source.provider.name}>
+    <Page title={t("Referrals")} back>
+      <QueryState q={q} what={t("Referrals")} icon={<Send />} provider={source.provider.name}>
         {(items) => (
           <>
-            {items.some((r) => r.open) && <SectionTitle>Open</SectionTitle>}
+            {items.some((r) => r.open) && <SectionTitle>{t("Open")}</SectionTitle>}
             {items.filter((r) => r.open).map((r) => (
               <Card key={r.id} title={r.name} action={<StatusChip tone="info" label={r.status} />}>
                 <Stack spacing={0.75}>
-                  {r.to && <Line icon={<Send />}>To {r.to}</Line>}
-                  {(r.from || r.date) && <Line icon={<Person />}>{["From " + (r.from || "your clinic"), r.date].filter(Boolean).join(" · ")}</Line>}
+                  {r.to && <Line icon={<Send />}>{t("To {name}", { name: r.to })}</Line>}
+                  {(r.from || r.date) && <Line icon={<Person />}>{[t("From {name}", { name: r.from || t("your clinic") }), r.date].filter(Boolean).join(" · ")}</Line>}
                 </Stack>
               </Card>
             ))}
             {items.some((r) => !r.open) && (
               <>
-                <SectionTitle>Closed</SectionTitle>
-                <ListCard label="Closed referrals">
+                <SectionTitle>{t("Closed")}</SectionTitle>
+                <ListCard label={t("Closed referrals")}>
                   {items.filter((r) => !r.open).map((r) => <Row key={r.id} icon={<Send />} title={r.name} subtitle={[r.to, r.date].filter(Boolean).join(" · ")} trailing={<StatusChip tone="neutral" label={r.status} />} />)}
                 </ListCard>
               </>
             )}
-            <Note>Referrals are shown for information. Questions go to the clinic that made the referral.</Note>
+            <Note>{t("Referrals are shown for information. Questions go to the clinic that made the referral.")}</Note>
           </>
         )}
       </QueryState>
@@ -169,8 +170,8 @@ function Payments() {
   const source = useSource();
   const s = useSupports("Invoice");
   return (
-    <Page title="Payments" back>
-      {s.data ? <Note>Billing support is planned for a later version.</Note> : <NotAvailable what="Payments" provider={source.provider.name} icon={<CreditCard />} />}
+    <Page title={t("Payments")} back>
+      {s.data ? <Note>{t("Billing support is planned for a later version.")}</Note> : <NotAvailable what={t("Payments")} provider={source.provider.name} icon={<CreditCard />} />}
     </Page>
   );
 }
@@ -187,33 +188,32 @@ function CareOverview() {
 
   const upcoming = upcomingFirst(appts.data?.items ?? []);
   const activeRx = (rx.data?.items ?? []).filter((p) => p.active);
-  const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
   const summary = <T,>(q: { data?: { supported: boolean; items: T[] } }, text: (items: T[]) => string) =>
-    !q.data ? "Loading…" : !q.data.supported ? "Not shared by your provider" : text(q.data.items);
+    !q.data ? t("Loading…") : !q.data.supported ? t("Not shared by your provider") : text(q.data.items);
 
   const sections = [
-    { title: "Appointments", icon: <CalendarMonth />, to: "appointments", sub: summary(appts, (i) => `${plural(i.filter((a) => a.upcoming).length, "upcoming", "upcoming")} · ${i.filter((a) => !a.upcoming).length} past`) },
-    { title: "Prescriptions", icon: <Medication />, to: "prescriptions", sub: summary(rx, (i) => `${plural(i.filter((p) => p.active).length, "active", "active")} · ${i.filter((p) => !p.active).length} past`) },
-    { title: "Referrals", icon: <Send />, to: "referrals", sub: summary(refs, (i) => `${i.filter((r) => r.open).length} open · ${i.filter((r) => !r.open).length} closed`) },
-    { title: "Payments", icon: <CreditCard />, to: "payments", sub: billing.data === undefined ? "Loading…" : billing.data ? "Invoices and payments" : "Not shared by your provider" },
+    { title: t("Appointments"), icon: <CalendarMonth />, to: "appointments", sub: summary(appts, (i) => t("{n} upcoming · {m} past", { n: i.filter((a) => a.upcoming).length, m: i.filter((a) => !a.upcoming).length })) },
+    { title: t("Prescriptions"), icon: <Medication />, to: "prescriptions", sub: summary(rx, (i) => t("{n} active · {m} past", { n: i.filter((p) => p.active).length, m: i.filter((p) => !p.active).length })) },
+    { title: t("Referrals"), icon: <Send />, to: "referrals", sub: summary(refs, (i) => t("{n} open · {m} closed", { n: i.filter((r) => r.open).length, m: i.filter((r) => !r.open).length })) },
+    { title: t("Payments"), icon: <CreditCard />, to: "payments", sub: billing.data === undefined ? t("Loading…") : billing.data ? t("Invoices and payments") : t("Not shared by your provider") },
   ];
 
   return (
-    <Page title="My care" subtitle={`${patientName(patient.data)} · from ${source.provider.name}`}>
+    <Page title={t("My care")} subtitle={t("{name} · from {provider}", { name: patientName(patient.data), provider: source.provider.name })}>
       <Grid container spacing={2}>
         <Grid size={{ xs: 12, md: 7 }}>
           <NextAppointment next={upcoming[0]} loading={appts.isPending} />
         </Grid>
         <Grid size={{ xs: 12, md: 5 }}>
-          <Card title="Active prescriptions" flush action={<Button onClick={() => navigate("/care/prescriptions")} aria-label="View all prescriptions">View all</Button>}>
+          <Card title={t("Active prescriptions")} flush action={<Button onClick={() => navigate("/care/prescriptions")} aria-label={t("View all prescriptions")}>{t("View all")}</Button>}>
             {activeRx.length ? activeRx.map((p) => (
-              <Row key={p.id} icon={<Medication />} title={p.name} subtitle={[p.repeats, p.validUntil && `valid until ${p.validUntil}`].filter(Boolean).join(" · ") || p.how} onClick={() => navigate("/care/prescriptions")} />
-            )) : <Typography color="text.secondary" sx={{ px: 2, py: 1.5 }}>{rx.isPending ? "Loading…" : "No active prescriptions."}</Typography>}
+              <Row key={p.id} icon={<Medication />} title={p.name} subtitle={[p.repeats, p.validUntil && t("valid until {date}", { date: p.validUntil })].filter(Boolean).join(" · ") || p.how} onClick={() => navigate("/care/prescriptions")} />
+            )) : <Typography color="text.secondary" sx={{ px: 2, py: 1.5 }}>{rx.isPending ? t("Loading…") : t("No active prescriptions.")}</Typography>}
           </Card>
         </Grid>
       </Grid>
-      <SectionTitle>Access health services</SectionTitle>
-      <ListCard label="Access health services">
+      <SectionTitle>{t("Access health services")}</SectionTitle>
+      <ListCard label={t("Access health services")}>
         {sections.map((s) => <Row key={s.to} icon={s.icon} iconTone="accent" title={s.title} subtitle={s.sub} onClick={() => navigate(`/care/${s.to}`)} />)}
       </ListCard>
     </Page>

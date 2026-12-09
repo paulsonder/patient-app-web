@@ -4,6 +4,7 @@ import { providers, type Provider } from "../config";
 import { DEMO_PATIENT_ID } from "./demoData";
 import { demoFamily } from "./demoFamily";
 import { ageYears, patientName } from "./mappers";
+import { t, tn } from "../i18n";
 
 /** Someone whose record this session can show. */
 export interface PatientChoice {
@@ -66,7 +67,7 @@ class DemoSource implements DataSource {
     return demoFamily.map((p) => {
       const pt = p.resources.find((r) => r.resourceType === "Patient") as fhir4.Patient;
       const age = ageYears(pt.birthDate);
-      return { id: p.id, name: patientName(pt), isSelf: p.relation === "self", relation: p.relation === "self" ? "You" : `Child · ${age} ${age === 1 ? "year" : "years"}` };
+      return { id: p.id, name: patientName(pt), isSelf: p.relation === "self", relation: p.relation === "self" ? t("You") : tn(age, "Child · {n} year", "Child · {n} years") };
     });
   }
   withPatient(id: string): DataSource {
@@ -95,7 +96,7 @@ class SmartSource implements DataSource {
     // A SMART token is for one patient. Access to family members comes from the
     // provider's authorization server (a token per person), not from this app.
     const p = await this.getPatient().catch(() => undefined);
-    return [{ id: this.patientId, name: patientName(p), relation: "You", isSelf: true }];
+    return [{ id: this.patientId, name: patientName(p), relation: t("You"), isSelf: true }];
   }
   withPatient(): DataSource {
     return this;

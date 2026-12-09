@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { endSession, resumeSession, type DataSource } from "./fhir/source";
+import { getLocale } from "./i18n";
 
 interface Session {
   source: DataSource | null;
@@ -60,7 +61,7 @@ export function useResources<R extends fhir4.Resource, VM>(
 ) {
   const source = useSource();
   return useQuery({
-    queryKey: [source.provider.id, source.patientId, type, opts.query ?? ""],
+    queryKey: [source.provider.id, source.patientId, type, opts.query ?? "", getLocale()],
     queryFn: async () => {
       if (!(await source.supports(type as fhir4.FhirResource["resourceType"]))) return { supported: false as const, items: [] as VM[] };
       const all = await source.search<R>(type, opts.query);
@@ -71,7 +72,7 @@ export function useResources<R extends fhir4.Resource, VM>(
 
 export function usePatients() {
   const source = useSource();
-  return useQuery({ queryKey: [source.provider.id, "patients"], queryFn: () => source.listPatients() });
+  return useQuery({ queryKey: [source.provider.id, "patients", getLocale()], queryFn: () => source.listPatients() });
 }
 
 export function useSupports(type: fhir4.FhirResource["resourceType"]) {

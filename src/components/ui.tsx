@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { patientName, type Tone } from "../fhir/mappers";
 import { usePatient } from "../session";
 import PatientSwitcher from "./PatientSwitcher";
+import { t } from "../i18n";
 
 export function StatusChip({ tone, label }: { tone: Tone; label: string }) {
   const r = useTheme().roles;
@@ -39,7 +40,7 @@ export function Page({ title, subtitle, back, actions, children, maxWidth = 1100
     <Box component="main" sx={{ maxWidth, mx: "auto", pt: { xs: 3, md: 4 }, pb: 4, px: { xs: 2, md: 0 } }}>
       <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 3 }}>
         {back && (
-          <IconButton aria-label="Back" onClick={() => navigate(-1)} sx={{ ml: -1 }}>
+          <IconButton aria-label={t("Back")} onClick={() => navigate(-1)} sx={{ ml: -1 }}>
             <ArrowBack />
           </IconButton>
         )}
@@ -81,7 +82,7 @@ export function Card({ title, action, children, tone, sx, flush }: { title?: str
   );
 }
 
-export function Row({ icon, iconTone, title, subtitle, meta, trailing, onClick, chevron = !!onClick }: { icon?: ReactNode; iconTone?: "neutral" | "accent" | "alert"; title: ReactNode; subtitle?: ReactNode; meta?: ReactNode; trailing?: ReactNode; onClick?: () => void; chevron?: boolean }) {
+export function Row({ icon, iconTone, title, subtitle, meta, trailing, onClick, chevron = !!onClick }: { icon?: ReactNode; iconTone?: "neutral" | "accent" | "alert"; title: ReactNode; subtitle?: ReactNode; meta?: ReactNode; trailing?: ReactNode; onClick?: (e: React.MouseEvent<HTMLElement>) => void; chevron?: boolean }) {
   const content = (
     <>
       {icon && <IconBubble icon={icon} tone={iconTone} />}
@@ -152,12 +153,12 @@ export function EmptyState({ icon, title, body, action }: { icon: ReactNode; tit
 }
 
 export function NotAvailable({ what, provider, icon }: { what: string; provider: string; icon: ReactNode }) {
-  return <EmptyState icon={icon} title={`${what} aren’t available yet`} body={`${provider} doesn’t share this with the app. Contact them directly if you have questions.`} />;
+  return <EmptyState icon={icon} title={t("{what} aren’t available yet", { what })} body={t("{provider} doesn’t share this with the app. Contact them directly if you have questions.", { provider })} />;
 }
 
 export function LoadingRows({ rows = 4 }: { rows?: number }) {
   return (
-    <Stack spacing={1.5} aria-busy="true" aria-label="Loading">
+    <Stack spacing={1.5} aria-busy="true" aria-label={t("Loading")}>
       {Array.from({ length: rows }).map((_, i) => (
         <Stack key={i} direction="row" spacing={2} alignItems="center" sx={{ px: 2 }}>
           <Skeleton variant="circular" width={40} height={40} />
@@ -175,9 +176,9 @@ export function ErrorState({ provider, onRetry }: { provider: string; onRetry: (
   return (
     <EmptyState
       icon={<CloudOff />}
-      title={`We can’t reach ${provider}`}
-      body="Their system may be busy or down for maintenance. Try again in a few minutes."
-      action={<Button variant="contained" startIcon={<Refresh />} onClick={onRetry}>Try again</Button>}
+      title={t("We can’t reach {provider}", { provider })}
+      body={t("Their system may be busy or down for maintenance. Try again in a few minutes.")}
+      action={<Button variant="contained" startIcon={<Refresh />} onClick={onRetry}>{t("Try again")}</Button>}
     />
   );
 }
@@ -187,6 +188,6 @@ export function QueryState<VM>({ q, what, icon, provider, children }: { q: { isP
   if (q.isPending) return <LoadingRows />;
   if (q.isError) return <ErrorState provider={provider} onRetry={() => q.refetch()} />;
   if (!q.data?.supported) return <NotAvailable what={what} provider={provider} icon={icon} />;
-  if (!q.data.items.length) return <EmptyState icon={icon} title={`No ${what.toLowerCase()} recorded`} body={`${provider} hasn’t shared any ${what.toLowerCase()} for you.`} />;
+  if (!q.data.items.length) return <EmptyState icon={icon} title={t("No {what} recorded", { what: what.toLowerCase() })} body={t("{provider} hasn’t shared any {what} for you.", { provider, what: what.toLowerCase() })} />;
   return <>{children(q.data.items)}</>;
 }

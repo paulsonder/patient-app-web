@@ -6,6 +6,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { usePatients, useSession, useSource } from "../session";
 import { initials } from "../fhir/mappers";
 import { Note } from "./ui";
+import { t } from "../i18n";
 
 /** Avatar colours by position in the list: you, then each person you can view. */
 export function useAvatarColours() {
@@ -41,8 +42,8 @@ function SheetContent({ onDone }: { onDone: () => void }) {
 
   return (
     <Box sx={{ pb: 3 }}>
-      <Typography variant="h3" component="h2" sx={{ px: 3, pt: 1, pb: 2 }}>Whose record?</Typography>
-      <List disablePadding aria-label="People you can see">
+      <Typography variant="h3" component="h2" sx={{ px: 3, pt: 1, pb: 2 }}>{t("Whose record?")}</Typography>
+      <List disablePadding aria-label={t("People you can see")}>
         {patients.isPending && <Box sx={{ px: 3 }}><Skeleton height={56} /><Skeleton height={56} /></Box>}
         {patients.data?.map((p, i) => {
           const selected = p.id === source.patientId;
@@ -62,11 +63,11 @@ function SheetContent({ onDone }: { onDone: () => void }) {
       <Divider sx={{ mx: 3, my: 1, borderColor: r.outlineVariant }} />
       <ListItemButton onClick={() => { onDone(); navigate("/settings"); }} sx={{ gap: 2, px: 3, py: 1.5 }}>
         <Settings sx={{ color: "text.secondary" }} />
-        <Typography sx={{ flex: 1 }}>Settings</Typography>
+        <Typography sx={{ flex: 1 }}>{t("Settings")}</Typography>
         <ChevronRight sx={{ color: "text.secondary" }} />
       </ListItemButton>
       <Box sx={{ px: 3, pt: 1.5 }}>
-        <Note>Who you can see is set by your provider. Ask them to add or remove someone.</Note>
+        <Note>{t("Who you can see is set by your provider. Ask them to add or remove someone.")}</Note>
       </Box>
     </Box>
   );
@@ -84,13 +85,13 @@ export default function PatientSwitcher({ name, detailed }: { name: string; deta
 
   return (
     <>
-      <ButtonBase onClick={() => setOpen(true)} aria-label={`Viewing ${name}. Switch person`} aria-haspopup="dialog"
+      <ButtonBase onClick={() => setOpen(true)} aria-label={t("Viewing {name}. Switch person", { name })} aria-haspopup="dialog"
         sx={{ borderRadius: 7, bgcolor: r.surfaceContainerHigh, p: 0.5, pr: detailed ? 1.5 : 1, gap: 1, transition: "background-color 150ms", "&:hover": { bgcolor: r.surfaceContainerHighest } }}>
         <PersonAvatar name={name} index={index} />
         {detailed && (
           <Box sx={{ textAlign: "left" }}>
             <Typography variant="subtitle2" component="span" sx={{ display: "block" }}>{name}</Typography>
-            <Typography variant="caption" color="text.secondary">{current && !current.isSelf ? current.relation : "Switch person"}</Typography>
+            <Typography variant="caption" color="text.secondary">{current && !current.isSelf ? current.relation : t("Switch person")}</Typography>
           </Box>
         )}
         <ExpandMore />

@@ -11,6 +11,7 @@ import { Results, ResultDetail } from "./screens/Results";
 import Care from "./screens/Care";
 import Inbox from "./screens/Inbox";
 import Settings from "./screens/Settings";
+import { t } from "./i18n";
 
 function Busy({ label }: { label: string }) {
   return (
@@ -36,17 +37,17 @@ function Callback() {
   if (failed)
     return (
       <Box sx={{ p: 4, textAlign: "center" }}>
-        <Typography variant="h3" component="h1" gutterBottom>Sign-in didn’t finish</Typography>
-        <Typography color="text.secondary">Go back and choose your provider again.</Typography>
-        <Box sx={{ mt: 2 }}><a href="/">Back to start</a></Box>
+        <Typography variant="h3" component="h1" gutterBottom>{t("Sign-in didn’t finish")}</Typography>
+        <Typography color="text.secondary">{t("Go back and choose your provider again.")}</Typography>
+        <Box sx={{ mt: 2 }}><a href="/">{t("Back to start")}</a></Box>
       </Box>
     );
-  return <Busy label="Finishing sign-in…" />;
+  return <Busy label={t("Finishing sign-in…")} />;
 }
 
 export default function App() {
   const { source, booting } = useSession();
-  if (booting) return <Busy label="Loading…" />;
+  if (booting) return <Busy label={t("Loading…")} />;
   return (
     <Routes>
       <Route path="/callback" element={<Callback />} />

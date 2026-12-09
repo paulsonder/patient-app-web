@@ -9,6 +9,7 @@ import { ThemeMode } from "./theme/ThemeMode";
 import { SessionProvider } from "./session";
 import App from "./App";
 import "./index.css";
+import { I18nProvider } from "./i18n";
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 5 * 60 * 1000, retry: 1, refetchOnWindowFocus: false } },
@@ -17,6 +18,7 @@ const queryClient = new QueryClient({
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
+      <I18nProvider>
       <ThemeMode>
         <BrowserRouter>
           <SessionProvider>
@@ -24,6 +26,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
           </SessionProvider>
         </BrowserRouter>
       </ThemeMode>
+      </I18nProvider>
     </QueryClientProvider>
   </React.StrictMode>,
 );

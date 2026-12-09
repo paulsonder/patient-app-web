@@ -1,10 +1,11 @@
 // Turn FHIR R4 resources into small view models. Every mapper must cope with
 // missing fields: servers vary a lot in what they fill in.
+import { localeTag, t } from "../i18n";
 
 export type Tone = "error" | "warning" | "success" | "neutral" | "info";
 
 export const text = (cc?: fhir4.CodeableConcept): string =>
-  cc?.text || cc?.coding?.find((c) => c.display)?.display || cc?.coding?.[0]?.code || "Unnamed";
+  cc?.text || cc?.coding?.find((c) => c.display)?.display || cc?.coding?.[0]?.code || t("Unnamed");
 
 const code = (cc?: fhir4.CodeableConcept) => cc?.coding?.[0]?.code;
 
@@ -12,27 +13,27 @@ export function formatDate(value?: string, opts: Intl.DateTimeFormatOptions = { 
   if (!value) return "";
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return value;
-  return d.toLocaleDateString(undefined, opts);
+  return d.toLocaleDateString(localeTag(), opts);
 }
 export function formatTime(value?: string) {
   if (!value) return "";
   const d = new Date(value);
-  return Number.isNaN(d.getTime()) ? "" : d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+  return Number.isNaN(d.getTime()) ? "" : d.toLocaleTimeString(localeTag(), { hour: "2-digit", minute: "2-digit" });
 }
 export function relativeDays(value?: string): string {
   if (!value) return "";
   const days = Math.round((new Date(value).getTime() - Date.now()) / 86400000);
-  if (days === 0) return "Today";
-  if (days === 1) return "Tomorrow";
-  if (days > 1 && days < 14) return `In ${days} days`;
-  if (days >= 14) return `In ${Math.round(days / 7)} weeks`;
+  if (days === 0) return t("Today");
+  if (days === 1) return t("Tomorrow");
+  if (days > 1 && days < 14) return t("In {n} days", { n: days });
+  if (days >= 14) return t("In {n} weeks", { n: Math.round(days / 7) });
   return formatDate(value);
 }
 
 export function patientName(p?: fhir4.Patient): string {
   const n = p?.name?.[0];
-  if (!n) return "Patient";
-  return n.text || [n.given?.join(" "), n.family].filter(Boolean).join(" ") || "Patient";
+  if (!n) return t("Patient");
+  return n.text || [n.given?.join(" "), n.family].filter(Boolean).join(" ") || t("Patient");
 }
 export function ageYears(birthDate?: string): number {
   if (!birthDate) return 0;
@@ -57,9 +58,9 @@ export function toAllergy(a: fhir4.AllergyIntolerance): AllergyVM {
     id: a.id ?? text(a.code),
     name: text(a.code),
     reaction: a.reaction?.[0]?.manifestation?.map((m) => text(m)).join(", ") ?? "",
-    risk: high ? "High risk" : a.criticality === "low" ? "Low risk" : "Risk not recorded",
+    risk: t(high ? "High risk" : a.criticality === "low" ? "Low risk" : "Risk not recorded"),
     tone: high ? "error" : "neutral",
-    category: a.category?.[0] ? a.category[0][0]!.toUpperCase() + a.category[0].slice(1) : "",
+    category: a.category?.[0] ? t(a.category[0][0]!.toUpperCase() + a.category[0].slice(1)) : "",
     unconfirmed: code(a.verificationStatus) === "unconfirmed",
   };
 }
@@ -75,8 +76,8 @@ export function toCondition(c: fhir4.Condition): ConditionVM {
     id: c.id ?? text(c.code),
     name: text(c.code),
     active,
-    when: active ? (onset ? `Since ${onset}` : "") : [onset, end].filter(Boolean).join(" – "),
-    recorder: c.recorder?.display ? `Recorded by ${c.recorder.display}` : "",
+    when: active ? (onset ? t("Since {date}", { date: onset }) : "") : [onset, end].filter(Boolean).join(" – "),
+    recorder: c.recorder?.display ? t("Recorded by {name}", { name: c.recorder.display }) : "",
   };
 }
 
@@ -91,10 +92,10 @@ export function toMedicationStatement(m: fhir4.MedicationStatement): MedicationD
   const start = m.effectivePeriod?.start ?? m.effectiveDateTime;
   return {
     id: m.id ?? "",
-    name: m.medicationCodeableConcept ? text(m.medicationCodeableConcept) : m.medicationReference?.display ?? "Medicine",
+    name: m.medicationCodeableConcept ? text(m.medicationCodeableConcept) : m.medicationReference?.display ?? t("Medicine"),
     how: d?.text ?? d?.patientInstruction ?? "",
     active: m.status === "active" || m.status === "intended",
-    status: MED_STATUS[m.status] ?? m.status,
+    status: MED_STATUS[m.status] ? t(MED_STATUS[m.status]!) : m.status,
     reason: m.reasonCode?.map((r) => text(r)).join(", ") ?? "",
     started: start ? formatDate(start) : "",
     stopped: m.effectivePeriod?.end ? formatDate(m.effectivePeriod.end) : "",
@@ -112,10 +113,10 @@ export function toPrescription(m: fhir4.MedicationRequest): PrescriptionVM {
   const d = m.dispenseRequest;
   return {
     id: m.id ?? "",
-    name: m.medicationCodeableConcept ? text(m.medicationCodeableConcept) : m.medicationReference?.display ?? "Medicine",
+    name: m.medicationCodeableConcept ? text(m.medicationCodeableConcept) : m.medicationReference?.display ?? t("Medicine"),
     how: m.dosageInstruction?.[0]?.text ?? "",
     active: m.status === "active" || m.status === "on-hold",
-    repeats: d?.numberOfRepeatsAllowed != null ? `${d.numberOfRepeatsAllowed} repeats allowed` : "",
+    repeats: d?.numberOfRepeatsAllowed != null ? t("{n} repeats allowed", { n: d.numberOfRepeatsAllowed }) : "",
     validUntil: d?.validityPeriod?.end ? formatDate(d.validityPeriod.end) : "",
     prescriber: m.requester?.display ?? "",
     date: formatDate(m.authoredOn),
@@ -127,7 +128,7 @@ export function toPrescription(m: fhir4.MedicationRequest): PrescriptionVM {
 // ---------- lab results ----------
 export interface ResultVM {
   id: string; name: string; code: string; value: number | null; display: string; unit: string;
-  date: string; rawDate: string; flag: string; tone: Tone; range: string; low?: number; high?: number; lab: string;
+  date: string; rawDate: string; flag: string; flagCode: "H" | "L" | "A" | "N" | ""; tone: Tone; range: string; low?: number; high?: number; lab: string;
 }
 export function toResult(o: fhir4.Observation): ResultVM {
   const q = o.valueQuantity;
@@ -139,6 +140,7 @@ export function toResult(o: fhir4.Observation): ResultVM {
   let interp = code(o.interpretation?.[0]);
   if (!interp && v !== null) interp = high !== undefined && v > high ? "H" : low !== undefined && v < low ? "L" : low !== undefined || high !== undefined ? "N" : undefined;
   const flagged = interp === "H" || interp === "HH" || interp === "L" || interp === "LL" || interp === "A";
+  const flagCode = interp === "H" || interp === "HH" ? "H" : interp === "L" || interp === "LL" ? "L" : interp === "A" ? "A" : interp === "N" ? "N" : "";
   const range = rr?.text ?? (low !== undefined && high !== undefined ? `${low}–${high} ${unit}` : high !== undefined ? `< ${high} ${unit}` : low !== undefined ? `> ${low} ${unit}` : "");
   return {
     id: o.id ?? "",
@@ -149,7 +151,8 @@ export function toResult(o: fhir4.Observation): ResultVM {
     unit,
     date: formatDate(o.effectiveDateTime ?? o.issued),
     rawDate: o.effectiveDateTime ?? o.issued ?? "",
-    flag: interp === "H" || interp === "HH" ? "High" : interp === "L" || interp === "LL" ? "Low" : interp === "A" ? "Abnormal" : interp === "N" ? "Normal" : "",
+    flagCode,
+    flag: flagCode ? t(({ H: "High", L: "Low", A: "Abnormal", N: "Normal" } as const)[flagCode]) : "",
     tone: flagged ? "error" : interp === "N" ? "success" : "neutral",
     range,
     low,
@@ -164,8 +167,8 @@ export const isLab = (o: fhir4.Observation) =>
 export interface ImmunizationVM { id: string; name: string; date: string; dose: string; lot: string; place: string; }
 export function toImmunization(i: fhir4.Immunization): ImmunizationVM {
   const p = i.protocolApplied?.[0];
-  const dose = p?.doseNumberString ?? (p?.doseNumberPositiveInt ? `Dose ${p.doseNumberPositiveInt}${p.seriesDosesPositiveInt ? ` of ${p.seriesDosesPositiveInt}` : ""}` : "");
-  return { id: i.id ?? "", name: text(i.vaccineCode), date: formatDate(i.occurrenceDateTime), dose, lot: i.lotNumber ? `Lot ${i.lotNumber}` : "", place: i.location?.display ?? "" };
+  const dose = p?.doseNumberString ?? (p?.doseNumberPositiveInt ? (p.seriesDosesPositiveInt ? t("Dose {n} of {m}", { n: p.doseNumberPositiveInt, m: p.seriesDosesPositiveInt }) : t("Dose {n}", { n: p.doseNumberPositiveInt })) : "");
+  return { id: i.id ?? "", name: text(i.vaccineCode), date: formatDate(i.occurrenceDateTime), dose, lot: i.lotNumber ? t("Lot {lot}", { lot: i.lotNumber }) : "", place: i.location?.display ?? "" };
 }
 
 // ---------- appointments ----------
@@ -178,7 +181,7 @@ export function toAppointment(a: fhir4.Appointment): AppointmentVM {
   const timeRange = [formatTime(a.start), formatTime(a.end)].filter(Boolean).join("–");
   return {
     id: a.id ?? start,
-    title: a.description ?? (a.serviceType?.[0] ? text(a.serviceType[0]) : "Appointment"),
+    title: a.description ?? (a.serviceType?.[0] ? text(a.serviceType[0]) : t("Appointment")),
     when: `${formatDate(start, { weekday: "short", day: "numeric", month: "short" })}${timeRange ? ` · ${timeRange}` : ""}`,
     start,
     relative: relativeDays(start),
@@ -186,7 +189,7 @@ export function toAppointment(a: fhir4.Appointment): AppointmentVM {
     where,
     instruction: a.patientInstruction ?? "",
     upcoming: !!start && new Date(start).getTime() > Date.now() && !["cancelled", "noshow", "entered-in-error", "fulfilled"].includes(a.status),
-    status: a.status === "fulfilled" ? "Attended" : a.status === "cancelled" ? "Cancelled" : a.status === "noshow" ? "Missed" : a.status,
+    status: a.status === "fulfilled" ? t("Attended") : a.status === "cancelled" ? t("Cancelled") : a.status === "noshow" ? t("Missed") : a.status,
   };
 }
 
@@ -201,7 +204,7 @@ export function toReferral(s: fhir4.ServiceRequest): ReferralVM {
     from: s.requester?.display ?? "",
     date: formatDate(s.authoredOn),
     open,
-    status: open ? "Waiting" : s.status === "completed" ? "Completed" : s.status === "revoked" ? "Withdrawn" : s.status,
+    status: open ? t("Waiting") : s.status === "completed" ? t("Completed") : s.status === "revoked" ? t("Withdrawn") : s.status,
   };
 }
 
@@ -211,7 +214,7 @@ export function toDocument(d: fhir4.DocumentReference): DocumentVM {
   const att = d.content?.[0]?.attachment;
   return {
     id: d.id ?? "",
-    title: d.description ?? att?.title ?? (d.type ? text(d.type) : "Document"),
+    title: d.description ?? att?.title ?? (d.type ? text(d.type) : t("Document")),
     date: formatDate(d.date),
     rawDate: d.date ?? "",
     author: d.author?.[0]?.display ?? "",
