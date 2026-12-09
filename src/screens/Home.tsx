@@ -147,7 +147,7 @@ function DesktopHome({ d }: { d: HomeData }) {
         <Stack spacing={3} sx={{ width: 420, flexShrink: 0 }}>
           <Card title="My health summary" sx={{ p: 2.5 }}>
             {d.summary.map((s) => (
-              <ButtonBase key={s.label} className="list-row" onClick={() => navigate(s.to)} sx={{ width: "100%", textAlign: "left", gap: 2, py: 1.25 }}>
+              <ButtonBase key={s.label} className="list-row" onClick={() => navigate(s.to)} sx={{ width: "100%", textAlign: "left", gap: 2, py: 1.25, "--divider-inset": "56px" }}>
                 <IconBubble icon={s.icon} />
                 <Box sx={{ flex: 1 }}>
                   <Typography>{s.label}</Typography>
@@ -161,7 +161,7 @@ function DesktopHome({ d }: { d: HomeData }) {
           </Card>
           <Card title="Recent documents" sx={{ p: 2.5 }}>
             {d.docs.isPending ? <Skeleton height={120} /> : d.recentDocs.length ? d.recentDocs.map((doc) => (
-              <Stack key={doc.id} className="list-row" direction="row" spacing={2} alignItems="center" sx={{ py: 1.25 }}>
+              <Stack key={doc.id} className="list-row" direction="row" spacing={2} alignItems="center" sx={{ py: 1.25, "--divider-inset": "40px" }}>
                 <Description sx={{ color: "text.secondary" }} />
                 <Box sx={{ flex: 1 }}>
                   <Typography>{doc.title}</Typography>

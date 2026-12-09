@@ -44,7 +44,9 @@ export function buildTheme(name: ThemeName) {
         styleOverrides: {
           body: { backgroundColor: c.surface },
           // Material 3 list dividers: a 1px outline-variant line between adjacent list rows.
-          ".list-row + .list-row": { borderTop: `1px solid ${c.outlineVariant}` },
+          // M3 inset divider: starts where the row's text starts (after any leading icon), runs to the end.
+          ".list-row": { position: "relative" },
+          ".list-row + .list-row::before": { content: '""', position: "absolute", top: 0, right: 0, left: "var(--divider-inset, 0px)", borderTop: `1px solid ${c.outlineVariant}`, pointerEvents: "none" },
         },
       },
       MuiPaper: {
