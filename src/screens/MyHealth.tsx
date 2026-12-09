@@ -66,7 +66,7 @@ export default function MyHealth() {
 
   return (
     <Page
-      title="History" subtitle={`${patientName(patient.data)} · from ${source.provider.name}`}
+      title="Medical history" subtitle={`${patientName(patient.data)} · from ${source.provider.name}`}
     >
       <Grid container spacing={2}>
         <Grid size={{ xs: 12, md: 4 }}>

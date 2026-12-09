@@ -5,7 +5,6 @@ import { useSession } from "./session";
 import { resumeSession } from "./fhir/source";
 import AppShell from "./components/AppShell";
 import SignIn from "./screens/SignIn";
-import Home from "./screens/Home";
 import MyHealth from "./screens/MyHealth";
 import { Allergies, Conditions, Documents, Imaging, Immunizations, MedicationDetail, Medications } from "./screens/Records";
 import { Results, ResultDetail } from "./screens/Results";
@@ -30,7 +29,7 @@ function Callback() {
     resumeSession().then((s) => {
       if (s) {
         setSource(s);
-        navigate("/home", { replace: true });
+        navigate("/care", { replace: true });
       } else setFailed(true);
     });
   }, [navigate, setSource]);
@@ -51,9 +50,9 @@ export default function App() {
   return (
     <Routes>
       <Route path="/callback" element={<Callback />} />
-      <Route path="/" element={source ? <Navigate to="/home" replace /> : <SignIn />} />
+      <Route path="/" element={source ? <Navigate to="/care" replace /> : <SignIn />} />
       <Route element={source ? <AppShell /> : <Navigate to="/" replace />}>
-        <Route path="/home" element={<Home />} />
+        <Route path="/home" element={<Navigate to="/care" replace />} />
         <Route path="/health" element={<MyHealth />} />
         <Route path="/health/allergies" element={<Allergies />} />
         <Route path="/health/conditions" element={<Conditions />} />
