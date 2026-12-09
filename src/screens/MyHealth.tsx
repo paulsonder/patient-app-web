@@ -70,7 +70,7 @@ export default function MyHealth() {
           </Card>
         </Grid>
         <Grid size={{ xs: 12, md: 4 }}>
-          <Card title="Taking now" flush action={<Button onClick={() => navigate("/health/medications")}>All medications</Button>}>
+          <Card title="Taking now" flush action={<Button onClick={() => navigate("/health/medications")} aria-label="View all medications">View all</Button>}>
             {taking.length ? taking.map((m) => <Row key={m.id} icon={<Medication />} title={m.name} subtitle={m.how} onClick={() => navigate(`/health/medications/${encodeURIComponent(m.id)}`)} />) : <Typography color="text.secondary" sx={{ px: 2, py: 1.5 }}>No current medicines recorded.</Typography>}
           </Card>
         </Grid>

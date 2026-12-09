@@ -230,8 +230,8 @@ footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
     </div>
     <div>
       <h3>Buttons</h3>
-      <div class="flex"><button class="btn btn-primary">Continue</button><button class="btn btn-tonal">${svg("Download")}Download summary (PDF)</button><button class="btn btn-text">All prescriptions</button></div>
-      <p class="spec">Filled green for the main action (sign in), tonal for secondary actions, text for links in card headers.</p>
+      <div class="flex"><button class="btn btn-primary">Continue</button><button class="btn btn-tonal">${svg("Download")}Download summary (PDF)</button><button class="btn btn-text">View all</button></div>
+      <p class="spec">Filled green for the main action (sign in), tonal for secondary actions, text for links in card headers (“View all”, with the full destination in its accessible name).</p>
     </div>
     <div>
       <h3>Navigation bar</h3>
