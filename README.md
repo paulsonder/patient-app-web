@@ -1,2 +1,119 @@
-# patient-app-web
-A FHIR-native web application for reading patient data
+# FHIR Patient App
+
+An open-source, **read-only** patient app for any FHIR R4 server that supports
+[SMART on FHIR](https://hl7.org/fhir/smart-app-launch/) standalone patient launch.
+Patients sign in with their healthcare provider and see their appointments, results
+and records. The app knows nothing about the system behind the server; Ozone HIS
+(OpenMRS 3) is the first reference integration.
+
+- Web first (responsive, phone and desktop), Android later
+- Browser-only: a static build with no backend, so it can be hosted anywhere
+- Themeable: Material 3 baseline and NHS colour schemes, Noto Sans type
+- Includes an offline **demo provider** with a synthetic patient
+
+## Quick start
+
+```bash
+npm install
+cp .env.example .env.local   # optional
+npm run dev                  # http://localhost:5173
+```
+
+Choose **Demo District Hospital** to explore with synthetic data, or
+**SMART Health IT sandbox** to try a real SMART sign-in with test patients.
+
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Type-check and build to `dist/` |
+| `npm test` | Run unit tests |
+| `npm run preview` | Serve the production build locally |
+
+## Configuration
+
+Everything a deployer changes is an environment variable (see `.env.example`).
+Values are compiled into the browser bundle, so **never put secrets here**.
+
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `VITE_APP_NAME` | Name on the sign-in screen | `Your health record` |
+| `VITE_DEFAULT_THEME` | `baseline` or `nhs` | `baseline` |
+| `VITE_ENABLE_DEMO` | Show the synthetic demo provider | `true` |
+| `VITE_SANDBOX_ISS` | SMART sandbox FHIR base URL | SMART Health IT R4 |
+| `VITE_PROVIDER_NAME` / `_DESCRIPTION` | Your provider's display name | – |
+| `VITE_PROVIDER_ISS` | Your provider's FHIR base URL | – |
+| `VITE_PROVIDER_CLIENT_ID` | Client ID registered with your identity server | `fhir-patient-app` |
+| `VITE_PROVIDER_SCOPE` | SMART scopes | `openid fhirUser launch/patient patient/*.read offline_access` |
+
+## Deploy to Vercel
+
+1. Push this repo to GitHub.
+2. In Vercel, **Add New → Project**, import the repo. Vercel detects Vite;
+   `vercel.json` already sets the build, the single-page-app rewrite (so the
+   SMART redirect to `/callback` works) and security headers.
+3. Add environment variables under **Settings → Environment Variables** if you
+   want to change the defaults.
+4. Deploy. Every pull request gets its own preview URL.
+
+**Redirect URIs:** your identity server must allow `https://<your-domain>/callback`.
+Preview URLs change per deploy, so register a fixed domain (or a wildcard if your
+identity server supports it). The SMART Health IT sandbox accepts any redirect URI.
+
+## Connecting a FHIR server
+
+The server needs:
+
+- FHIR R4 with SMART App Launch (standalone patient launch, public client with PKCE)
+- Patient-scoped read access, e.g. `patient/*.read`
+- CORS allowing your app's domain
+- Search by `patient` on the resources below
+
+| Screen | Resources |
+| --- | --- |
+| Home, My health | Patient, AllergyIntolerance, Condition, MedicationStatement, Immunization |
+| Lab results | Observation (`category=laboratory`) |
+| Imaging | DiagnosticReport (radiology categories) |
+| Documents | DocumentReference |
+| My care | Appointment, MedicationRequest, ServiceRequest |
+| Payments | Invoice (not yet implemented) |
+
+The app reads the server's CapabilityStatement and shows a
+"not available from your provider" message for any resource the server doesn't support.
+
+### Ozone HIS (OpenMRS 3) notes
+
+- FHIR base URL: `https://<ozone-host>/openmrs/ws/fhir2/R4`
+- Use Keycloak with the OpenMRS SMART-on-FHIR plugins to issue patient-scoped tokens
+- If the server doesn't send CORS headers for your domain, add a proxy rewrite in `vercel.json`
+- Record any FHIR gaps found (e.g. Appointment, ServiceRequest) in this README rather than working around them in code
+
+## Project structure
+
+```
+src/
+  config.ts           providers and deployment settings (from env vars)
+  fhir/source.ts      DataSource interface; demo and SMART implementations
+  fhir/mappers.ts     FHIR resources → view models (tolerant of missing fields)
+  fhir/demoData.ts    synthetic demo patient
+  theme/tokens.ts     colour roles exported from the Figma "Theme" variables
+  components/         app shell, shared UI, trend chart
+  screens/            one file per area
+```
+
+## Design
+
+Designs live in Figma (file "App", page "Version 2 – Refresh (M3)"). Colour roles in
+`src/theme/tokens.ts` mirror the Figma "Theme" variable collection; add a brand by
+adding a mode in both places.
+
+## Privacy and safety
+
+- Read-only: the app never writes to the provider's system
+- Session data stays in the browser tab (`sessionStorage`) and is cleared on sign-out
+- No analytics or third-party calls by default
+- Use synthetic data only on public demos
+- Results show the lab's typical range but no clinical interpretation
+
+## Licence
+
+[Apache 2.0](LICENSE)

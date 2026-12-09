@@ -1,0 +1,79 @@
+import { createTheme } from "@mui/material/styles";
+import { themes, typeScale, type ColourRoles, type ThemeName } from "./tokens";
+
+declare module "@mui/material/styles" {
+  interface Theme {
+    roles: ColourRoles;
+  }
+  interface ThemeOptions {
+    roles?: ColourRoles;
+  }
+}
+
+export function buildTheme(name: ThemeName) {
+  const c = themes[name].colours;
+  return createTheme({
+    roles: c,
+    palette: {
+      mode: "light",
+      primary: { main: c.primary, contrastText: c.onPrimary },
+      secondary: { main: c.secondary },
+      error: { main: c.error },
+      background: { default: c.surface, paper: c.surfaceContainerLow },
+      text: { primary: c.onSurface, secondary: c.onSurfaceVariant },
+      divider: c.outlineVariant,
+    },
+    shape: { borderRadius: 4 },
+    typography: {
+      fontFamily: '"Noto Sans", Arial, sans-serif',
+      h1: typeScale.headlineMedium,
+      h2: typeScale.headlineSmall,
+      h3: typeScale.titleLarge,
+      h4: typeScale.titleMedium,
+      h5: typeScale.titleSmall,
+      subtitle1: typeScale.bodyLarge,
+      subtitle2: typeScale.labelLarge,
+      body1: typeScale.bodyLarge,
+      body2: typeScale.bodyMedium,
+      caption: typeScale.bodySmall,
+      overline: { ...typeScale.labelMedium, textTransform: "none", letterSpacing: 0 },
+      button: { ...typeScale.labelLarge, textTransform: "none" },
+    },
+    components: {
+      MuiCssBaseline: {
+        styleOverrides: { body: { backgroundColor: c.surface } },
+      },
+      MuiPaper: {
+        defaultProps: { elevation: 0 },
+        styleOverrides: { root: { backgroundImage: "none" } },
+      },
+      MuiButton: {
+        defaultProps: { disableElevation: true },
+        styleOverrides: {
+          root: { borderRadius: 999, paddingInline: 16, minHeight: 40 },
+          containedSecondary: {
+            backgroundColor: c.secondaryContainer,
+            color: c.onSecondaryContainer,
+            "&:hover": { backgroundColor: c.secondaryContainer, filter: "brightness(0.95)" },
+          },
+          containedPrimary: {
+            backgroundColor: c.primaryButton,
+            "&:hover": { backgroundColor: c.primaryButton, filter: "brightness(0.92)" },
+          },
+        },
+      },
+      MuiChip: {
+        styleOverrides: {
+          root: { borderRadius: 8, height: 24, fontSize: 12, fontWeight: 500 },
+          label: { paddingInline: 8 },
+        },
+      },
+      MuiListItemButton: {
+        styleOverrides: { root: { paddingTop: 12, paddingBottom: 12 } },
+      },
+      MuiBottomNavigation: {
+        styleOverrides: { root: { backgroundColor: c.surfaceContainer, height: 80 } },
+      },
+    },
+  });
+}

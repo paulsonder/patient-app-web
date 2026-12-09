@@ -1,0 +1,166 @@
+import type { ReactNode } from "react";
+import { Box, Button, Chip, IconButton, ListItemButton, Paper, Skeleton, Stack, Typography } from "@mui/material";
+import { useTheme } from "@mui/material/styles";
+import ArrowBack from "@mui/icons-material/ArrowBack";
+import ChevronRight from "@mui/icons-material/ChevronRight";
+import InfoOutlined from "@mui/icons-material/Info";
+import CloudOff from "@mui/icons-material/CloudOff";
+import Refresh from "@mui/icons-material/Refresh";
+import { useNavigate } from "react-router-dom";
+import type { Tone } from "../fhir/mappers";
+
+export function StatusChip({ tone, label }: { tone: Tone; label: string }) {
+  const r = useTheme().roles;
+  const map: Record<Tone, [string, string]> = {
+    error: [r.errorContainer, r.onErrorContainer],
+    warning: [r.tertiaryContainer, r.onTertiaryContainer],
+    success: [r.successContainer, r.onSuccessContainer],
+    neutral: [r.surfaceContainerHigh, r.onSurfaceVariant],
+    info: [r.primaryContainer, r.onPrimaryContainer],
+  };
+  const [bg, fg] = map[tone];
+  return <Chip size="small" label={label} sx={{ bgcolor: bg, color: fg }} />;
+}
+
+export function IconBubble({ icon, tone = "neutral", size = 40 }: { icon: ReactNode; tone?: "neutral" | "accent" | "alert"; size?: number }) {
+  const r = useTheme().roles;
+  const [bg, fg] = tone === "accent" ? [r.secondaryContainer, r.onSecondaryContainer] : tone === "alert" ? [r.errorContainer, r.onErrorContainer] : [r.surfaceContainerHigh, r.onSurfaceVariant];
+  return (
+    <Box sx={{ width: size, height: size, borderRadius: "50%", bgcolor: bg, color: fg, display: "grid", placeItems: "center", flexShrink: 0, "& svg": { fontSize: size * 0.5 } }} aria-hidden>
+      {icon}
+    </Box>
+  );
+}
+
+export function Page({ title, back, actions, children, maxWidth = 960 }: { title: string; back?: boolean; actions?: ReactNode; children: ReactNode; maxWidth?: number }) {
+  const navigate = useNavigate();
+  return (
+    <Box component="main" sx={{ maxWidth, mx: "auto", pb: 4 }}>
+      <Stack direction="row" alignItems="center" spacing={1} sx={{ px: { xs: 1, md: 0 }, py: { xs: 1, md: 3 }, minHeight: 64 }}>
+        {back && (
+          <IconButton aria-label="Back" onClick={() => navigate(-1)}>
+            <ArrowBack />
+          </IconButton>
+        )}
+        <Typography variant="h3" component="h1" sx={{ flex: 1, pl: back ? 0 : 1, fontSize: { md: 28 } }}>
+          {title}
+        </Typography>
+        {actions}
+      </Stack>
+      <Stack spacing={2} sx={{ px: { xs: 2, md: 0 } }}>
+        {children}
+      </Stack>
+    </Box>
+  );
+}
+
+export function Card({ title, action, children, tone, sx }: { title?: string; action?: ReactNode; children: ReactNode; tone?: "accent"; sx?: object }) {
+  const r = useTheme().roles;
+  return (
+    <Paper sx={{ p: 2, borderRadius: 4, bgcolor: tone === "accent" ? r.secondaryContainer : r.surfaceContainerLow, color: tone === "accent" ? r.onSecondaryContainer : undefined, ...sx }}>
+      {(title || action) && (
+        <Stack direction="row" alignItems="center" sx={{ mb: 1 }}>
+          {title && (
+            <Typography variant="h4" component="h2" sx={{ flex: 1 }}>
+              {title}
+            </Typography>
+          )}
+          {action}
+        </Stack>
+      )}
+      {children}
+    </Paper>
+  );
+}
+
+export function Row({ icon, iconTone, title, subtitle, meta, trailing, onClick, chevron = !!onClick }: { icon?: ReactNode; iconTone?: "neutral" | "accent" | "alert"; title: ReactNode; subtitle?: ReactNode; meta?: ReactNode; trailing?: ReactNode; onClick?: () => void; chevron?: boolean }) {
+  const content = (
+    <>
+      {icon && <IconBubble icon={icon} tone={iconTone} />}
+      <Box sx={{ flex: 1, minWidth: 0 }}>
+        <Typography variant="body1">{title}</Typography>
+        {subtitle && <Typography variant="body2" color="text.secondary">{subtitle}</Typography>}
+        {meta && <Box sx={{ mt: 0.5, display: "flex", gap: 0.75, flexWrap: "wrap" }}>{meta}</Box>}
+      </Box>
+      {trailing}
+      {chevron && <ChevronRight sx={{ color: "text.secondary" }} />}
+    </>
+  );
+  const sx = { display: "flex", alignItems: meta ? "flex-start" : "center", gap: 2, px: 2, borderRadius: 3 };
+  return onClick ? (
+    <ListItemButton onClick={onClick} sx={sx}>{content}</ListItemButton>
+  ) : (
+    <Box sx={{ ...sx, py: 1.5 }}>{content}</Box>
+  );
+}
+
+export function Note({ children }: { children: ReactNode }) {
+  return (
+    <Stack direction="row" spacing={1.5} sx={{ color: "text.secondary", px: 0.5 }}>
+      <InfoOutlined sx={{ fontSize: 20, mt: "1px" }} aria-hidden />
+      <Typography variant="body2">{children}</Typography>
+    </Stack>
+  );
+}
+
+export function SectionLabel({ children }: { children: ReactNode }) {
+  return (
+    <Typography variant="h5" component="h2" color="text.secondary" sx={{ px: 1, pt: 1 }}>
+      {children}
+    </Typography>
+  );
+}
+
+export function EmptyState({ icon, title, body, action }: { icon: ReactNode; title: string; body: string; action?: ReactNode }) {
+  const r = useTheme().roles;
+  return (
+    <Stack alignItems="center" spacing={2} sx={{ textAlign: "center", py: 8, px: 4, maxWidth: 420, mx: "auto" }}>
+      <Box sx={{ width: 96, height: 96, borderRadius: "50%", bgcolor: r.surfaceContainerHigh, color: r.onSurfaceVariant, display: "grid", placeItems: "center", "& svg": { fontSize: 40 } }} aria-hidden>
+        {icon}
+      </Box>
+      <Typography variant="h3" component="h2">{title}</Typography>
+      <Typography variant="body2" color="text.secondary">{body}</Typography>
+      {action}
+    </Stack>
+  );
+}
+
+export function NotAvailable({ what, provider, icon }: { what: string; provider: string; icon: ReactNode }) {
+  return <EmptyState icon={icon} title={`${what} aren’t available yet`} body={`${provider} doesn’t share this with the app. Contact them directly if you have questions.`} />;
+}
+
+export function LoadingRows({ rows = 4 }: { rows?: number }) {
+  return (
+    <Stack spacing={1.5} aria-busy="true" aria-label="Loading">
+      {Array.from({ length: rows }).map((_, i) => (
+        <Stack key={i} direction="row" spacing={2} alignItems="center" sx={{ px: 2 }}>
+          <Skeleton variant="circular" width={40} height={40} />
+          <Box sx={{ flex: 1 }}>
+            <Skeleton width="60%" />
+            <Skeleton width="40%" />
+          </Box>
+        </Stack>
+      ))}
+    </Stack>
+  );
+}
+
+export function ErrorState({ provider, onRetry }: { provider: string; onRetry: () => void }) {
+  return (
+    <EmptyState
+      icon={<CloudOff />}
+      title={`We can’t reach ${provider}`}
+      body="Their system may be busy or down for maintenance. Try again in a few minutes."
+      action={<Button variant="contained" startIcon={<Refresh />} onClick={onRetry}>Try again</Button>}
+    />
+  );
+}
+
+/** Loading / error / unsupported wrapper for a useResources() query. */
+export function QueryState<VM>({ q, what, icon, provider, children }: { q: { isPending: boolean; isError: boolean; refetch: () => unknown; data?: { supported: boolean; items: VM[] } }; what: string; icon: ReactNode; provider: string; children: (items: VM[]) => ReactNode }) {
+  if (q.isPending) return <LoadingRows />;
+  if (q.isError) return <ErrorState provider={provider} onRetry={() => q.refetch()} />;
+  if (!q.data?.supported) return <NotAvailable what={what} provider={provider} icon={icon} />;
+  if (!q.data.items.length) return <EmptyState icon={icon} title={`No ${what.toLowerCase()} recorded`} body={`${provider} hasn’t shared any ${what.toLowerCase()} for you.`} />;
+  return <>{children(q.data.items)}</>;
+}
