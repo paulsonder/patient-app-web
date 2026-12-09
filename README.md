@@ -137,9 +137,15 @@ fhir/demo/            exported FHIR transaction Bundles
 
 ## Design
 
-Designs live in Figma (file "App", page "Version 2 – Refresh (M3)"). Colour roles in
-`src/theme/tokens.ts` mirror the Figma "Theme" variable collection; add a brand by
-adding a mode in both places.
+Designs live in Figma (file "App"; the current screens are on the page "Version 3 – As built").
+Colour roles in `src/theme/tokens.ts` mirror the Figma "Theme" variable collection; add a brand
+by adding a mode in both places.
+
+**Design system page:** [`public/design-system.html`](public/design-system.html), live at
+[/design-system.html](https://patient-app-web.vercel.app/design-system.html). It covers colour roles
+(NHS and M3 baseline), the type scale, shape and spacing, components and icons. It is generated from
+`src/theme/tokens.ts` and `src/theme/icons.ts` by `npm run design-system`, which also runs on every
+build, so it can't drift from the app. Don't edit the HTML by hand.
 
 ## Privacy and safety
 
