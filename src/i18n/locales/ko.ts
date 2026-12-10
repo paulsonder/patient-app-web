@@ -226,6 +226,6 @@ export const ko: Dict = {
   "Language": "언어",
   "About": "정보",
   "Open-source licence": "오픈소스 라이선스",
-  "Apache 2.0 · version {v}": "Apache 2.0 · 버전 {v}",
+  "MPL 2.0 · version {v}": "MPL 2.0 · 버전 {v}",
   "Sign out": "로그아웃",
 };

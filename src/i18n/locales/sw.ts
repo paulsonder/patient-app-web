@@ -226,6 +226,6 @@ export const sw: Dict = {
   "Language": "Lugha",
   "About": "Kuhusu",
   "Open-source licence": "Leseni ya chanzo huria",
-  "Apache 2.0 · version {v}": "Apache 2.0 · toleo {v}",
+  "MPL 2.0 · version {v}": "MPL 2.0 · toleo {v}",
   "Sign out": "Ondoka",
 };

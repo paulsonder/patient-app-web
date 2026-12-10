@@ -242,7 +242,7 @@ const fr: Dict = {
   Language: "Langue",
   About: "À propos",
   "Open-source licence": "Licence open source",
-  "Apache 2.0 · version {v}": "Apache 2.0 · version {v}",
+  "MPL 2.0 · version {v}": "MPL 2.0 · version {v}",
   "Sign out": "Se déconnecter",
 };
 
@@ -471,7 +471,7 @@ const es: Dict = {
   Language: "Idioma",
   About: "Acerca de",
   "Open-source licence": "Licencia de código abierto",
-  "Apache 2.0 · version {v}": "Apache 2.0 · versión {v}",
+  "MPL 2.0 · version {v}": "MPL 2.0 · versión {v}",
   "Sign out": "Cerrar sesión",
 };
 
@@ -700,7 +700,7 @@ const pt: Dict = {
   Language: "Idioma",
   About: "Sobre",
   "Open-source licence": "Licença de código aberto",
-  "Apache 2.0 · version {v}": "Apache 2.0 · versão {v}",
+  "MPL 2.0 · version {v}": "MPL 2.0 · versão {v}",
   "Sign out": "Sair",
 };
 
@@ -929,7 +929,7 @@ const zh: Dict = {
   Language: "语言",
   About: "关于",
   "Open-source licence": "开源许可证",
-  "Apache 2.0 · version {v}": "Apache 2.0 · 版本 {v}",
+  "MPL 2.0 · version {v}": "MPL 2.0 · 版本 {v}",
   "Sign out": "退出登录",
 };
 
@@ -1162,7 +1162,7 @@ const ru: Dict = {
   Language: "Язык",
   About: "О приложении",
   "Open-source licence": "Лицензия open source",
-  "Apache 2.0 · version {v}": "Apache 2.0 · версия {v}",
+  "MPL 2.0 · version {v}": "MPL 2.0 · версия {v}",
   "Sign out": "Выйти",
 };
 
@@ -1391,7 +1391,7 @@ const hi: Dict = {
   Language: "भाषा",
   About: "जानकारी",
   "Open-source licence": "ओपन-सोर्स लाइसेंस",
-  "Apache 2.0 · version {v}": "Apache 2.0 · संस्करण {v}",
+  "MPL 2.0 · version {v}": "MPL 2.0 · संस्करण {v}",
   "Sign out": "साइन आउट",
 };
 
@@ -1632,7 +1632,7 @@ const ar: Dict = {
   "Language": "اللغة",
   "About": "حول التطبيق",
   "Open-source licence": "ترخيص مفتوح المصدر",
-  "Apache 2.0 · version {v}": "Apache 2.0 · الإصدار {v}",
+  "MPL 2.0 · version {v}": "MPL 2.0 · الإصدار {v}",
   "Sign out": "تسجيل الخروج",
 };
 
@@ -1861,7 +1861,7 @@ const ur: Dict = {
   "Language": "زبان",
   "About": "ایپ کے بارے میں",
   "Open-source licence": "اوپن سورس لائسنس",
-  "Apache 2.0 · version {v}": "Apache 2.0 · ورژن {v}",
+  "MPL 2.0 · version {v}": "MPL 2.0 · ورژن {v}",
   "Sign out": "سائن آؤٹ",
 };
 
@@ -2090,7 +2090,7 @@ const vi: Dict = {
   "Language": "Ngôn ngữ",
   "About": "Giới thiệu",
   "Open-source licence": "Giấy phép mã nguồn mở",
-  "Apache 2.0 · version {v}": "Apache 2.0 · phiên bản {v}",
+  "MPL 2.0 · version {v}": "MPL 2.0 · phiên bản {v}",
   "Sign out": "Đăng xuất",
 };
 

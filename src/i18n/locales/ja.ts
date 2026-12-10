@@ -226,6 +226,6 @@ export const ja: Dict = {
   "Language": "言語",
   "About": "このアプリについて",
   "Open-source licence": "オープンソースライセンス",
-  "Apache 2.0 · version {v}": "Apache 2.0 · バージョン {v}",
+  "MPL 2.0 · version {v}": "MPL 2.0 · バージョン {v}",
   "Sign out": "サインアウト",
 };

@@ -226,6 +226,6 @@ export const tr: Dict = {
   "Language": "Dil",
   "About": "Hakkında",
   "Open-source licence": "Açık kaynak lisansı",
-  "Apache 2.0 · version {v}": "Apache 2.0 · sürüm {v}",
+  "MPL 2.0 · version {v}": "MPL 2.0 · sürüm {v}",
   "Sign out": "Çıkış yap",
 };
