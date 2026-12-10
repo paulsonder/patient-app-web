@@ -2094,4 +2094,13 @@ const vi: Dict = {
   "Sign out": "Đăng xuất",
 };
 
-export const dictionaries = { fr, es, pt, zh, hi, ru, ar, ur, vi } as const;
+import { bn } from "./locales/bn";
+import { de } from "./locales/de";
+import { fa } from "./locales/fa";
+import { id } from "./locales/id";
+import { ja } from "./locales/ja";
+import { ko } from "./locales/ko";
+import { sw } from "./locales/sw";
+import { tr } from "./locales/tr";
+
+export const dictionaries = { fr, es, pt, zh, hi, ru, ar, ur, vi, de, id, tr, sw, bn, ja, ko, fa } as const;

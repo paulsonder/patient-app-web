@@ -1,5 +1,21 @@
 import { createTheme } from "@mui/material/styles";
+import { getLocale } from "../i18n";
 import { themes, typeScale, type ColourRoles, type ThemeName } from "./tokens";
+
+// Chinese, Japanese and Korean share characters that each draws differently,
+// so the fonts for the current language go first.
+const CJK = {
+  zh: ['"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', '"Noto Sans SC"', '"Noto Sans CJK SC"'],
+  ja: ['"Hiragino Sans"', '"Hiragino Kaku Gothic ProN"', '"Yu Gothic UI"', "Meiryo", '"Noto Sans JP"', '"Noto Sans CJK JP"'],
+  ko: ['"Apple SD Gothic Neo"', '"Malgun Gothic"', '"Noto Sans KR"', '"Noto Sans CJK KR"'],
+};
+
+function fontStack() {
+  const l = getLocale();
+  const first = l === "ja" || l === "ko" ? CJK[l] : [];
+  const rest = [CJK.zh, CJK.ja, CJK.ko].filter((f) => f !== first).flat();
+  return ['"Noto Sans"', ...first, ...rest, '"Noto Sans Arabic"', '"Noto Sans Bengali"', "Arial", "sans-serif"].join(", ");
+}
 
 declare module "@mui/material/styles" {
   interface Theme {
@@ -28,7 +44,7 @@ export function buildTheme(mode: ThemeName, direction: "ltr" | "rtl" = "ltr") {
     },
     shape: { borderRadius: 4 },
     typography: {
-      fontFamily: '"Noto Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Noto Sans Arabic", Arial, sans-serif',
+      fontFamily: fontStack(),
       h1: typeScale.headlineMedium,
       h2: typeScale.headlineSmall,
       h3: typeScale.titleLarge,
