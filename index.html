@@ -11,7 +11,7 @@
       // Paint the dark background before the app loads, so a dark-theme page doesn't flash white.
       try {
         var p = localStorage.getItem("patient-app.theme");
-        if (p === "dark" || (p === "system" && matchMedia("(prefers-color-scheme: dark)").matches)) {
+        if (p === "dark" || ((p === "system" || !p) && matchMedia("(prefers-color-scheme: dark)").matches)) {
           document.documentElement.style.background = "#0f1417";
           document.documentElement.style.colorScheme = "dark";
         }
