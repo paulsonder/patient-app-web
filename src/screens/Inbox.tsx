@@ -1,23 +1,19 @@
 import { Typography } from "@mui/material";
 import { CalendarMonth, Description, Inbox as InboxIcon, Science } from "../components/icons";
 import { useNavigate } from "react-router-dom";
-import { usePatient, useResources, useSource } from "../session";
-import { byDateDesc, formatDate, isLab, patientName, toAppointment, toDocument, toResult } from "../fhir/mappers";
+import { useResources } from "../session";
+import { byDateDesc, formatDate, isLab, toAppointment, toDocument, toResult } from "../fhir/mappers";
 import { EmptyState, ListCard, LoadingRows, Note, Page, Row } from "../components/ui";
 import { t } from "../i18n";
 
 // The inbox is built from recent record changes. A provider-side notice feed
 // (FHIR Communication) can be added once a server supports it.
 export default function Inbox() {
-  const source = useSource();
-  const patient = usePatient();
-  // Same subtitle as the other main pages: whose record, and from where.
-  const subtitle = t("{name} · from {provider}", { name: patientName(patient.data), provider: source.provider.name });
   const navigate = useNavigate();
   const results = useResources<fhir4.Observation, ReturnType<typeof toResult>>("Observation", toResult, { query: "category=laboratory&_sort=-date&_count=20", filter: isLab });
   const appts = useResources("Appointment", toAppointment);
   const docs = useResources("DocumentReference", toDocument);
-  if (results.isPending || appts.isPending || docs.isPending) return <Page title={t("Inbox")} subtitle={subtitle}><LoadingRows /></Page>;
+  if (results.isPending || appts.isPending || docs.isPending) return <Page title={t("Inbox")}><LoadingRows /></Page>;
 
   const items: { key: string; date: string; icon: JSX.Element; title: string; sub: string; to: string }[] = [];
   const recentResults = (results.data?.items ?? []).slice().sort(byDateDesc);
@@ -30,7 +26,7 @@ export default function Inbox() {
   for (const d of (docs.data?.items ?? []).slice().sort(byDateDesc).slice(0, 3)) items.push({ key: d.id, date: d.rawDate, icon: <Description />, title: t("New document"), sub: d.title, to: "/health/documents" });
 
   return (
-    <Page title={t("Inbox")} subtitle={subtitle}>
+    <Page title={t("Inbox")}>
       {items.length ? (
         <ListCard label={t("Inbox")}>
           {items.map((i) => <Row key={i.key} icon={i.icon} iconTone="accent" title={i.title} subtitle={i.sub} trailing={<Typography variant="overline" color="text.secondary">{formatDate(i.date, { day: "numeric", month: "short" })}</Typography>} onClick={() => navigate(i.to)} chevron={false} />)}

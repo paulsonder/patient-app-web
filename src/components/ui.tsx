@@ -4,7 +4,7 @@ import { Box, Button, Chip, useMediaQuery, IconButton, List, ListItemButton, Pap
 import { useTheme } from "@mui/material/styles";
 import { useNavigate } from "react-router-dom";
 import { patientName, type Tone } from "../fhir/mappers";
-import { usePatient } from "../session";
+import { usePatient, useSource } from "../session";
 import PatientSwitcher from "./PatientSwitcher";
 import { t } from "../i18n";
 
@@ -43,11 +43,17 @@ export function IconBubble({ icon, tone = "neutral", size = 40 }: { icon: ReactN
   );
 }
 
-/** Page header follows the Home greeting: headline title, body subtitle, 32px above (24px on phone), 24px below. */
+/**
+ * Page header: headline title, body subtitle, 32px above (24px on phone), 24px below.
+ * The subtitle defaults to whose record this is and where it comes from, on every page
+ * with the person switcher, so it is always clear whose profile you are viewing.
+ */
 export function Page({ title, subtitle, back, actions, children, maxWidth = 1100, switcher = true }: { title: ReactNode; subtitle?: ReactNode; back?: boolean; actions?: ReactNode; children: ReactNode; maxWidth?: number; switcher?: boolean }) {
   const navigate = useNavigate();
   const wide = useMediaQuery(useTheme().breakpoints.up("md"));
   const patient = usePatient();
+  const source = useSource();
+  const sub = subtitle ?? (switcher && patient.data ? t("{name} · from {provider}", { name: patientName(patient.data), provider: source.provider.name }) : undefined);
   return (
     <Box component="main" sx={{ maxWidth, mx: "auto", pt: { xs: 3, md: 4 }, pb: 4, px: { xs: 2, md: 0 } }}>
       <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 3 }}>
@@ -60,9 +66,9 @@ export function Page({ title, subtitle, back, actions, children, maxWidth = 1100
           <Typography variant="h1" sx={{ fontSize: { xs: 24, md: 28 }, lineHeight: { xs: "32px", md: "36px" } }}>
             {title}
           </Typography>
-          {subtitle && (
+          {sub && (
             <Typography variant="body2" color="text.secondary">
-              {subtitle}
+              {sub}
             </Typography>
           )}
         </Box>

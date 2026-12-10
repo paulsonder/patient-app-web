@@ -1,8 +1,8 @@
 import { Button, Grid2 as Grid, List, Stack, Typography } from "@mui/material";
 import { Assignment, Description, Download, Image, Medication, Science, Vaccines, Warning } from "../components/icons";
 import { useNavigate } from "react-router-dom";
-import { useResources, useSource, usePatient } from "../session";
-import { byDateDesc, isImaging, isLab, patientName, toAllergy, toCondition, toDocument, toImaging, toImmunization, toMedicationStatement, toResult } from "../fhir/mappers";
+import { useResources } from "../session";
+import { byDateDesc, isImaging, isLab, toAllergy, toCondition, toDocument, toImaging, toImmunization, toMedicationStatement, toResult } from "../fhir/mappers";
 import type { ReactNode } from "react";
 import { Card, Note, Page, Row, SectionTitle, StatusChip } from "../components/ui";
 import { t, tn } from "../i18n";
@@ -28,8 +28,6 @@ export function exportSummary() {
 
 export default function MyHealth() {
   const navigate = useNavigate();
-  const source = useSource();
-  const patient = usePatient();
   const allergies = useResources("AllergyIntolerance", toAllergy);
   const conditions = useResources("Condition", toCondition);
   const meds = useResources("MedicationStatement", toMedicationStatement);
@@ -63,7 +61,7 @@ export default function MyHealth() {
 
   return (
     <Page
-      title={t("Medical history")} subtitle={t("{name} · from {provider}", { name: patientName(patient.data), provider: source.provider.name })}
+      title={t("Medical history")}
     >
       <Grid container spacing={2}>
         <Grid size={{ xs: 12, md: 4 }}>

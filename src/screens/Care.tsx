@@ -3,8 +3,8 @@ import { Autorenew, CalendarMonth, CreditCard, Info, Medication, Person, Place }
 import { useTheme } from "@mui/material/styles";
 import { Referral as Send } from "../components/icons";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
-import { usePatient, useResources, useSource, useSupports } from "../session";
-import { patientName, toAppointment, toPrescription, toReferral, type AppointmentVM, type ReferralVM } from "../fhir/mappers";
+import { useResources, useSource, useSupports } from "../session";
+import { toAppointment, toPrescription, toReferral, type AppointmentVM, type ReferralVM } from "../fhir/mappers";
 import { bidi, Card, ListCard, Note, NotAvailable, Page, QueryState, Row, SectionTitle, StatusChip } from "../components/ui";
 import { t } from "../i18n";
 import { ShareSummaryButton } from "../components/ShareSummary";
@@ -179,9 +179,7 @@ function Payments() {
 
 // ---------- overview (same pattern as History) ----------
 function CareOverview() {
-  const source = useSource();
   const navigate = useNavigate();
-  const patient = usePatient();
   const appts = useAppointments();
   const rx = usePrescriptions();
   const refs = useReferrals();
@@ -200,7 +198,7 @@ function CareOverview() {
   ];
 
   return (
-    <Page title={t("My care")} subtitle={t("{name} · from {provider}", { name: patientName(patient.data), provider: source.provider.name })}>
+    <Page title={t("My care")}>
       <Grid container spacing={2}>
         <Grid size={{ xs: 12, md: 7 }}>
           <Stack spacing={2} alignItems={{ xs: "stretch", md: "flex-start" }}>
