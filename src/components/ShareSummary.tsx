@@ -33,13 +33,13 @@ export const recordButtonSx = {
   "& .MuiButton-startIcon > svg": { fontSize: { xs: 24, md: 20 } },
 };
 
-/** "Share your summary with a provider": a bottom sheet with a QR code a healthcare provider can scan. */
+/** "Share summary with provider": a bottom sheet with a QR code a healthcare provider can scan. */
 export function ShareSummaryButton() {
   const [open, setOpen] = useState(false);
   return (
     <>
       <Button variant="contained" color="secondary" startIcon={<QrCode />} onClick={() => setOpen(true)} aria-haspopup="dialog" sx={recordButtonSx}>
-        {t("Share your summary with a provider")}
+        {t("Share summary with provider")}
       </Button>
       <ShareSummarySheet open={open} onClose={() => setOpen(false)} />
     </>
