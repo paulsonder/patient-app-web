@@ -1,7 +1,7 @@
 import { createContext, Fragment, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { dictionaries } from "./strings";
 
-export type Locale = "en" | "fr" | "es" | "pt" | "zh";
+export type Locale = "en" | "fr" | "es" | "pt" | "zh" | "hi" | "ru";
 
 /** Languages offered in the picker, each named in its own language. */
 export const languages: { code: Locale; name: string; tag: string }[] = [
@@ -10,6 +10,8 @@ export const languages: { code: Locale; name: string; tag: string }[] = [
   { code: "es", name: "Español", tag: "es" },
   { code: "pt", name: "Português", tag: "pt-BR" },
   { code: "zh", name: "中文（简体）", tag: "zh-CN" },
+  { code: "hi", name: "हिन्दी", tag: "hi-IN" },
+  { code: "ru", name: "Русский", tag: "ru-RU" },
 ];
 
 const KEY = "patient-app.locale";
@@ -40,10 +42,16 @@ export function t(key: string, vars?: Record<string, string | number>): string {
   return vars ? s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m)) : s;
 }
 
-/** Pick the singular or plural key for a count. French uses the singular for 0 and 1. */
+/**
+ * Pick the singular or plural key for a count, using the language's plural rules
+ * (French and Hindi use the singular for 0 and 1). Languages with more forms, like
+ * Russian, add them to their dictionary as "<plural key>|few" and so on.
+ */
 export function tn(n: number, one: string, many: string, vars?: Record<string, string | number>) {
-  const single = current === "fr" ? n < 2 : n === 1;
-  return t(single ? one : many, { n, ...vars });
+  const category = new Intl.PluralRules(localeTag()).select(n);
+  const extra = current === "en" ? undefined : dictionaries[current][`${many}|${category}`];
+  if (extra) return t(extra, { n, ...vars });
+  return t(category === "one" ? one : many, { n, ...vars });
 }
 
 const Ctx = createContext<{ locale: Locale; setLocale: (l: Locale) => void }>({ locale: current, setLocale: () => {} });
