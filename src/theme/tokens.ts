@@ -106,7 +106,7 @@ export const contrastPairs: [keyof ColourRoles, keyof ColourRoles][] = [
   ["onPrimaryContainer", "primaryContainer"], ["onSecondaryContainer", "secondaryContainer"], ["onTertiaryContainer", "tertiaryContainer"],
   ["onErrorContainer", "errorContainer"], ["onSuccessContainer", "successContainer"],
   ["primary", "surface"], ["primary", "surfaceContainerLow"], ["error", "surfaceContainerLow"],
-  ["onPrimary", "primary"], ["onSecondary", "secondary"], ["onPrimaryButton", "primaryButton"],
+  ["onPrimary", "primary"], ["primary", "secondaryContainer"], ["onSecondary", "secondary"], ["onPrimaryButton", "primaryButton"],
 ];
 
 // Material 3 type scale, set in Noto Sans (matches the Figma "Noto Sans/…" styles).

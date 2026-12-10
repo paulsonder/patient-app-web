@@ -8,9 +8,11 @@ import { usePatient } from "../session";
 import PatientSwitcher from "./PatientSwitcher";
 import { t } from "../i18n";
 
-export function StatusChip({ tone, label }: { tone: Tone; label: string }) {
+/** `emphasis`: filled Primary, for chips on a tonal (Secondary container) card, where the tonal chip colours disappear. */
+export function StatusChip({ tone, label }: { tone: Tone | "emphasis"; label: string }) {
   const r = useTheme().roles;
-  const map: Record<Tone, [string, string]> = {
+  const map: Record<Tone | "emphasis", [string, string]> = {
+    emphasis: [r.primary, r.onPrimary],
     error: [r.errorContainer, r.onErrorContainer],
     warning: [r.tertiaryContainer, r.onTertiaryContainer],
     success: [r.successContainer, r.onSuccessContainer],
