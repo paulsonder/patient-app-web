@@ -5,7 +5,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useTheme } from "@mui/material/styles";
 import { useResources, useSource } from "../session";
 import { byDateDesc, isImaging, sameDrug, toAllergy, toCondition, toDocument, toImaging, toImmunization, toMedicationStatement, toPrescription } from "../fhir/mappers";
-import { Card, ListCard, LoadingRows, Note, Page, QueryState, Row, SectionTitle, StatusChip } from "../components/ui";
+import { bidi, Card, ListCard, LoadingRows, Note, Page, QueryState, Row, SectionTitle, StatusChip } from "../components/ui";
 import { DownloadRecord } from "./MyHealth";
 import { t } from "../i18n";
 
@@ -87,7 +87,7 @@ function Detail({ label, value }: { label: string; value: string }) {
   return (
     <Stack direction="row" spacing={2} sx={{ py: 0.75 }}>
       <Typography variant="body2" color="text.secondary" sx={{ width: 120, flexShrink: 0 }}>{label}</Typography>
-      <Typography variant="body2">{value}</Typography>
+      <Typography variant="body2" {...bidi(value)}>{value}</Typography>
     </Stack>
   );
 }
@@ -113,7 +113,7 @@ export function MedicationDetail() {
       {m.how && (
         <Card sx={{ bgcolor: r.primaryContainer, color: r.onPrimaryContainer }}>
           <Typography variant="subtitle2">{t("How to take it")}</Typography>
-          <Typography variant="h3" component="p" sx={{ my: 0.5, fontWeight: 400 }}>{m.how}</Typography>
+          <Typography variant="h3" component="p" sx={{ my: 0.5, fontWeight: 400 }} {...bidi(m.how)}>{m.how}</Typography>
           {(m.route || m.note) && <Typography variant="body2">{[m.route, m.note].filter(Boolean).join(". ")}</Typography>}
         </Card>
       )}

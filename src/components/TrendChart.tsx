@@ -23,7 +23,7 @@ export default function TrendChart({ points, low, high, unit, height = 200 }: { 
   const bandBottom = low !== undefined ? y(low) : H - padB;
   const last = points.length - 1;
   return (
-    <Box component="figure" sx={{ m: 0 }}>
+    <Box component="figure" dir="ltr" sx={{ m: 0 }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={`${t("Trend")}: ${points.map((p) => `${p.label} ${p.value} ${unit}`).join(", ")}`}>
         {(low !== undefined || high !== undefined) && (
           <rect x={padL} y={bandTop} width={W - padL - padR} height={Math.max(0, bandBottom - bandTop)} fill={r.secondaryContainer} opacity={0.6} />

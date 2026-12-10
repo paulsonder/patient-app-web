@@ -8,3 +8,14 @@
     background: #fff !important;
   }
 }
+
+/* Right-to-left languages: mirror icons that point along the reading direction. */
+[dir="rtl"] .flip-rtl {
+  transform: scaleX(-1);
+}
+
+/* Left-to-right record data inside a right-to-left page keeps its own order but
+   lines up with the right-hand edge, like the text around it. */
+[dir="rtl"] .ltr-data {
+  text-align: right;
+}

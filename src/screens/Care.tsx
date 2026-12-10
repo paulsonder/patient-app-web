@@ -5,7 +5,7 @@ import { Referral as Send } from "../components/icons";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { usePatient, useResources, useSource, useSupports } from "../session";
 import { patientName, toAppointment, toPrescription, toReferral, type AppointmentVM, type ReferralVM } from "../fhir/mappers";
-import { Card, ListCard, Note, NotAvailable, Page, QueryState, Row, SectionTitle, StatusChip } from "../components/ui";
+import { bidi, Card, ListCard, Note, NotAvailable, Page, QueryState, Row, SectionTitle, StatusChip } from "../components/ui";
 import { t } from "../i18n";
 import { ShareSummaryButton } from "../components/ShareSummary";
 
@@ -13,7 +13,7 @@ function Line({ icon, children }: { icon: React.ReactNode; children: React.React
   return (
     <Stack direction="row" spacing={1.5} alignItems="center" sx={{ color: "text.secondary", "& svg": { fontSize: 20 } }}>
       {icon}
-      <Typography variant="body2">{children}</Typography>
+      <Typography variant="body2" {...bidi(children)}>{children}</Typography>
     </Stack>
   );
 }

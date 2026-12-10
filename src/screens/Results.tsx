@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useResources, useSource } from "../session";
 import { byDateDesc, formatDate, isLab, toResult, type ResultVM } from "../fhir/mappers";
-import { Card, ListCard, LoadingRows, Note, Page, QueryState, Row, SectionTitle, StatusChip } from "../components/ui";
+import { bidi, Card, ListCard, LoadingRows, Note, Page, QueryState, Row, SectionTitle, StatusChip } from "../components/ui";
 import TrendChart from "../components/TrendChart";
 import { t } from "../i18n";
 
@@ -49,8 +49,12 @@ export function Results() {
   );
 }
 
+/** Low-to-high runs left to right in every language, like the trend chart and the numbers themselves. */
 function RangeBar({ value, low, high }: { value: number; low?: number; high?: number }) {
-  const r = useTheme().roles;
+  const theme = useTheme();
+  const r = theme.roles;
+  // The right-to-left style cache mirrors left/right, so name the opposite side there to keep the bar unmirrored.
+  const [start, startMargin] = theme.direction === "rtl" ? (["right", "mr"] as const) : (["left", "ml"] as const);
   const lo = Math.min(value, low ?? value) * 0.75;
   const hi = Math.max(value, high ?? value) * 1.25;
   const pct = (v: number) => `${((v - lo) / (hi - lo)) * 100}%`;
@@ -58,9 +62,9 @@ function RangeBar({ value, low, high }: { value: number; low?: number; high?: nu
     <Box sx={{ position: "relative", height: 20 }} aria-hidden>
       <Box sx={{ position: "absolute", top: 6, left: 0, right: 0, height: 8, borderRadius: 4, bgcolor: r.surfaceContainerHighest }} />
       {(low !== undefined || high !== undefined) && (
-        <Box sx={{ position: "absolute", top: 6, height: 8, borderRadius: 4, bgcolor: r.secondary, opacity: 0.45, left: pct(low ?? lo), width: `calc(${pct(high ?? hi)} - ${pct(low ?? lo)})` }} />
+        <Box sx={{ position: "absolute", top: 6, height: 8, borderRadius: 4, bgcolor: r.secondary, opacity: 0.45, [start]: pct(low ?? lo), width: `calc(${pct(high ?? hi)} - ${pct(low ?? lo)})` }} />
       )}
-      <Box sx={{ position: "absolute", top: 2, width: 16, height: 16, ml: "-8px", borderRadius: "50%", bgcolor: r.error, border: `2px solid ${r.surface}`, left: pct(value) }} />
+      <Box sx={{ position: "absolute", top: 2, width: 16, height: 16, [startMargin]: "-8px", borderRadius: "50%", bgcolor: r.error, border: `2px solid ${r.surface}`, [start]: pct(value) }} />
     </Box>
   );
 }
@@ -82,7 +86,7 @@ export function ResultDetail() {
     <Page title={latest.name} back>
       <Stack spacing={1}>
         <Stack direction="row" spacing={1.5} alignItems="center">
-          <Typography sx={{ fontSize: 36, lineHeight: "44px" }}>{latest.display}</Typography>
+          <Typography sx={{ fontSize: 36, lineHeight: "44px" }} {...bidi(latest.display)}>{latest.display}</Typography>
           {latest.flag && <StatusChip tone={latest.tone} label={latest.tone === "error" ? (latest.flagCode === "L" ? t("Below range") : t("Above range")) : latest.flag} />}
         </Stack>
         <Typography variant="body2" color="text.secondary">{latest.date}{latest.lab ? ` · ${latest.lab}` : ""}</Typography>
@@ -96,7 +100,7 @@ export function ResultDetail() {
         </Card>
       )}
       <Card title={t("History")} flush>
-        {history.map((h) => <Row key={h.id} title={h.date} trailing={<Stack direction="row" spacing={1} alignItems="center"><Typography variant="h5" component="span">{h.display}</Typography>{h.flag && <StatusChip tone={h.tone} label={h.flag} />}</Stack>} />)}
+        {history.map((h) => <Row key={h.id} title={h.date} trailing={<Stack direction="row" spacing={1} alignItems="center"><Typography variant="h5" component="span" {...bidi(h.display)}>{h.display}</Typography>{h.flag && <StatusChip tone={h.tone} label={h.flag} />}</Stack>} />)}
       </Card>
       <Note>{t("Results come from {provider}. They may appear here before your care team has discussed them with you.", { provider: source.provider.name })}</Note>
     </Page>
