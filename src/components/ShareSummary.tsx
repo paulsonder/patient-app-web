@@ -78,9 +78,10 @@ function ShareSummarySheet({ open, onClose }: { open: boolean; onClose: () => vo
         <Typography>{t("Show this code to your healthcare provider. When they scan it, they’ll see your International Patient Summary in their browser: allergies, conditions, medicines, immunizations and recent results.")}</Typography>
         {code?.trimmed && <Note>{t("Some older results were left out so the code stays easy to scan.")}</Note>}
         <Note>{t("The summary is held in the code itself, so nothing is uploaded or stored online. Anyone who scans it can read it, so only show it to people you trust.")}</Note>
-        <Stack direction="row" spacing={1} justifyContent="flex-end">
-          {code && <Button startIcon={<OpenInNew />} href={code.url} target="_blank" rel="noopener">{t("Open summary page")}</Button>}
-          <Button variant="contained" color="secondary" startIcon={<Close />} onClick={onClose}>{t("Close")}</Button>
+        {/* Phone: Close first, large and full width, with the link below. Wider: side by side, Close on the right. */}
+        <Stack direction={{ xs: "column", md: "row-reverse" }} spacing={1} alignItems={{ xs: "stretch", md: "center" }} justifyContent="flex-start">
+          <Button variant="contained" color="secondary" startIcon={<Close />} onClick={onClose} sx={recordButtonSx}>{t("Close")}</Button>
+          {code && <Button startIcon={<OpenInNew />} href={code.url} target="_blank" rel="noopener" sx={{ minHeight: 48 }}>{t("Open summary page")}</Button>}
         </Stack>
       </Stack>
     </Drawer>
