@@ -124,6 +124,7 @@ td:first-child{width:160px}td:nth-child(2){width:200px;color:var(--on-surface-va
 .s-error{background:var(--error-container);color:var(--on-error-container)}
 .s-success{background:var(--success-container);color:var(--on-success-container)}
 .s-info{background:var(--primary-container);color:var(--on-primary-container)}
+.s-emphasis{background:var(--primary);color:var(--on-primary)}
 .s-warning{background:var(--tertiary-container);color:var(--on-tertiary-container)}
 .s-neutral{background:var(--surface-container-high);color:var(--on-surface-variant)}
 .filter{display:inline-flex;align-items:center;height:32px;padding:0 16px;border-radius:8px;font-size:14px;font-weight:500;letter-spacing:.1px;border:1px solid var(--outline);color:var(--on-surface);background:transparent}
@@ -221,7 +222,7 @@ footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
     </div>
     <div>
       <h3>Next appointment</h3>
-      <div class="appt"><div class="h"><span>Next appointment</span><span class="status s-info">In 3 days</span></div>
+      <div class="appt"><div class="h"><span>Next appointment</span><span class="status s-emphasis">In 3 days</span></div>
       <div class="when">Sat, Dec 12 · 10:00–10:30</div>
       <div class="info"><span>${svg("Person")}Dr. John Cooper Clarke · General medicine</span><span>${svg("Place")}Acme District Hospital</span></div>
       <div class="flex" style="margin-top:12px"><a class="btn" style="color:var(--on-secondary-container)">${svg("Place")}Directions</a><a class="btn" style="color:var(--on-secondary-container)">${svg("CalendarMonth")}Add to calendar</a></div></div>
@@ -247,7 +248,7 @@ footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
     <div>
       <h3>Chips</h3>
       <div class="flex"><span class="status s-error">High risk</span><span class="status s-success">Normal</span><span class="status s-info">Active</span><span class="status s-warning">Unconfirmed</span><span class="status s-neutral">Completed</span></div>
-      <p class="spec">Status chips: small, not interactive.</p>
+      <p class="spec">Status chips: small, not interactive. On a tonal card (the Next appointment card) a chip uses filled Primary instead, so it stays visible.</p>
       <div class="flex" style="margin-top:16px"><span class="filter on">All</span><span class="filter">Out of range</span></div>
       <p class="spec">Filter chips: 32px, the only large chips.</p>
     </div>

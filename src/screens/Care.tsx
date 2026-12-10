@@ -42,7 +42,7 @@ function NextAppointment({ next, loading }: { next?: AppointmentVM; loading: boo
     <Card tone="accent" sx={{ p: 2.5 }}>
       <Stack direction="row" alignItems="center" sx={{ mb: 1.5 }}>
         <Typography variant="h4" component="h2" sx={{ flex: 1 }}>{t("Next appointment")}</Typography>
-        <StatusChip tone="info" label={next.relative} />
+        <StatusChip tone="emphasis" label={next.relative} />
       </Stack>
       <Typography variant={wide ? "h2" : "h3"} component="p" sx={{ mb: 1.5, fontWeight: 400 }}>{next.when}</Typography>
       <Stack direction={wide ? "row" : "column"} useFlexGap flexWrap="wrap" columnGap={4} rowGap={0.75} sx={{ "& > *": { flexShrink: 0 } }}>
