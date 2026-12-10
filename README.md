@@ -145,6 +145,11 @@ the type scale, shape and spacing, components and icons. It is generated from
 `src/theme/tokens.ts` and `src/theme/symbols.ts` by `npm run design-system`, which also runs on every
 build, so it can't drift from the app. Don't edit the HTML by hand.
 
+**Themes:** light (the default) and dark, defined as two sets of the same colour roles in
+`src/theme/tokens.ts`. People choose Light, Dark or "Use device setting" in **Settings → Theme**.
+Every text/background pairing must meet WCAG AA (4.5:1) in both themes; the test suite checks this
+(`src/theme/contrast.test.ts`), and `npm run contrast` prints the ratios.
+
 ## Languages
 
 The interface is available in English, French, Spanish, Portuguese (Brazil), Simplified Chinese, Hindi and Russian. People pick a language in **Settings → Language** or on the sign-in page; the app starts in the browser’s language when it is one of these, and remembers the choice on the device.

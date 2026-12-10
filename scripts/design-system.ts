@@ -3,25 +3,31 @@
  * can't drift from the code. Run: npm run design-system (also runs on build).
  */
 import { writeFileSync } from "node:fs";
-import { colours, typeScale, type ColourRoles } from "../src/theme/tokens";
+import { contrastPairs, themes, typeScale, type ColourRoles } from "../src/theme/tokens";
+import { contrast } from "../src/theme/contrast";
+
+const colours = themes.light;
 import { symbols, type SymbolName } from "../src/theme/symbols";
 
 const kebab = (s: string) => s.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase());
 const label = (s: string) => s.replace(/([A-Z])/g, " $1").replace(/^./, (m) => m.toUpperCase());
 
-const cssVars = () => Object.entries(colours).map(([k, v]) => `--${kebab(k)}:${v};`).join("");
+const cssVars = (roles: ColourRoles) => Object.entries(roles).map(([k, v]) => `--${kebab(k)}:${v};`).join("");
 
 const svg = (name: SymbolName, size = 24) => `<svg viewBox="0 -960 960 960" width="${size}" height="${size}" aria-hidden="true"><path d="${symbols[name].d}" fill="currentColor"/></svg>`;
 
 const roleGroups: [string, (keyof ColourRoles)[]][] = [
-  ["Primary", ["primary", "onPrimary", "primaryContainer", "onPrimaryContainer", "primaryButton"]],
-  ["Secondary & tertiary", ["secondary", "secondaryContainer", "onSecondaryContainer", "tertiaryContainer", "onTertiaryContainer"]],
+  ["Primary", ["primary", "onPrimary", "primaryContainer", "onPrimaryContainer", "primaryButton", "onPrimaryButton"]],
+  ["Secondary & tertiary", ["secondary", "onSecondary", "secondaryContainer", "onSecondaryContainer", "tertiaryContainer", "onTertiaryContainer"]],
   ["Status", ["error", "errorContainer", "onErrorContainer", "successContainer", "onSuccessContainer"]],
   ["Surfaces", ["surface", "surfaceContainer", "surfaceContainerLow", "surfaceContainerHigh", "surfaceContainerHighest"]],
   ["Text & lines", ["onSurface", "onSurfaceVariant", "outline", "outlineVariant"]],
 ];
 const inkFor = (k: keyof ColourRoles): keyof ColourRoles => {
-  if (k.startsWith("on")) return k === "onPrimary" ? "primary" : "surface";
+  if (k === "onPrimary") return "primary";
+  if (k === "onSecondary") return "secondary";
+  if (k === "onPrimaryButton") return "primaryButton";
+  if (k.startsWith("on")) return "surface";
   const on = ("on" + k[0].toUpperCase() + k.slice(1)) as keyof ColourRoles;
   if (on in colours) return on;
   if (k.startsWith("surface") || k.startsWith("outline")) return "onSurface";
@@ -50,9 +56,12 @@ const swatches = roleGroups.map(([g, keys]) => `
   <div class="swatches">${keys.map((k) => `
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--${kebab(k)});color:var(--${kebab(inkFor(k))})">Aa</div>
-      <figcaption><b>${label(k)}</b><code>--${kebab(k)}</code><span class="hex">${colours[k]}</span>${usage[k] ? `<small>${usage[k]}</small>` : ""}</figcaption>
+      <figcaption><b>${label(k)}</b><code>--${kebab(k)}</code><span class="hex">Light ${themes.light[k]} · Dark ${themes.dark[k]}</span>${usage[k] ? `<small>${usage[k]}</small>` : ""}</figcaption>
     </figure>`).join("")}
   </div>`).join("");
+
+const grade = (r: number) => `<span class="status ${r >= 7 ? "aaa" : "s-info"}">${r.toFixed(1)}:1 ${r >= 7 ? "AAA" : "AA"}</span>`;
+const contrastRows = contrastPairs.map(([fg, bg]) => `<tr><td>${label(fg)} on ${label(bg)}</td><td>${grade(contrast(themes.light[fg], themes.light[bg]))}</td><td>${grade(contrast(themes.dark[fg], themes.dark[bg]))}</td></tr>`).join("");
 
 const typeRows = Object.entries(typeScale).map(([k, t]) => `
   <tr><td><code>${k}</code></td><td>${t.fontSize} / ${t.lineHeight} · ${t.fontWeight === 500 ? "Medium" : "Regular"}</td>
@@ -72,7 +81,8 @@ const html = `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{${cssVars()}}
+:root{${cssVars(themes.light)};color-scheme:light}
+[data-theme="dark"]{${cssVars(themes.dark)};color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Noto Sans",system-ui,sans-serif;background:var(--surface);color:var(--on-surface);font-size:14px;line-height:20px}
 a{color:var(--primary)}
@@ -117,11 +127,11 @@ td:first-child{width:160px}td:nth-child(2){width:200px;color:var(--on-surface-va
 .s-warning{background:var(--tertiary-container);color:var(--on-tertiary-container)}
 .s-neutral{background:var(--surface-container-high);color:var(--on-surface-variant)}
 .filter{display:inline-flex;align-items:center;height:32px;padding:0 16px;border-radius:8px;font-size:14px;font-weight:500;letter-spacing:.1px;border:1px solid var(--outline);color:var(--on-surface);background:transparent}
-.filter.on{background:var(--secondary);border-color:var(--secondary);color:var(--on-primary)}
+.filter.on{background:var(--secondary);border-color:var(--secondary);color:var(--on-secondary)}
 .flex{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;font:inherit;font-weight:500;border:0;cursor:pointer;text-decoration:none}
 .btn svg{width:20px;height:20px}
-.btn-primary{background:var(--primary-button);color:var(--on-primary)}
+.btn-primary{background:var(--primary-button);color:var(--on-primary-button)}
 .btn-tonal{background:var(--secondary-container);color:var(--on-secondary-container)}
 .btn-text{background:transparent;color:var(--primary)}
 .appt{background:var(--secondary-container);color:var(--on-secondary-container);border-radius:16px;padding:20px}
@@ -144,13 +154,16 @@ td:first-child{width:160px}td:nth-child(2){width:200px;color:var(--on-surface-va
 .tokens td:first-child{width:200px;font-weight:500}.tokens td:nth-child(2){width:auto;font-size:14px;color:var(--on-surface)}
 ul.rules{max-width:760px;padding-left:20px;margin:0}ul.rules li{margin-bottom:6px}
 @media (max-width:760px){.top nav{display:none}.wrap{padding:0 16px}td:nth-child(2){width:auto}}
+.toggle{display:inline-flex;border:1px solid var(--outline);border-radius:999px;overflow:hidden}.toggle button{font:inherit;font-weight:500;border:0;background:transparent;color:var(--on-surface);padding:0 16px;min-height:40px;cursor:pointer}.toggle button[aria-pressed="true"]{background:var(--secondary-container);color:var(--on-secondary-container)}
+.aaa{color:var(--on-success-container);background:var(--success-container)}
 footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <h1>Design system</h1>
-  <nav><a href="#colour">Colour</a><a href="#type">Type</a><a href="#shape">Shape</a><a href="#components">Components</a><a href="#icons">Icons</a></nav>
+  <nav><a href="#colour">Colour</a><a href="#contrast">Contrast</a><a href="#type">Type</a><a href="#shape">Shape</a><a href="#components">Components</a><a href="#icons">Icons</a></nav>
+  <div class="toggle" role="group" aria-label="Theme"><button type="button" data-set="light" aria-pressed="true">Light</button><button type="button" data-set="dark" aria-pressed="false">Dark</button></div>
 </div></header>
 <main class="wrap">
 <section>
@@ -161,8 +174,17 @@ footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
 
 <section id="colour">
   <h2>Colour</h2>
-  <p class="lead">The theme’s colours, as Material 3 colour roles. Components only use roles, never raw hex. Each role is paired with its “on” colour for text and icons on top of it.</p>
+  <p class="lead">Two themes, light and dark, built from the same Material 3 colour roles. Components only use roles, never raw hex, so every screen works in both. Each role is paired with its “on” colour for text and icons on top of it. Light is the default; people can pick dark or follow their device in Settings. Use the toggle at the top to see this page in either theme.</p>
   ${swatches}
+</section>
+
+<section id="contrast">
+  <h2>Contrast</h2>
+  <p class="lead">Every pairing of text and background used in the app meets WCAG 2.2 AA (4.5:1) in both themes; most reach AAA (7:1). Outlines and the main button stand out from the page by at least 3:1. These ratios are checked by the test suite, so a colour change that breaks one fails the build.</p>
+  <table class="tokens">
+    <tr><td>Text on background</td><td><b>Light</b></td><td><b>Dark</b></td></tr>
+    ${contrastRows}
+  </table>
 </section>
 
 <section id="type">
@@ -267,6 +289,14 @@ footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
 </section>
 <footer>Generated by <code>npm run design-system</code> from the app’s tokens. Don’t edit this file by hand.</footer>
 </main>
+<script>
+  document.querySelectorAll("[data-set]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.documentElement.dataset.theme = b.dataset.set;
+      document.querySelectorAll("[data-set]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    });
+  });
+</script>
 </body>
 </html>
 `;
