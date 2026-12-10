@@ -1,0 +1,78 @@
+import { useEffect, useState } from "react";
+import QRCode from "qrcode";
+import { Alert, Box, Button, Drawer, Skeleton, Stack, Typography } from "@mui/material";
+import { useTheme } from "@mui/material/styles";
+import { OpenInNew, QrCode } from "./icons";
+import { Note } from "./ui";
+import { useSource } from "../session";
+import { buildSummary, encodeSummary, summaryUrl } from "../ips/summary";
+import { t } from "../i18n";
+
+// Links much longer than this make a QR code too dense to scan reliably from a screen.
+const MAX_URL = 1800;
+
+async function makeCode(source: ReturnType<typeof useSource>) {
+  // Drop older results first if the summary is too big for a readable code.
+  for (const maxResults of [8, 4, 0]) {
+    const url = summaryUrl(await encodeSummary(await buildSummary(source, maxResults)));
+    if (url.length <= MAX_URL || maxResults === 0) {
+      const svg = await QRCode.toString(url, { type: "svg", errorCorrectionLevel: "L", margin: 4, color: { dark: "#000000", light: "#ffffff" } });
+      return { url, svg, trimmed: maxResults < 8 };
+    }
+  }
+  throw new Error("unreachable");
+}
+
+/** "Share patient summary": a bottom sheet with a QR code a healthcare provider can scan. */
+export function ShareSummaryButton() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="contained" color="secondary" startIcon={<QrCode />} onClick={() => setOpen(true)} aria-haspopup="dialog">
+        {t("Share patient summary")}
+      </Button>
+      <ShareSummarySheet open={open} onClose={() => setOpen(false)} />
+    </>
+  );
+}
+
+function ShareSummarySheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const r = useTheme().roles;
+  const source = useSource();
+  const [code, setCode] = useState<{ url: string; svg: string; trimmed: boolean } | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    let live = true;
+    setCode(null);
+    setFailed(false);
+    makeCode(source).then((c) => live && setCode(c), () => live && setFailed(true));
+    return () => { live = false; };
+  }, [open, source]);
+
+  return (
+    <Drawer anchor="bottom" open={open} onClose={onClose}
+      PaperProps={{ role: "dialog", "aria-labelledby": "share-title", sx: { borderTopLeftRadius: 28, borderTopRightRadius: 28, bgcolor: r.surfaceContainerLow, maxWidth: 560, mx: "auto" } }}>
+      <Stack alignItems="center" sx={{ pt: 1.5, pb: 1 }} aria-hidden>
+        <Box sx={{ width: 32, height: 4, borderRadius: 2, bgcolor: r.onSurfaceVariant, opacity: 0.4 }} />
+      </Stack>
+      <Stack spacing={2} sx={{ px: 3, pb: 3 }}>
+        <Typography id="share-title" variant="h3" component="h2">{t("Share your patient summary")}</Typography>
+        {/* Always dark on white, with a quiet zone, so scanners can read it in either theme. */}
+        <Box sx={{ alignSelf: "center", width: "min(320px, 80vw)", aspectRatio: "1", bgcolor: "#ffffff", borderRadius: 4, "& svg": { display: "block", width: "100%", height: "100%" } }}
+          role="img" aria-label={t("QR code for your patient summary")}>
+          {code ? <Box dangerouslySetInnerHTML={{ __html: code.svg }} sx={{ width: "100%", height: "100%" }} /> : !failed && <Skeleton variant="rectangular" width="100%" height="100%" aria-label={t("Preparing your summary…")} />}
+        </Box>
+        {failed && <Alert severity="error">{t("We couldn’t create the code. Try again.")}</Alert>}
+        <Typography>{t("Show this code to your healthcare provider. When they scan it, they’ll see your International Patient Summary in their browser: allergies, conditions, medicines, immunizations and recent results.")}</Typography>
+        {code?.trimmed && <Note>{t("Some older results were left out so the code stays easy to scan.")}</Note>}
+        <Note>{t("The summary is held in the code itself, so nothing is uploaded or stored online. Anyone who scans it can read it, so only show it to people you trust.")}</Note>
+        <Stack direction="row" spacing={1} justifyContent="flex-end">
+          {code && <Button startIcon={<OpenInNew />} href={code.url} target="_blank" rel="noopener">{t("Open summary page")}</Button>}
+          <Button variant="contained" color="secondary" onClick={onClose}>{t("Done")}</Button>
+        </Stack>
+      </Stack>
+    </Drawer>
+  );
+}

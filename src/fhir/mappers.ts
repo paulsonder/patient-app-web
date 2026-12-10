@@ -86,7 +86,7 @@ export interface MedicationVM { id: string; name: string; how: string; active: b
 export interface MedicationDetailVM extends MedicationVM {
   status: string; reason: string; started: string; stopped: string; stopReason: string; recordedBy: string; note: string; route: string; asNeeded: boolean;
 }
-const MED_STATUS: Record<string, string> = { active: "Taking now", intended: "Planned", completed: "Finished", stopped: "Stopped", "on-hold": "Paused", "not-taken": "Not taken", unknown: "Status unknown", "entered-in-error": "Recorded in error" };
+export const MED_STATUS: Record<string, string> = { active: "Taking now", intended: "Planned", completed: "Finished", stopped: "Stopped", "on-hold": "Paused", "not-taken": "Not taken", unknown: "Status unknown", "entered-in-error": "Recorded in error" };
 export function toMedicationStatement(m: fhir4.MedicationStatement): MedicationDetailVM {
   const d = m.dosage?.[0];
   const start = m.effectivePeriod?.start ?? m.effectiveDateTime;

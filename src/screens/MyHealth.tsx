@@ -1,4 +1,4 @@
-import { Box, Button, Grid2 as Grid, List, Stack, Typography } from "@mui/material";
+import { Button, Grid2 as Grid, List, Stack, Typography } from "@mui/material";
 import { Assignment, Description, Download, Image, Medication, Science, Vaccines, Warning } from "../components/icons";
 import { useNavigate } from "react-router-dom";
 import { useResources, useSource, usePatient } from "../session";
@@ -6,6 +6,7 @@ import { byDateDesc, isImaging, isLab, patientName, toAllergy, toCondition, toDo
 import type { ReactNode } from "react";
 import { Card, Note, Page, Row, SectionTitle, StatusChip } from "../components/ui";
 import { t, tn } from "../i18n";
+import { ShareSummaryButton } from "../components/ShareSummary";
 
 /** "Take your record with you" — sits at the bottom of a page. */
 export function DownloadRecord({ note }: { note?: ReactNode }) {
@@ -13,9 +14,10 @@ export function DownloadRecord({ note }: { note?: ReactNode }) {
     <Stack spacing={2} className="no-print" sx={{ pt: 1 }}>
       <SectionTitle>{t("Take your record with you")}</SectionTitle>
       {note && <Note>{note}</Note>}
-      <Box>
+      <Stack spacing={1.5} alignItems="flex-start">
         <Button variant="contained" color="secondary" startIcon={<Download />} onClick={exportSummary}>{t("Download summary (PDF)")}</Button>
-      </Box>
+        <ShareSummaryButton />
+      </Stack>
     </Stack>
   );
 }

@@ -150,6 +150,12 @@ build, so it can't drift from the app. Don't edit the HTML by hand.
 Every text/background pairing must meet WCAG AA (4.5:1) in both themes; the test suite checks this
 (`src/theme/contrast.test.ts`), and `npm run contrast` prints the ratios.
 
+## Sharing a patient summary
+
+Under **Take your record with you**, *Share patient summary* opens a sheet with a QR code. A healthcare provider scans it and sees the patient's summary in their browser at `/ips`, laid out by the HL7 International Patient Summary (IPS) sections: allergies and intolerances, problem list, medication summary, immunizations and recent results. They can print it or download it as a FHIR IPS document Bundle (`Composition` type LOINC 60591-5).
+
+The summary travels inside the link, after the `#` (compressed JSON, see `src/ips/summary.ts`). Browsers never send that part to a server, so nothing is uploaded or stored, and the `/ips` page needs no sign-in. The trade-offs: anyone who scans the code can read it, it can't be revoked or expire, and it has to stay small enough to scan (older results are dropped if needed). A production deployment would more likely use [SMART Health Links](https://docs.smarthealthit.org/smart-health-links/), with an encrypted payload hosted by the provider.
+
 ## Languages
 
 The interface is available in English, French, Spanish, Portuguese (Brazil), Simplified Chinese, Hindi and Russian. People pick a language in **Settings → Language** or on the sign-in page; the app starts in the browser’s language when it is one of these, and remembers the choice on the device.

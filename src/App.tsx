@@ -12,6 +12,7 @@ import Care from "./screens/Care";
 import Inbox from "./screens/Inbox";
 import Settings from "./screens/Settings";
 import { t } from "./i18n";
+import SharedSummary from "./screens/SharedSummary";
 
 function Busy({ label }: { label: string }) {
   return (
@@ -47,10 +48,12 @@ function Callback() {
 
 export default function App() {
   const { source, booting } = useSession();
-  if (booting) return <Busy label={t("Loading…")} />;
+  if (booting && !window.location.pathname.startsWith("/ips")) return <Busy label={t("Loading…")} />;
   return (
     <Routes>
       <Route path="/callback" element={<Callback />} />
+      {/* Opened by a healthcare provider from a patient's QR code; needs no sign-in. */}
+      <Route path="/ips" element={<SharedSummary />} />
       <Route path="/" element={source ? <Navigate to="/care" replace /> : <SignIn />} />
       <Route element={source ? <AppShell /> : <Navigate to="/" replace />}>
         <Route path="/home" element={<Navigate to="/care" replace />} />
