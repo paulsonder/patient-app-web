@@ -147,11 +147,11 @@ build, so it can't drift from the app. Don't edit the HTML by hand.
 
 ## Languages
 
-The interface is available in English, French, Spanish, Portuguese (Brazil) and Simplified Chinese. People pick a language in **Settings → Language** or on the sign-in page; the app starts in the browser’s language when it is one of these, and remembers the choice on the device.
+The interface is available in English, French, Spanish, Portuguese (Brazil), Simplified Chinese, Hindi and Russian. People pick a language in **Settings → Language** or on the sign-in page; the app starts in the browser’s language when it is one of these, and remembers the choice on the device.
 
 Only the interface is translated. Everything from the health record (names, conditions, medicines, instructions, places) is shown exactly as the provider recorded it. Dates are formatted for the chosen language.
 
-Strings live in `src/i18n/strings.ts`, keyed by the English text. Use `t("English text", { placeholder })` in components and mappers; a key missing from a language falls back to English.
+Strings live in `src/i18n/strings.ts`, keyed by the English text. Use `t("English text", { placeholder })` in components and mappers; a key missing from a language falls back to English. For counts, use `tn(n, "{n} result", "{n} results")`; languages with extra plural forms add them as `"{n} results|few"` (see Russian).
 
 ## Privacy and safety
 
