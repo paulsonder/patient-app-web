@@ -23,12 +23,21 @@ async function makeCode(source: ReturnType<typeof useSource>) {
   throw new Error("unreachable");
 }
 
+/** "Take your record with you" buttons: large and full width on phones (M3 large button, 56px), normal from tablet up. */
+export const recordButtonSx = {
+  width: { xs: "100%", md: "auto" },
+  minHeight: { xs: 56, md: 40 },
+  fontSize: { xs: 16, md: 14 },
+  px: { xs: 3, md: 2 },
+  "& .MuiButton-startIcon > svg": { fontSize: { xs: 24, md: 20 } },
+};
+
 /** "Share patient summary": a bottom sheet with a QR code a healthcare provider can scan. */
 export function ShareSummaryButton() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant="contained" color="secondary" startIcon={<QrCode />} onClick={() => setOpen(true)} aria-haspopup="dialog">
+      <Button variant="contained" color="secondary" startIcon={<QrCode />} onClick={() => setOpen(true)} aria-haspopup="dialog" sx={recordButtonSx}>
         {t("Share patient summary")}
       </Button>
       <ShareSummarySheet open={open} onClose={() => setOpen(false)} />

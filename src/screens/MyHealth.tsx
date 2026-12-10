@@ -6,7 +6,7 @@ import { byDateDesc, isImaging, isLab, patientName, toAllergy, toCondition, toDo
 import type { ReactNode } from "react";
 import { Card, Note, Page, Row, SectionTitle, StatusChip } from "../components/ui";
 import { t, tn } from "../i18n";
-import { ShareSummaryButton } from "../components/ShareSummary";
+import { recordButtonSx, ShareSummaryButton } from "../components/ShareSummary";
 
 /** "Take your record with you" — sits at the bottom of a page. */
 export function DownloadRecord({ note }: { note?: ReactNode }) {
@@ -14,8 +14,8 @@ export function DownloadRecord({ note }: { note?: ReactNode }) {
     <Stack spacing={2} className="no-print" sx={{ pt: 1 }}>
       <SectionTitle>{t("Take your record with you")}</SectionTitle>
       {note && <Note>{note}</Note>}
-      <Stack spacing={1.5} alignItems="flex-start">
-        <Button variant="contained" color="secondary" startIcon={<Download />} onClick={exportSummary}>{t("Download summary (PDF)")}</Button>
+      <Stack spacing={1.5} alignItems={{ xs: "stretch", md: "flex-start" }}>
+        <Button variant="contained" color="secondary" startIcon={<Download />} onClick={exportSummary} sx={recordButtonSx}>{t("Download summary (PDF)")}</Button>
         <ShareSummaryButton />
       </Stack>
     </Stack>
