@@ -8,15 +8,15 @@ import { Card, Note, Page, Row, SectionTitle, StatusChip } from "../components/u
 import { t, tn } from "../i18n";
 import { recordButtonSx, ShareSummaryButton } from "../components/ShareSummary";
 
-/** "Take your record with you" — sits at the bottom of a page. */
+/** "Share or download your summary" — sits at the bottom of a page. */
 export function DownloadRecord({ note }: { note?: ReactNode }) {
   return (
     <Stack spacing={2} className="no-print" sx={{ pt: 1 }}>
-      <SectionTitle>{t("Take your record with you")}</SectionTitle>
+      <SectionTitle>{t("Share or download your summary")}</SectionTitle>
       {note && <Note>{note}</Note>}
       <Stack spacing={1.5} alignItems={{ xs: "stretch", md: "flex-start" }}>
-        <Button variant="contained" color="secondary" startIcon={<Download />} onClick={exportSummary} sx={recordButtonSx}>{t("Download summary (PDF)")}</Button>
         <ShareSummaryButton />
+        <Button variant="contained" color="secondary" startIcon={<Download />} onClick={exportSummary} sx={recordButtonSx}>{t("Download summary (PDF)")}</Button>
       </Stack>
     </Stack>
   );

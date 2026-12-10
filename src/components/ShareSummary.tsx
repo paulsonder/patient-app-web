@@ -23,7 +23,7 @@ async function makeCode(source: ReturnType<typeof useSource>) {
   throw new Error("unreachable");
 }
 
-/** "Take your record with you" buttons: large and full width on phones (M3 large button, 56px), normal from tablet up. */
+/** "Share or download your summary" buttons: large and full width on phones (M3 large button, 56px), normal from tablet up. */
 export const recordButtonSx = {
   width: { xs: "100%", md: "auto" },
   minHeight: { xs: 56, md: 40 },
