@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
-import { Alert, Box, Button, Drawer, Skeleton, Stack, Typography } from "@mui/material";
+import { Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Drawer, Skeleton, Stack, Typography, useMediaQuery } from "@mui/material";
 import { alpha, useTheme } from "@mui/material/styles";
 import { Close, OpenInNew, QrCode } from "./icons";
 import { Note } from "./ui";
@@ -34,7 +34,8 @@ export const recordButtonSx = {
 };
 
 /**
- * "Share summary with provider": a bottom sheet with a QR code a healthcare provider can scan.
+ * "Share summary with provider": a QR code a healthcare provider can scan, in a bottom sheet on
+ * phones and tablets and a dialog on desktop.
  * `outlined` (M3 outlined button) for places where a tonal button would blend into a tonal card
  * next to it, such as under the Next appointment card on My care.
  */
@@ -68,6 +69,40 @@ function ShareSummarySheet({ open, onClose }: { open: boolean; onClose: () => vo
     return () => { live = false; };
   }, [open, source]);
 
+  const desktop = useMediaQuery(useTheme().breakpoints.up("md"));
+
+  const qr = (
+    // Always dark on white, with a quiet zone, so scanners can read it in either theme.
+    <Box sx={{ alignSelf: "center", width: desktop ? 280 : "min(320px, 80vw)", aspectRatio: "1", flexShrink: 0, bgcolor: "#ffffff", borderRadius: 4, "& svg": { display: "block", width: "100%", height: "100%" } }}
+      role="img" aria-label={t("QR code for your patient summary")}>
+      {code ? <Box dangerouslySetInnerHTML={{ __html: code.svg }} sx={{ width: "100%", height: "100%" }} /> : !failed && <Skeleton variant="rectangular" width="100%" height="100%" aria-label={t("Preparing your summary…")} />}
+    </Box>
+  );
+  const body = (
+    <>
+      {failed && <Alert severity="error">{t("We couldn’t create the code. Try again.")}</Alert>}
+      <Typography>{t("Show this code to your healthcare provider. When they scan it, they’ll see your International Patient Summary in their browser: allergies, conditions, medicines, immunizations and recent results.")}</Typography>
+      {code?.trimmed && <Note>{t("Some older results were left out so the code stays easy to scan.")}</Note>}
+      <Note>{t("The summary is held in the code itself, so nothing is uploaded or stored online. Anyone who scans it can read it, so only show it to people you trust.")}</Note>
+    </>
+  );
+  const close = <Button variant="contained" color="secondary" startIcon={<Close />} onClick={onClose} sx={recordButtonSx}>{t("Close")}</Button>;
+  const link = code && <Button startIcon={<OpenInNew />} href={code.url} target="_blank" rel="noopener" sx={{ minHeight: 40 }}>{t("Open summary page")}</Button>;
+
+  // Desktop: an M3 basic dialog, actions at the end (link, then Close).
+  if (desktop) {
+    return (
+      <Dialog open={open} onClose={onClose} scroll="body" aria-labelledby="share-title"
+        PaperProps={{ sx: { borderRadius: 7, bgcolor: r.surfaceContainerHigh, backgroundImage: "none", width: 560, maxWidth: "calc(100% - 48px)" } }}>
+        <DialogTitle id="share-title" variant="h3" component="h2" sx={{ px: 3, pt: 3, pb: 2 }}>{t("Share your patient summary")}</DialogTitle>
+        <DialogContent sx={{ px: 3 }}>
+          <Stack spacing={2}>{qr}{body}</Stack>
+        </DialogContent>
+        <DialogActions sx={{ px: 3, pb: 3, pt: 1, gap: 1 }}>{link}{close}</DialogActions>
+      </Dialog>
+    );
+  }
+
   return (
     <Drawer anchor="bottom" open={open} onClose={onClose}
       PaperProps={{ role: "dialog", "aria-labelledby": "share-title", sx: { borderTopLeftRadius: 28, borderTopRightRadius: 28, bgcolor: r.surfaceContainerLow, maxWidth: 560, mx: "auto" } }}>
@@ -76,19 +111,12 @@ function ShareSummarySheet({ open, onClose }: { open: boolean; onClose: () => vo
       </Stack>
       <Stack spacing={2} sx={{ px: 3, pb: 3 }}>
         <Typography id="share-title" variant="h3" component="h2">{t("Share your patient summary")}</Typography>
-        {/* Always dark on white, with a quiet zone, so scanners can read it in either theme. */}
-        <Box sx={{ alignSelf: "center", width: "min(320px, 80vw)", aspectRatio: "1", bgcolor: "#ffffff", borderRadius: 4, "& svg": { display: "block", width: "100%", height: "100%" } }}
-          role="img" aria-label={t("QR code for your patient summary")}>
-          {code ? <Box dangerouslySetInnerHTML={{ __html: code.svg }} sx={{ width: "100%", height: "100%" }} /> : !failed && <Skeleton variant="rectangular" width="100%" height="100%" aria-label={t("Preparing your summary…")} />}
-        </Box>
-        {failed && <Alert severity="error">{t("We couldn’t create the code. Try again.")}</Alert>}
-        <Typography>{t("Show this code to your healthcare provider. When they scan it, they’ll see your International Patient Summary in their browser: allergies, conditions, medicines, immunizations and recent results.")}</Typography>
-        {code?.trimmed && <Note>{t("Some older results were left out so the code stays easy to scan.")}</Note>}
-        <Note>{t("The summary is held in the code itself, so nothing is uploaded or stored online. Anyone who scans it can read it, so only show it to people you trust.")}</Note>
-        {/* Phone: Close first, large and full width, with the link below. Wider: side by side, Close on the right. */}
-        <Stack direction={{ xs: "column", md: "row-reverse" }} spacing={1} alignItems={{ xs: "stretch", md: "center" }} justifyContent="flex-start">
-          <Button variant="contained" color="secondary" startIcon={<Close />} onClick={onClose} sx={recordButtonSx}>{t("Close")}</Button>
-          {code && <Button startIcon={<OpenInNew />} href={code.url} target="_blank" rel="noopener" sx={{ minHeight: 48 }}>{t("Open summary page")}</Button>}
+        {qr}
+        {body}
+        {/* Close first, large and full width on phones, with the link below. */}
+        <Stack spacing={1}>
+          {close}
+          {link}
         </Stack>
       </Stack>
     </Drawer>
