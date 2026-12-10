@@ -158,7 +158,7 @@ The summary travels inside the link, after the `#` (compressed JSON, see `src/ip
 
 ## Languages
 
-The interface is available in English, French, Spanish, Portuguese (Brazil), Simplified Chinese, Hindi, Russian, Arabic and Urdu. People pick a language in **Settings → Language** or on the sign-in page; the app starts in the browser’s language when it is one of these, and remembers the choice on the device.
+The interface is available in English, French, Spanish, Portuguese (Brazil), Simplified Chinese, Hindi, Russian, Vietnamese, Arabic and Urdu. People pick a language in **Settings → Language** or on the sign-in page; the app starts in the browser’s language when it is one of these, and remembers the choice on the device.
 
 Only the interface is translated. Everything from the health record (names, conditions, medicines, instructions, places) is shown exactly as the provider recorded it. Dates are formatted for the chosen language.
 

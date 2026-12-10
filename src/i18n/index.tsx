@@ -1,7 +1,7 @@
 import { createContext, Fragment, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { dictionaries } from "./strings";
 
-export type Locale = "en" | "fr" | "es" | "pt" | "zh" | "hi" | "ru" | "ar" | "ur";
+export type Locale = "en" | "fr" | "es" | "pt" | "zh" | "hi" | "ru" | "ar" | "ur" | "vi";
 
 /**
  * Languages offered in the picker, each named in its own language. `tag` is the
@@ -17,6 +17,7 @@ export const languages: { code: Locale; name: string; tag: string; intl?: string
   { code: "zh", name: "中文（简体）", tag: "zh-CN" },
   { code: "hi", name: "हिन्दी", tag: "hi-IN" },
   { code: "ru", name: "Русский", tag: "ru-RU" },
+  { code: "vi", name: "Tiếng Việt", tag: "vi-VN" },
   { code: "ar", name: "العربية", tag: "ar", intl: "ar-u-nu-latn", dir: "rtl" },
   { code: "ur", name: "اردو", tag: "ur-PK", dir: "rtl" },
 ];
