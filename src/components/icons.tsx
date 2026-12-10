@@ -36,6 +36,7 @@ export const Refresh = make("Refresh");
 export const Place = make("Place");
 export const Logout = make("Logout");
 export const Language = make("Language");
+export const Contrast = make("Contrast");
 export const Group = make("Group");
 export const ExpandMore = make("ExpandMore");
 export const Download = make("Download");

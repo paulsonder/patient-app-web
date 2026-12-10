@@ -8,6 +8,11 @@
 export type Dict = Record<string, string>;
 
 const fr: Dict = {
+  Theme: "Thème",
+  "Use device setting": "Selon l’appareil",
+  "Light or dark, as your device is set": "Clair ou sombre, selon le réglage de votre appareil",
+  Light: "Clair",
+  Dark: "Sombre",
   // navigation & shell
   "My care": "Mes soins",
   "Medical history": "Dossier médical",
@@ -213,6 +218,11 @@ const fr: Dict = {
 };
 
 const es: Dict = {
+  Theme: "Tema",
+  "Use device setting": "Según el dispositivo",
+  "Light or dark, as your device is set": "Claro u oscuro, según el ajuste de tu dispositivo",
+  Light: "Claro",
+  Dark: "Oscuro",
   "My care": "Mi atención",
   "Medical history": "Historial médico",
   Inbox: "Mensajes",
@@ -408,6 +418,11 @@ const es: Dict = {
 };
 
 const pt: Dict = {
+  Theme: "Tema",
+  "Use device setting": "Usar o padrão do dispositivo",
+  "Light or dark, as your device is set": "Claro ou escuro, conforme o seu dispositivo",
+  Light: "Claro",
+  Dark: "Escuro",
   "My care": "Meus cuidados",
   "Medical history": "Histórico médico",
   Inbox: "Mensagens",
@@ -603,6 +618,11 @@ const pt: Dict = {
 };
 
 const zh: Dict = {
+  Theme: "主题",
+  "Use device setting": "跟随设备设置",
+  "Light or dark, as your device is set": "根据设备设置自动切换浅色或深色",
+  Light: "浅色",
+  Dark: "深色",
   "My care": "我的护理",
   "Medical history": "病历",
   Inbox: "消息",
@@ -798,6 +818,11 @@ const zh: Dict = {
 };
 
 const ru: Dict = {
+  Theme: "Тема",
+  "Use device setting": "Как на устройстве",
+  "Light or dark, as your device is set": "Светлая или тёмная — как настроено на устройстве",
+  Light: "Светлая",
+  Dark: "Тёмная",
   "My care": "Моё лечение",
   "Medical history": "Медкарта",
   Inbox: "Сообщения",
@@ -997,6 +1022,11 @@ const ru: Dict = {
 };
 
 const hi: Dict = {
+  Theme: "थीम",
+  "Use device setting": "डिवाइस की सेटिंग के अनुसार",
+  "Light or dark, as your device is set": "आपके डिवाइस की सेटिंग के अनुसार लाइट या डार्क",
+  Light: "लाइट",
+  Dark: "डार्क",
   "My care": "मेरी देखभाल",
   "Medical history": "चिकित्सा इतिहास",
   Inbox: "संदेश",

@@ -34,6 +34,7 @@ export const NAMES: Record<string, string> = {
   Place: "location_on",
   Logout: "logout",
   Language: "language",
+  Contrast: "contrast",
   Group: "group",
   ExpandMore: "keyboard_arrow_down",
   Download: "download",

@@ -14,7 +14,8 @@
     "export:fhir": "tsx scripts/export-fhir.ts",
     "validate:fhir": "python3 scripts/validate_fhir.py fhir/demo",
     "design-system": "tsx scripts/design-system.ts",
-    "icons": "tsx scripts/build-icons.ts"
+    "icons": "tsx scripts/build-icons.ts",
+    "contrast": "tsx scripts/contrast.ts"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

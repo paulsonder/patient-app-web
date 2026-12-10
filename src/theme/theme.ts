@@ -1,5 +1,5 @@
 import { createTheme } from "@mui/material/styles";
-import { colours, typeScale, type ColourRoles } from "./tokens";
+import { themes, typeScale, type ColourRoles, type ThemeName } from "./tokens";
 
 declare module "@mui/material/styles" {
   interface Theme {
@@ -10,14 +10,16 @@ declare module "@mui/material/styles" {
   }
 }
 
-export function buildTheme() {
-  const c = colours;
+export function buildTheme(mode: ThemeName) {
+  const c = themes[mode];
+  // Hover tint for filled buttons: darker on light, lighter on dark.
+  const hover = mode === "dark" ? "brightness(1.15)" : "brightness(0.95)";
   return createTheme({
     roles: c,
     palette: {
-      mode: "light",
+      mode,
       primary: { main: c.primary, contrastText: c.onPrimary },
-      secondary: { main: c.secondary },
+      secondary: { main: c.secondary, contrastText: c.onSecondary },
       error: { main: c.error },
       background: { default: c.surface, paper: c.surfaceContainerLow },
       text: { primary: c.onSurface, secondary: c.onSurfaceVariant },
@@ -49,6 +51,9 @@ export function buildTheme() {
           ".list-row + .list-row::before": { content: '""', position: "absolute", top: 0, right: 0, left: "var(--divider-inset, 0px)", borderTop: `1px solid ${c.outlineVariant}`, pointerEvents: "none" },
         },
       },
+      MuiMenu: {
+        styleOverrides: { paper: { backgroundColor: c.surfaceContainerHigh, color: c.onSurface } },
+      },
       MuiPaper: {
         defaultProps: { elevation: 0 },
         styleOverrides: { root: { backgroundImage: "none" } },
@@ -60,11 +65,12 @@ export function buildTheme() {
           containedSecondary: {
             backgroundColor: c.secondaryContainer,
             color: c.onSecondaryContainer,
-            "&:hover": { backgroundColor: c.secondaryContainer, filter: "brightness(0.95)" },
+            "&:hover": { backgroundColor: c.secondaryContainer, filter: hover },
           },
           containedPrimary: {
             backgroundColor: c.primaryButton,
-            "&:hover": { backgroundColor: c.primaryButton, filter: "brightness(0.92)" },
+            color: c.onPrimaryButton,
+            "&:hover": { backgroundColor: c.primaryButton, filter: mode === "dark" ? "brightness(1.1)" : "brightness(0.92)" },
           },
         },
       },
