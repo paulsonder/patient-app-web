@@ -80,6 +80,8 @@ export function buildTheme(mode: ThemeName) {
           label: { paddingInline: 8 },
           // Filter chips (clickable) use the full M3 size: 32px, Label Large, 16px side padding.
           clickable: { height: 32, fontSize: 14, lineHeight: "20px", letterSpacing: 0.1, "& .MuiChip-label": { paddingInline: 16 } },
+          // Unselected filter chips: the theme outline (3:1 or more against the page), not MUI's default grey.
+          outlined: { borderColor: c.outline, color: c.onSurface },
         },
       },
       MuiListItemButton: {
