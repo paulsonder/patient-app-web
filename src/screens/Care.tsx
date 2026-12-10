@@ -1,4 +1,4 @@
-import { Button, Grid2 as Grid, Skeleton, Stack, Typography, useMediaQuery } from "@mui/material";
+import { Box, Button, Grid2 as Grid, Skeleton, Stack, Typography, useMediaQuery } from "@mui/material";
 import { Autorenew, CalendarMonth, CreditCard, Info, Medication, Person, Place } from "../components/icons";
 import { useTheme } from "@mui/material/styles";
 import { Referral as Send } from "../components/icons";
@@ -7,6 +7,7 @@ import { usePatient, useResources, useSource, useSupports } from "../session";
 import { patientName, toAppointment, toPrescription, toReferral, type AppointmentVM, type ReferralVM } from "../fhir/mappers";
 import { Card, ListCard, Note, NotAvailable, Page, QueryState, Row, SectionTitle, StatusChip } from "../components/ui";
 import { t } from "../i18n";
+import { ShareSummaryButton } from "../components/ShareSummary";
 
 function Line({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (
@@ -202,7 +203,10 @@ function CareOverview() {
     <Page title={t("My care")} subtitle={t("{name} · from {provider}", { name: patientName(patient.data), provider: source.provider.name })}>
       <Grid container spacing={2}>
         <Grid size={{ xs: 12, md: 7 }}>
-          <NextAppointment next={upcoming[0]} loading={appts.isPending} />
+          <Stack spacing={2} alignItems={{ xs: "stretch", md: "flex-start" }}>
+            <Box sx={{ alignSelf: "stretch" }}><NextAppointment next={upcoming[0]} loading={appts.isPending} /></Box>
+            <ShareSummaryButton />
+          </Stack>
         </Grid>
         <Grid size={{ xs: 12, md: 5 }}>
           <Card title={t("Active prescriptions")} flush action={<Button onClick={() => navigate("/care/prescriptions")} aria-label={t("View all prescriptions")}>{t("View all")}</Button>}>
