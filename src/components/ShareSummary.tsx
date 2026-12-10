@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
 import { Alert, Box, Button, Drawer, Skeleton, Stack, Typography } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
+import { alpha, useTheme } from "@mui/material/styles";
 import { Close, OpenInNew, QrCode } from "./icons";
 import { Note } from "./ui";
 import { useSource } from "../session";
@@ -33,12 +33,19 @@ export const recordButtonSx = {
   "& .MuiButton-startIcon > svg": { fontSize: { xs: 24, md: 20 } },
 };
 
-/** "Share summary with provider": a bottom sheet with a QR code a healthcare provider can scan. */
-export function ShareSummaryButton() {
+/**
+ * "Share summary with provider": a bottom sheet with a QR code a healthcare provider can scan.
+ * `outlined` (M3 outlined button) for places where a tonal button would blend into a tonal card
+ * next to it, such as under the Next appointment card on My care.
+ */
+export function ShareSummaryButton({ variant = "tonal" }: { variant?: "tonal" | "outlined" }) {
   const [open, setOpen] = useState(false);
+  const r = useTheme().roles;
+  const outlined = { borderColor: r.outline, color: r.primary, "&:hover": { borderColor: r.outline, bgcolor: alpha(r.primary, 0.08) } };
   return (
     <>
-      <Button variant="contained" color="secondary" startIcon={<QrCode />} onClick={() => setOpen(true)} aria-haspopup="dialog" sx={recordButtonSx}>
+      <Button variant={variant === "outlined" ? "outlined" : "contained"} color="secondary" startIcon={<QrCode />} onClick={() => setOpen(true)} aria-haspopup="dialog"
+        sx={{ ...recordButtonSx, ...(variant === "outlined" && outlined) }}>
         {t("Share summary with provider")}
       </Button>
       <ShareSummarySheet open={open} onClose={() => setOpen(false)} />
