@@ -1,6 +1,6 @@
 // Turn FHIR R4 resources into small view models. Every mapper must cope with
 // missing fields: servers vary a lot in what they fill in.
-import { localeTag, t } from "../i18n";
+import { localeTag, t, tn } from "../i18n";
 
 export type Tone = "error" | "warning" | "success" | "neutral" | "info";
 
@@ -25,8 +25,8 @@ export function relativeDays(value?: string): string {
   const days = Math.round((new Date(value).getTime() - Date.now()) / 86400000);
   if (days === 0) return t("Today");
   if (days === 1) return t("Tomorrow");
-  if (days > 1 && days < 14) return t("In {n} days", { n: days });
-  if (days >= 14) return t("In {n} weeks", { n: Math.round(days / 7) });
+  if (days > 1 && days < 14) return tn(days, "In {n} days", "In {n} days");
+  if (days >= 14) return tn(Math.round(days / 7), "In {n} weeks", "In {n} weeks");
   return formatDate(value);
 }
 

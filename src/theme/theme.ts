@@ -10,11 +10,12 @@ declare module "@mui/material/styles" {
   }
 }
 
-export function buildTheme(mode: ThemeName) {
+export function buildTheme(mode: ThemeName, direction: "ltr" | "rtl" = "ltr") {
   const c = themes[mode];
   // Hover tint for filled buttons: darker on light, lighter on dark.
   const hover = mode === "dark" ? "brightness(1.15)" : "brightness(0.95)";
   return createTheme({
+    direction,
     roles: c,
     palette: {
       mode,
@@ -27,7 +28,7 @@ export function buildTheme(mode: ThemeName) {
     },
     shape: { borderRadius: 4 },
     typography: {
-      fontFamily: '"Noto Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", Arial, sans-serif',
+      fontFamily: '"Noto Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Noto Sans Arabic", Arial, sans-serif',
       h1: typeScale.headlineMedium,
       h2: typeScale.headlineSmall,
       h3: typeScale.titleLarge,

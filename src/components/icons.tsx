@@ -2,9 +2,12 @@ import { SvgIcon, type SvgIconProps } from "@mui/material";
 import { symbols, type SymbolName } from "../theme/symbols";
 
 /** All app icons: Material Symbols Rounded, outlined (see scripts/build-icons.ts). */
+// Icons that point along the reading direction are mirrored in right-to-left languages.
+const DIRECTIONAL = new Set<SymbolName>(["ChevronRight", "ArrowBack", "OpenInNew", "Logout"]);
+
 function make(name: SymbolName) {
   const Icon = (props: SvgIconProps) => (
-    <SvgIcon viewBox="0 -960 960 960" {...props}>
+    <SvgIcon viewBox="0 -960 960 960" {...props} className={[props.className, DIRECTIONAL.has(name) && "flip-rtl"].filter(Boolean).join(" ") || undefined}>
       <path d={symbols[name].d} />
     </SvgIcon>
   );

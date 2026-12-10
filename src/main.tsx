@@ -5,6 +5,10 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "@fontsource/noto-sans/400.css";
 import "@fontsource/noto-sans/500.css";
 import "@fontsource/noto-sans/600.css";
+// Arabic script (Arabic, Urdu); the browser only downloads it when that text appears.
+import "@fontsource/noto-sans-arabic/400.css";
+import "@fontsource/noto-sans-arabic/500.css";
+import "@fontsource/noto-sans-arabic/600.css";
 import { ThemeMode } from "./theme/ThemeMode";
 import { SessionProvider } from "./session";
 import App from "./App";

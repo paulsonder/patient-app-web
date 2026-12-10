@@ -9,6 +9,16 @@ import PatientSwitcher from "./PatientSwitcher";
 import { t } from "../i18n";
 
 /** `emphasis`: filled Primary, for chips on a tonal (Secondary container) card, where the tonal chip colours disappear. */
+/**
+ * Record data (medicine names, doses, values) is often in a left-to-right script
+ * even when the interface is Arabic or Urdu. Text with no right-to-left letters is
+ * marked left-to-right, so "1 tablet a day" or "7.2 %" keep their order, while
+ * staying aligned to the start of the line like everything else.
+ */
+export function bidi(text: ReactNode): { dir?: "ltr"; className?: string } {
+  return typeof text === "string" && /[A-Za-z0-9]/.test(text) && !/[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/.test(text) ? { dir: "ltr", className: "ltr-data" } : {};
+}
+
 export function StatusChip({ tone, label }: { tone: Tone | "emphasis"; label: string }) {
   const r = useTheme().roles;
   const map: Record<Tone | "emphasis", [string, string]> = {
@@ -72,7 +82,7 @@ export function Card({ title, action, children, tone, sx, flush }: { title?: str
       {(title || action) && (
         <Stack direction="row" alignItems="center" sx={{ mb: 1, ...(flush && { px: 2, pt: 1, mb: 0.5 }) }}>
           {title && (
-            <Typography variant="h4" component="h2" sx={{ flex: 1 }}>
+            <Typography variant="h4" component="h2" sx={{ flex: 1 }} {...bidi(title)}>
               {title}
             </Typography>
           )}
@@ -89,8 +99,8 @@ export function Row({ icon, iconTone, title, subtitle, meta, trailing, onClick, 
     <>
       {icon && <IconBubble icon={icon} tone={iconTone} />}
       <Box sx={{ flex: 1, minWidth: 0 }}>
-        <Typography variant="body1">{title}</Typography>
-        {subtitle && <Typography variant="body2" color="text.secondary">{subtitle}</Typography>}
+        <Typography variant="body1" {...bidi(title)}>{title}</Typography>
+        {subtitle && <Typography variant="body2" color="text.secondary" {...bidi(subtitle)}>{subtitle}</Typography>}
         {meta && <Box sx={{ mt: 0.5, display: "flex", gap: 0.75, flexWrap: "wrap" }}>{meta}</Box>}
       </Box>
       {trailing}

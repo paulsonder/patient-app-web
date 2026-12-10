@@ -1,10 +1,15 @@
 import { createContext, Fragment, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { dictionaries } from "./strings";
 
-export type Locale = "en" | "fr" | "es" | "pt" | "zh" | "hi" | "ru";
+export type Locale = "en" | "fr" | "es" | "pt" | "zh" | "hi" | "ru" | "ar" | "ur";
 
-/** Languages offered in the picker, each named in its own language. */
-export const languages: { code: Locale; name: string; tag: string }[] = [
+/**
+ * Languages offered in the picker, each named in its own language. `tag` is the
+ * document language; `intl` overrides it for dates and numbers (Arabic uses
+ * Western digits so dates match the record's own values); `dir` marks
+ * right-to-left scripts.
+ */
+export const languages: { code: Locale; name: string; tag: string; intl?: string; dir?: "rtl" }[] = [
   { code: "en", name: "English", tag: "en" },
   { code: "fr", name: "Français", tag: "fr" },
   { code: "es", name: "Español", tag: "es" },
@@ -12,6 +17,8 @@ export const languages: { code: Locale; name: string; tag: string }[] = [
   { code: "zh", name: "中文（简体）", tag: "zh-CN" },
   { code: "hi", name: "हिन्दी", tag: "hi-IN" },
   { code: "ru", name: "Русский", tag: "ru-RU" },
+  { code: "ar", name: "العربية", tag: "ar", intl: "ar-u-nu-latn", dir: "rtl" },
+  { code: "ur", name: "اردو", tag: "ur-PK", dir: "rtl" },
 ];
 
 const KEY = "patient-app.locale";
@@ -34,7 +41,10 @@ let current: Locale = initialLocale();
 
 export const getLocale = () => current;
 /** BCP 47 tag for Intl date and number formatting. */
-export const localeTag = () => languages.find((l) => l.code === current)!.tag;
+const lang = () => languages.find((l) => l.code === current)!;
+export const localeTag = () => lang().intl ?? lang().tag;
+/** Text direction of the current language. */
+export const textDir = (): "ltr" | "rtl" => lang().dir ?? "ltr";
 
 /** Translate a UI string. Keys are the English text; {placeholders} are filled from `vars`. */
 export function t(key: string, vars?: Record<string, string | number>): string {
@@ -68,7 +78,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     setState(l);
   }, []);
   useEffect(() => {
-    document.documentElement.lang = localeTag();
+    document.documentElement.lang = lang().tag;
+    document.documentElement.dir = textDir();
   }, [locale]);
   // Re-mount the tree on change so every string, including ones already
   // computed, is rebuilt in the new language. Routes live in the URL, so
