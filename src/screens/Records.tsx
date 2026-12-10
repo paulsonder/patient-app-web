@@ -113,7 +113,7 @@ export function MedicationDetail() {
       {m.how && (
         <Card sx={{ bgcolor: r.primaryContainer, color: r.onPrimaryContainer }}>
           <Typography variant="subtitle2">{t("How to take it")}</Typography>
-          <Typography variant="h3" component="p" sx={{ my: 0.5 }}>{m.how}</Typography>
+          <Typography variant="h3" component="p" sx={{ my: 0.5, fontWeight: 400 }}>{m.how}</Typography>
           {(m.route || m.note) && <Typography variant="body2">{[m.route, m.note].filter(Boolean).join(". ")}</Typography>}
         </Card>
       )}
