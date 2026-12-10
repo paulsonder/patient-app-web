@@ -110,11 +110,12 @@ export const contrastPairs: [keyof ColourRoles, keyof ColourRoles][] = [
 ];
 
 // Material 3 type scale, set in Noto Sans (matches the Figma "Noto Sans/…" styles).
+// Headings (page, sheet and dialog titles) are Medium so they lead the Medium card titles below them.
 export const typeScale = {
   displaySmall: { fontSize: 36, lineHeight: "44px", fontWeight: 400 },
-  headlineMedium: { fontSize: 28, lineHeight: "36px", fontWeight: 400 },
-  headlineSmall: { fontSize: 24, lineHeight: "32px", fontWeight: 400 },
-  titleLarge: { fontSize: 22, lineHeight: "28px", fontWeight: 400 },
+  headlineMedium: { fontSize: 28, lineHeight: "36px", fontWeight: 500 },
+  headlineSmall: { fontSize: 24, lineHeight: "32px", fontWeight: 500 },
+  titleLarge: { fontSize: 22, lineHeight: "28px", fontWeight: 500 },
   titleMedium: { fontSize: 16, lineHeight: "24px", fontWeight: 500 },
   titleSmall: { fontSize: 14, lineHeight: "20px", fontWeight: 500 },
   bodyLarge: { fontSize: 16, lineHeight: "24px", fontWeight: 400 },
