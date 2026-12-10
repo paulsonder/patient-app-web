@@ -19,8 +19,8 @@ const caches = {
 export type ThemePreference = "system" | ThemeName;
 
 const KEY = "patient-app.theme";
-// Light is the default until the person chooses otherwise.
-const DEFAULT: ThemePreference = "light";
+// Follow the device until the person chooses otherwise.
+const DEFAULT: ThemePreference = "system";
 
 function saved(): ThemePreference {
   try {
