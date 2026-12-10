@@ -205,7 +205,7 @@ function CareOverview() {
         <Grid size={{ xs: 12, md: 7 }}>
           <Stack spacing={2} alignItems={{ xs: "stretch", md: "flex-start" }}>
             <Box sx={{ alignSelf: "stretch" }}><NextAppointment next={upcoming[0]} loading={appts.isPending} /></Box>
-            <ShareSummaryButton />
+            <ShareSummaryButton variant="outlined" />
           </Stack>
         </Grid>
         <Grid size={{ xs: 12, md: 5 }}>

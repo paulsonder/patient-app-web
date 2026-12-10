@@ -134,6 +134,7 @@ td:first-child{width:160px}td:nth-child(2){width:200px;color:var(--on-surface-va
 .btn-primary{background:var(--primary-button);color:var(--on-primary-button)}
 .btn-tonal{background:var(--secondary-container);color:var(--on-secondary-container)}
 .btn-text{background:transparent;color:var(--primary)}
+.btn-outlined{background:transparent;color:var(--primary);border:1px solid var(--outline)}
 .appt{background:var(--secondary-container);color:var(--on-secondary-container);border-radius:16px;padding:20px}
 .appt .h{display:flex;align-items:center;font-weight:500;font-size:16px;line-height:24px}.appt .h > span:first-child{flex:1}
 .appt .when{font-size:24px;line-height:32px;margin:12px 0}
@@ -252,8 +253,8 @@ footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
     </div>
     <div>
       <h3>Buttons</h3>
-      <div class="flex"><button class="btn btn-primary">Continue</button><button class="btn btn-tonal">${svg("Download")}Download summary (PDF)</button><button class="btn btn-text">View all</button></div>
-      <p class="spec">Filled green for the main action (sign in), tonal for secondary actions, text for links in card headers (“View all”, with the full destination in its accessible name).</p>
+      <div class="flex"><button class="btn btn-primary">Continue</button><button class="btn btn-tonal">${svg("Download")}Download summary (PDF)</button><button class="btn btn-outlined">${svg("QrCode")}Share summary with provider</button><button class="btn btn-text">View all</button></div>
+      <p class="spec">Filled green for the main action (sign in), tonal for secondary actions, outlined where a tonal button would sit next to a tonal card (Share summary under the Next appointment card), text for links in card headers (“View all”, with the full destination in its accessible name).</p>
     </div>
     <div>
       <h3>Navigation bar</h3>
