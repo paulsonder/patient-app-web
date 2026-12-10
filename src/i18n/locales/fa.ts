@@ -226,6 +226,6 @@ export const fa: Dict = {
   "Language": "زبان",
   "About": "درباره",
   "Open-source licence": "مجوز متن‌باز",
-  "Apache 2.0 · version {v}": "Apache 2.0 · نسخه {v}",
+  "MPL 2.0 · version {v}": "MPL 2.0 · نسخه {v}",
   "Sign out": "خروج",
 };

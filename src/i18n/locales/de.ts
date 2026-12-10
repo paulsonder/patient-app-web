@@ -226,6 +226,6 @@ export const de: Dict = {
   "Language": "Sprache",
   "About": "Über",
   "Open-source licence": "Open-Source-Lizenz",
-  "Apache 2.0 · version {v}": "Apache 2.0 · Version {v}",
+  "MPL 2.0 · version {v}": "MPL 2.0 · Version {v}",
   "Sign out": "Abmelden",
 };

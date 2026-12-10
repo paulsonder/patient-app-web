@@ -45,7 +45,7 @@ export default function Settings() {
         <LanguageMenu trigger={(open, current) => <Row icon={<Language />} title={t("Language")} subtitle={current} onClick={(e) => open(e.currentTarget)} />} />
       </List>
       <SectionLabel>{t("About")}</SectionLabel>
-      <Row icon={<Info />} title={t("Open-source licence")} subtitle={t("Apache 2.0 · version {v}", { v: "0.1.0" })} />
+      <Row icon={<Info />} title={t("Open-source licence")} subtitle={t("MPL 2.0 · version {v}", { v: "0.1.0" })} />
       <List disablePadding>
         <ListItemButton
           onClick={() => {

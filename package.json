@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Open-source, read-only patient app for any FHIR R4 server with SMART on FHIR standalone patient launch.",
-  "license": "Apache-2.0",
+  "license": "MPL-2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",

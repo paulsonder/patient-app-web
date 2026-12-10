@@ -226,6 +226,6 @@ export const bn: Dict = {
   "Language": "ভাষা",
   "About": "সম্পর্কে",
   "Open-source licence": "ওপেন-সোর্স লাইসেন্স",
-  "Apache 2.0 · version {v}": "Apache 2.0 · সংস্করণ {v}",
+  "MPL 2.0 · version {v}": "MPL 2.0 · সংস্করণ {v}",
   "Sign out": "সাইন আউট",
 };

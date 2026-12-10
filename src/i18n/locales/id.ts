@@ -226,6 +226,6 @@ export const id: Dict = {
   "Language": "Bahasa",
   "About": "Tentang",
   "Open-source licence": "Lisensi sumber terbuka",
-  "Apache 2.0 · version {v}": "Apache 2.0 · versi {v}",
+  "MPL 2.0 · version {v}": "MPL 2.0 · versi {v}",
   "Sign out": "Keluar",
 };

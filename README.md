@@ -178,4 +178,4 @@ Strings live in `src/i18n/strings.ts` (the newer languages in `src/i18n/locales/
 
 ## Licence
 
-[Apache 2.0](LICENSE)
+[Mozilla Public License 2.0](LICENSE) (MPL 2.0). You can use the app in open or closed products; changes to its own files must be shared under the same licence.
