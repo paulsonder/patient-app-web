@@ -40,6 +40,7 @@ export const Contrast = make("Contrast");
 export const QrCode = make("QrCode");
 export const OpenInNew = make("OpenInNew");
 export const Print = make("Print");
+export const Close = make("Close");
 export const Group = make("Group");
 export const ExpandMore = make("ExpandMore");
 export const Download = make("Download");

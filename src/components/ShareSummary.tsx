@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import QRCode from "qrcode";
 import { Alert, Box, Button, Drawer, Skeleton, Stack, Typography } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
-import { OpenInNew, QrCode } from "./icons";
+import { Close, OpenInNew, QrCode } from "./icons";
 import { Note } from "./ui";
 import { useSource } from "../session";
 import { buildSummary, encodeSummary, summaryUrl } from "../ips/summary";
@@ -80,7 +80,7 @@ function ShareSummarySheet({ open, onClose }: { open: boolean; onClose: () => vo
         <Note>{t("The summary is held in the code itself, so nothing is uploaded or stored online. Anyone who scans it can read it, so only show it to people you trust.")}</Note>
         <Stack direction="row" spacing={1} justifyContent="flex-end">
           {code && <Button startIcon={<OpenInNew />} href={code.url} target="_blank" rel="noopener">{t("Open summary page")}</Button>}
-          <Button variant="contained" color="secondary" onClick={onClose}>{t("Done")}</Button>
+          <Button variant="contained" color="secondary" startIcon={<Close />} onClick={onClose}>{t("Close")}</Button>
         </Stack>
       </Stack>
     </Drawer>

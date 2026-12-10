@@ -38,6 +38,7 @@ export const NAMES: Record<string, string> = {
   QrCode: "qr_code_2",
   OpenInNew: "open_in_new",
   Print: "print",
+  Close: "close",
   Group: "group",
   ExpandMore: "keyboard_arrow_down",
   Download: "download",
