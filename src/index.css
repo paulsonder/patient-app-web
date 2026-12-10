@@ -19,3 +19,9 @@
 [dir="rtl"] .ltr-data {
   text-align: right;
 }
+
+/* Korean wraps between words, not inside them. */
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}

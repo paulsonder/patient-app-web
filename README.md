@@ -158,13 +158,15 @@ The summary travels inside the link, after the `#` (compressed JSON, see `src/ip
 
 ## Languages
 
-The interface is available in English, French, Spanish, Portuguese (Brazil), Simplified Chinese, Hindi, Russian, Vietnamese, Arabic and Urdu. People pick a language in **Settings → Language** or on the sign-in page; the app starts in the browser’s language when it is one of these, and remembers the choice on the device.
+The interface is available in 18 languages: English, German, Spanish, French, Indonesian, Swahili, Portuguese (Brazil), Vietnamese, Turkish, Russian, Hindi, Bengali, Simplified Chinese, Japanese, Korean, Arabic, Persian and Urdu. People pick a language in **Settings → Language** or on the sign-in page; the app starts in the browser’s language when it is one of these, and remembers the choice on the device.
 
 Only the interface is translated. Everything from the health record (names, conditions, medicines, instructions, places) is shown exactly as the provider recorded it. Dates are formatted for the chosen language.
 
-**Right-to-left (Arabic, Urdu):** the page switches to `dir="rtl"` and an Emotion style cache with `stylis-plugin-rtl` mirrors margins, padding and positions, so components need no RTL code. Icons that point along the reading direction (back, chevrons, open in new, sign out) are mirrored. Record data in a left-to-right script keeps its own order through `bidi()` in `src/components/ui.tsx`. Charts and the result range bar stay left-to-right, like the numbers in them. Arabic uses Western digits for dates, to match the record's values, and Noto Sans Arabic covers both languages.
+**Right-to-left (Arabic, Persian, Urdu):** the page switches to `dir="rtl"` and an Emotion style cache with `stylis-plugin-rtl` mirrors margins, padding and positions, so components need no RTL code. Icons that point along the reading direction (back, chevrons, open in new, sign out) are mirrored. Record data in a left-to-right script keeps its own order through `bidi()` in `src/components/ui.tsx`. Charts and the result range bar stay left-to-right, like the numbers in them. Arabic and Persian use Western digits, and Persian the Gregorian calendar, so dates match the record's values; Noto Sans Arabic covers all three languages.
 
-Strings live in `src/i18n/strings.ts`, keyed by the English text. Use `t("English text", { placeholder })` in components and mappers; a key missing from a language falls back to English. For counts, use `tn(n, "{n} result", "{n} results")`; languages with extra plural forms add them as `"{n} results|few"` (see Russian).
+**Scripts and fonts:** Bengali also uses Western digits and loads Noto Sans Bengali. Chinese, Japanese and Korean use the device's fonts, with the current language's fonts first in the stack so shared characters take the right regional shapes. Korean wraps between words (`word-break: keep-all`). German keeps capitals when a label is used mid-sentence (`midSentence()`); other languages lower-case it with their own rules.
+
+Strings live in `src/i18n/strings.ts` (the newer languages in `src/i18n/locales/`), keyed by the English text. Use `t("English text", { placeholder })` in components and mappers; a key missing from a language falls back to English. For counts, use `tn(n, "{n} result", "{n} results")`; languages with extra plural forms add them as `"{n} results|few"` (see Russian).
 
 ## Privacy and safety
 

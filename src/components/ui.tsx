@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { patientName, type Tone } from "../fhir/mappers";
 import { usePatient, useSource } from "../session";
 import PatientSwitcher from "./PatientSwitcher";
-import { t } from "../i18n";
+import { midSentence, t } from "../i18n";
 
 /** `emphasis`: filled Primary, for chips on a tonal (Secondary container) card, where the tonal chip colours disappear. */
 /**
@@ -206,6 +206,6 @@ export function QueryState<VM>({ q, what, icon, provider, children }: { q: { isP
   if (q.isPending) return <LoadingRows />;
   if (q.isError) return <ErrorState provider={provider} onRetry={() => q.refetch()} />;
   if (!q.data?.supported) return <NotAvailable what={what} provider={provider} icon={icon} />;
-  if (!q.data.items.length) return <EmptyState icon={icon} title={t("No {what} recorded", { what: what.toLowerCase() })} body={t("{provider} hasn’t shared any {what} for you.", { provider, what: what.toLowerCase() })} />;
+  if (!q.data.items.length) return <EmptyState icon={icon} title={t("No {what} recorded", { what: midSentence(what) })} body={t("{provider} hasn’t shared any {what} for you.", { provider, what: midSentence(what) })} />;
   return <>{children(q.data.items)}</>;
 }

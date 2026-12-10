@@ -1,24 +1,34 @@
 import { createContext, Fragment, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { dictionaries } from "./strings";
 
-export type Locale = "en" | "fr" | "es" | "pt" | "zh" | "hi" | "ru" | "ar" | "ur" | "vi";
+export type Locale =
+  | "en" | "de" | "es" | "fr" | "id" | "sw" | "pt" | "vi" | "tr" | "ru"
+  | "hi" | "bn" | "zh" | "ja" | "ko" | "ar" | "fa" | "ur";
 
 /**
  * Languages offered in the picker, each named in its own language. `tag` is the
- * document language; `intl` overrides it for dates and numbers (Arabic uses
- * Western digits so dates match the record's own values); `dir` marks
- * right-to-left scripts.
+ * document language; `intl` overrides it for dates and numbers (Arabic, Persian
+ * and Bengali use Western digits, and Persian the Gregorian calendar, so dates
+ * and values match the record's own); `dir` marks right-to-left scripts.
  */
 export const languages: { code: Locale; name: string; tag: string; intl?: string; dir?: "rtl" }[] = [
   { code: "en", name: "English", tag: "en" },
-  { code: "fr", name: "Français", tag: "fr" },
+  { code: "de", name: "Deutsch", tag: "de-DE" },
   { code: "es", name: "Español", tag: "es" },
+  { code: "fr", name: "Français", tag: "fr" },
+  { code: "id", name: "Bahasa Indonesia", tag: "id-ID" },
+  { code: "sw", name: "Kiswahili", tag: "sw" },
   { code: "pt", name: "Português", tag: "pt-BR" },
-  { code: "zh", name: "中文（简体）", tag: "zh-CN" },
-  { code: "hi", name: "हिन्दी", tag: "hi-IN" },
-  { code: "ru", name: "Русский", tag: "ru-RU" },
   { code: "vi", name: "Tiếng Việt", tag: "vi-VN" },
+  { code: "tr", name: "Türkçe", tag: "tr-TR" },
+  { code: "ru", name: "Русский", tag: "ru-RU" },
+  { code: "hi", name: "हिन्दी", tag: "hi-IN" },
+  { code: "bn", name: "বাংলা", tag: "bn-BD", intl: "bn-BD-u-nu-latn" },
+  { code: "zh", name: "中文（简体）", tag: "zh-CN" },
+  { code: "ja", name: "日本語", tag: "ja-JP" },
+  { code: "ko", name: "한국어", tag: "ko-KR" },
   { code: "ar", name: "العربية", tag: "ar", intl: "ar-u-nu-latn", dir: "rtl" },
+  { code: "fa", name: "فارسی", tag: "fa-IR", intl: "fa-IR-u-ca-gregory-nu-latn", dir: "rtl" },
   { code: "ur", name: "اردو", tag: "ur-PK", dir: "rtl" },
 ];
 
@@ -46,6 +56,13 @@ const lang = () => languages.find((l) => l.code === current)!;
 export const localeTag = () => lang().intl ?? lang().tag;
 /** Text direction of the current language. */
 export const textDir = (): "ltr" | "rtl" => lang().dir ?? "ltr";
+
+/**
+ * A label (like "Allergies") as it reads mid-sentence: lower-cased with the
+ * language's own rules (Turkish dotted i), except in German, where nouns keep
+ * their capital.
+ */
+export const midSentence = (s: string) => (current === "de" ? s : s.toLocaleLowerCase(localeTag()));
 
 /** Translate a UI string. Keys are the English text; {placeholders} are filled from `vars`. */
 export function t(key: string, vars?: Record<string, string | number>): string {
