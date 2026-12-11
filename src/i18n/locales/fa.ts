@@ -228,4 +228,18 @@ export const fa: Dict = {
   "Open-source licence": "مجوز متن‌باز",
   "MPL 2.0 · version {v}": "MPL 2.0 · نسخه {v}",
   "Sign out": "خروج",
+  // Vaccination history sharing
+  "Share vaccination history": "اشتراک سابقه واکسیناسیون",
+  "QR code for your vaccination history": "کد QR سابقه واکسیناسیون شما",
+  "Show this code to a clinic or health worker. When they scan it, they’ll see the vaccines you choose below in their browser.": "این کد را به درمانگاه یا کادر درمان نشان دهید. با اسکن آن، واکسن‌هایی را که در پایین انتخاب می‌کنید در مرورگر خود می‌بینند.",
+  "Choose at least one vaccine to share.": "دست‌کم یک واکسن برای اشتراک انتخاب کنید.",
+  "Too many vaccines for one code. Choose fewer.": "واکسن‌ها برای یک کد زیاد است. تعداد کمتری انتخاب کنید.",
+  "Vaccines to include": "واکسن‌های مورد نظر",
+  "{n} dose": "{n} دوز",
+  "{n} doses": "{n} دوز",
+  "This is a copy of what {provider} shared with you, not an official vaccination certificate. Where proof of vaccination is required, such as yellow fever at some borders, show the certificate from your vaccination centre.": "این نسخه‌ای از اطلاعاتی است که {provider} با شما به اشتراک گذاشته و گواهی رسمی واکسیناسیون نیست. هرجا مدرک واکسیناسیون لازم است، مثل تب زرد در برخی مرزها، گواهی مرکز واکسیناسیون خود را نشان دهید.",
+  "Vaccination history": "سابقه واکسیناسیون",
+  "Not an official vaccination certificate": "گواهی رسمی واکسیناسیون نیست",
+  "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "این نسخه را بیمار از پرونده سلامت خود به اشتراک گذاشته است. قابل تأیید نیست و مدرک واکسیناسیون برای سفر به شمار نمی‌آید.",
+  "Download (FHIR JSON)": "دانلود (FHIR JSON)",
 };

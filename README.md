@@ -156,6 +156,29 @@ Under **Share or download your summary**, *Share summary with provider* opens a 
 
 The summary travels inside the link, after the `#` (compressed JSON, see `src/ips/summary.ts`). Browsers never send that part to a server, so nothing is uploaded or stored, and the `/ips` page needs no sign-in. The trade-offs: anyone who scans the code can read it, it can't be revoked or expire, and it has to stay small enough to scan (older results are dropped if needed). A production deployment would more likely use [SMART Health Links](https://docs.smarthealthit.org/smart-health-links/), with an encrypted payload hosted by the provider.
 
+## Sharing a vaccination history
+
+On **Immunizations**, *Share vaccination history* opens a QR code with the person's completed
+vaccinations, for a clinic, travel clinic or health worker (after moving country, for catch-up
+vaccination, or at a migrant health check). People choose which vaccines to include: all are
+ticked to start with, and the code updates as they untick any. A vaccine history can reveal
+sensitive things, such as hepatitis B or rabies treatment.
+
+The code opens `/vaccinations`, which works like `/ips`: no sign-in, data only in the link
+(`src/ips/vaccinations.ts`, same compression), print, and download as a FHIR `collection` Bundle
+(Patient plus Immunization resources, `primarySource: false`). Only name and birth date are shared
+about the person. Each dose carries vaccine, date, dose number, lot, manufacturer, place and the
+vaccine code.
+
+**It is not a vaccination certificate, and the app says so** in the sheet and as the first thing
+on the shared page. Proof of vaccination for travel is the WHO International Certificate of
+Vaccination or Prophylaxis (ICVP). Its digital form must be signed by an issuer the country has
+authorised through WHO's Global Digital Health Certification Network (GDHCN), with one signed QR
+code per dose. A patient-side app can't sign records. If a provider or registry starts issuing
+signed credentials (digital ICVP or SMART Health Cards), the next step is for the app to fetch and
+show those signed codes unchanged, like a wallet, rather than generating its own. Never style the
+shared page like the yellow card or use WHO marks.
+
 ## Languages
 
 The interface is available in 18 languages: English, German, Spanish, French, Indonesian, Swahili, Portuguese (Brazil), Vietnamese, Turkish, Russian, Hindi, Bengali, Simplified Chinese, Japanese, Korean, Arabic, Persian and Urdu. People pick a language in **Settings → Language** or on the sign-in page; the app starts in the browser’s language when it is one of these, and remembers the choice on the device.

@@ -244,6 +244,20 @@ const fr: Dict = {
   "Open-source licence": "Licence open source",
   "MPL 2.0 · version {v}": "MPL 2.0 · version {v}",
   "Sign out": "Se déconnecter",
+  // Vaccination history sharing
+  "Share vaccination history": "Partager l’historique vaccinal",
+  "QR code for your vaccination history": "QR code de votre historique vaccinal",
+  "Show this code to a clinic or health worker. When they scan it, they’ll see the vaccines you choose below in their browser.": "Montrez ce code à une clinique ou à un professionnel de santé. En le scannant, il verra dans son navigateur les vaccins que vous choisissez ci-dessous.",
+  "Choose at least one vaccine to share.": "Choisissez au moins un vaccin à partager.",
+  "Too many vaccines for one code. Choose fewer.": "Trop de vaccins pour un seul code. Choisissez-en moins.",
+  "Vaccines to include": "Vaccins à inclure",
+  "{n} dose": "{n} dose",
+  "{n} doses": "{n} doses",
+  "This is a copy of what {provider} shared with you, not an official vaccination certificate. Where proof of vaccination is required, such as yellow fever at some borders, show the certificate from your vaccination centre.": "Ceci est une copie de ce que {provider} a partagé avec vous, pas un certificat de vaccination officiel. Lorsqu’une preuve de vaccination est exigée, comme pour la fièvre jaune à certaines frontières, présentez le certificat de votre centre de vaccination.",
+  "Vaccination history": "Historique vaccinal",
+  "Not an official vaccination certificate": "Pas un certificat de vaccination officiel",
+  "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "Cette copie a été partagée par le patient depuis son dossier de santé. Elle ne peut pas être vérifiée et ne constitue pas une preuve de vaccination pour voyager.",
+  "Download (FHIR JSON)": "Télécharger (FHIR JSON)",
 };
 
 const es: Dict = {
@@ -473,6 +487,20 @@ const es: Dict = {
   "Open-source licence": "Licencia de código abierto",
   "MPL 2.0 · version {v}": "MPL 2.0 · versión {v}",
   "Sign out": "Cerrar sesión",
+  // Vaccination history sharing
+  "Share vaccination history": "Compartir historial de vacunas",
+  "QR code for your vaccination history": "Código QR de tu historial de vacunas",
+  "Show this code to a clinic or health worker. When they scan it, they’ll see the vaccines you choose below in their browser.": "Muestra este código a una clínica o a un profesional de la salud. Al escanearlo, verá en su navegador las vacunas que elijas abajo.",
+  "Choose at least one vaccine to share.": "Elige al menos una vacuna para compartir.",
+  "Too many vaccines for one code. Choose fewer.": "Demasiadas vacunas para un solo código. Elige menos.",
+  "Vaccines to include": "Vacunas que incluir",
+  "{n} dose": "{n} dosis",
+  "{n} doses": "{n} dosis",
+  "This is a copy of what {provider} shared with you, not an official vaccination certificate. Where proof of vaccination is required, such as yellow fever at some borders, show the certificate from your vaccination centre.": "Esta es una copia de lo que {provider} compartió contigo, no un certificado de vacunación oficial. Cuando se exija prueba de vacunación, como la fiebre amarilla en algunas fronteras, muestra el certificado de tu centro de vacunación.",
+  "Vaccination history": "Historial de vacunas",
+  "Not an official vaccination certificate": "No es un certificado de vacunación oficial",
+  "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "Esta copia la compartió el paciente desde su historia clínica. No se puede verificar y no sirve como prueba de vacunación para viajar.",
+  "Download (FHIR JSON)": "Descargar (FHIR JSON)",
 };
 
 const pt: Dict = {
@@ -702,6 +730,20 @@ const pt: Dict = {
   "Open-source licence": "Licença de código aberto",
   "MPL 2.0 · version {v}": "MPL 2.0 · versão {v}",
   "Sign out": "Sair",
+  // Vaccination history sharing
+  "Share vaccination history": "Compartilhar histórico de vacinas",
+  "QR code for your vaccination history": "QR code do seu histórico de vacinas",
+  "Show this code to a clinic or health worker. When they scan it, they’ll see the vaccines you choose below in their browser.": "Mostre este código a uma clínica ou profissional de saúde. Ao escaneá-lo, ele verá no navegador as vacinas que você escolher abaixo.",
+  "Choose at least one vaccine to share.": "Escolha pelo menos uma vacina para compartilhar.",
+  "Too many vaccines for one code. Choose fewer.": "Vacinas demais para um único código. Escolha menos.",
+  "Vaccines to include": "Vacinas a incluir",
+  "{n} dose": "{n} dose",
+  "{n} doses": "{n} doses",
+  "This is a copy of what {provider} shared with you, not an official vaccination certificate. Where proof of vaccination is required, such as yellow fever at some borders, show the certificate from your vaccination centre.": "Esta é uma cópia do que {provider} compartilhou com você, não um certificado de vacinação oficial. Quando for exigida prova de vacinação, como a de febre amarela em algumas fronteiras, apresente o certificado do seu posto de vacinação.",
+  "Vaccination history": "Histórico de vacinas",
+  "Not an official vaccination certificate": "Não é um certificado de vacinação oficial",
+  "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "Esta cópia foi compartilhada pelo paciente a partir do seu prontuário. Não pode ser verificada e não é prova de vacinação para viagem.",
+  "Download (FHIR JSON)": "Baixar (FHIR JSON)",
 };
 
 const zh: Dict = {
@@ -931,6 +973,20 @@ const zh: Dict = {
   "Open-source licence": "开源许可证",
   "MPL 2.0 · version {v}": "MPL 2.0 · 版本 {v}",
   "Sign out": "退出登录",
+  // Vaccination history sharing
+  "Share vaccination history": "分享疫苗接种记录",
+  "QR code for your vaccination history": "您的疫苗接种记录二维码",
+  "Show this code to a clinic or health worker. When they scan it, they’ll see the vaccines you choose below in their browser.": "请向诊所或医务人员出示此二维码。扫描后，对方会在浏览器中看到您在下方选择的疫苗。",
+  "Choose at least one vaccine to share.": "请至少选择一种疫苗进行分享。",
+  "Too many vaccines for one code. Choose fewer.": "疫苗太多，无法放入一个二维码。请少选一些。",
+  "Vaccines to include": "要包含的疫苗",
+  "{n} dose": "{n}剂",
+  "{n} doses": "{n}剂",
+  "This is a copy of what {provider} shared with you, not an official vaccination certificate. Where proof of vaccination is required, such as yellow fever at some borders, show the certificate from your vaccination centre.": "这是{provider}与您共享的记录副本，不是官方疫苗接种证书。如需接种证明（例如部分边境要求的黄热病疫苗证明），请出示接种单位签发的证书。",
+  "Vaccination history": "疫苗接种记录",
+  "Not an official vaccination certificate": "不是官方疫苗接种证书",
+  "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "此副本由患者从其健康记录中分享，无法验证，不能作为旅行的疫苗接种证明。",
+  "Download (FHIR JSON)": "下载（FHIR JSON）",
 };
 
 const ru: Dict = {
@@ -1164,6 +1220,21 @@ const ru: Dict = {
   "Open-source licence": "Лицензия open source",
   "MPL 2.0 · version {v}": "MPL 2.0 · версия {v}",
   "Sign out": "Выйти",
+  // Vaccination history sharing
+  "Share vaccination history": "Поделиться историей прививок",
+  "QR code for your vaccination history": "QR-код вашей истории прививок",
+  "Show this code to a clinic or health worker. When they scan it, they’ll see the vaccines you choose below in their browser.": "Покажите этот код в клинике или медработнику. После сканирования они увидят в браузере прививки, выбранные вами ниже.",
+  "Choose at least one vaccine to share.": "Выберите хотя бы одну прививку.",
+  "Too many vaccines for one code. Choose fewer.": "Слишком много прививок для одного кода. Выберите меньше.",
+  "Vaccines to include": "Какие прививки включить",
+  "{n} dose": "{n} доза",
+  "{n} doses": "{n} доз",
+  "This is a copy of what {provider} shared with you, not an official vaccination certificate. Where proof of vaccination is required, such as yellow fever at some borders, show the certificate from your vaccination centre.": "Это копия того, чем с вами поделилась организация {provider}, а не официальный сертификат о вакцинации. Если требуется подтверждение прививки, например от жёлтой лихорадки на некоторых границах, предъявите сертификат из вашего прививочного пункта.",
+  "Vaccination history": "История прививок",
+  "Not an official vaccination certificate": "Не официальный сертификат о вакцинации",
+  "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "Эту копию передал пациент из своей медицинской карты. Её нельзя проверить, и она не подтверждает вакцинацию для поездок.",
+  "Download (FHIR JSON)": "Скачать (FHIR JSON)",
+  "{n} doses|few": "{n} дозы",
 };
 
 const hi: Dict = {
@@ -1393,6 +1464,20 @@ const hi: Dict = {
   "Open-source licence": "ओपन-सोर्स लाइसेंस",
   "MPL 2.0 · version {v}": "MPL 2.0 · संस्करण {v}",
   "Sign out": "साइन आउट",
+  // Vaccination history sharing
+  "Share vaccination history": "टीकाकरण इतिहास शेयर करें",
+  "QR code for your vaccination history": "आपके टीकाकरण इतिहास का QR कोड",
+  "Show this code to a clinic or health worker. When they scan it, they’ll see the vaccines you choose below in their browser.": "यह कोड किसी क्लिनिक या स्वास्थ्यकर्मी को दिखाएँ। स्कैन करने पर वे अपने ब्राउज़र में नीचे चुने गए टीके देखेंगे।",
+  "Choose at least one vaccine to share.": "शेयर करने के लिए कम से कम एक टीका चुनें।",
+  "Too many vaccines for one code. Choose fewer.": "एक कोड के लिए टीके बहुत ज़्यादा हैं। कम चुनें।",
+  "Vaccines to include": "शामिल करने वाले टीके",
+  "{n} dose": "{n} खुराक",
+  "{n} doses": "{n} खुराकें",
+  "This is a copy of what {provider} shared with you, not an official vaccination certificate. Where proof of vaccination is required, such as yellow fever at some borders, show the certificate from your vaccination centre.": "यह {provider} द्वारा आपसे शेयर की गई जानकारी की कॉपी है, आधिकारिक टीकाकरण प्रमाणपत्र नहीं। जहाँ टीकाकरण का प्रमाण ज़रूरी हो, जैसे कुछ सीमाओं पर पीत ज्वर, वहाँ अपने टीकाकरण केंद्र का प्रमाणपत्र दिखाएँ।",
+  "Vaccination history": "टीकाकरण इतिहास",
+  "Not an official vaccination certificate": "आधिकारिक टीकाकरण प्रमाणपत्र नहीं",
+  "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "यह कॉपी मरीज़ ने अपने स्वास्थ्य रिकॉर्ड से शेयर की है। इसकी पुष्टि नहीं की जा सकती और यह यात्रा के लिए टीकाकरण का प्रमाण नहीं है।",
+  "Download (FHIR JSON)": "डाउनलोड करें (FHIR JSON)",
 };
 
 const ar: Dict = {
@@ -1634,6 +1719,22 @@ const ar: Dict = {
   "Open-source licence": "ترخيص مفتوح المصدر",
   "MPL 2.0 · version {v}": "MPL 2.0 · الإصدار {v}",
   "Sign out": "تسجيل الخروج",
+  // Vaccination history sharing
+  "Share vaccination history": "مشاركة سجل التطعيمات",
+  "QR code for your vaccination history": "رمز QR لسجل تطعيماتك",
+  "Show this code to a clinic or health worker. When they scan it, they’ll see the vaccines you choose below in their browser.": "اعرض هذا الرمز على عيادة أو عامل صحي. عند مسحه سيرى في متصفحه التطعيمات التي تختارها أدناه.",
+  "Choose at least one vaccine to share.": "اختر تطعيمًا واحدًا على الأقل للمشاركة.",
+  "Too many vaccines for one code. Choose fewer.": "التطعيمات كثيرة جدًا لرمز واحد. اختر عددًا أقل.",
+  "Vaccines to include": "التطعيمات المضمّنة",
+  "{n} dose": "جرعة واحدة",
+  "{n} doses": "{n} جرعة",
+  "This is a copy of what {provider} shared with you, not an official vaccination certificate. Where proof of vaccination is required, such as yellow fever at some borders, show the certificate from your vaccination centre.": "هذه نسخة مما شاركه {provider} معك، وليست شهادة تطعيم رسمية. حين يُطلب إثبات التطعيم، مثل الحمى الصفراء عند بعض الحدود، اعرض الشهادة الصادرة عن مركز التطعيم.",
+  "Vaccination history": "سجل التطعيمات",
+  "Not an official vaccination certificate": "ليست شهادة تطعيم رسمية",
+  "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "شارك المريض هذه النسخة من سجله الصحي. لا يمكن التحقق منها وليست إثباتًا للتطعيم لأغراض السفر.",
+  "Download (FHIR JSON)": "تنزيل (FHIR JSON)",
+  "{n} doses|two": "جرعتان",
+  "{n} doses|few": "{n} جرعات",
 };
 
 const ur: Dict = {
@@ -1863,6 +1964,20 @@ const ur: Dict = {
   "Open-source licence": "اوپن سورس لائسنس",
   "MPL 2.0 · version {v}": "MPL 2.0 · ورژن {v}",
   "Sign out": "سائن آؤٹ",
+  // Vaccination history sharing
+  "Share vaccination history": "ویکسینیشن کی تاریخ شیئر کریں",
+  "QR code for your vaccination history": "آپ کی ویکسینیشن کی تاریخ کا QR کوڈ",
+  "Show this code to a clinic or health worker. When they scan it, they’ll see the vaccines you choose below in their browser.": "یہ کوڈ کسی کلینک یا ہیلتھ ورکر کو دکھائیں۔ اسکین کرنے پر وہ اپنے براؤزر میں نیچے منتخب کردہ ویکسینز دیکھیں گے۔",
+  "Choose at least one vaccine to share.": "شیئر کرنے کے لیے کم از کم ایک ویکسین منتخب کریں۔",
+  "Too many vaccines for one code. Choose fewer.": "ایک کوڈ کے لیے ویکسینز بہت زیادہ ہیں۔ کم منتخب کریں۔",
+  "Vaccines to include": "شامل کی جانے والی ویکسینز",
+  "{n} dose": "{n} خوراک",
+  "{n} doses": "{n} خوراکیں",
+  "This is a copy of what {provider} shared with you, not an official vaccination certificate. Where proof of vaccination is required, such as yellow fever at some borders, show the certificate from your vaccination centre.": "یہ اس معلومات کی کاپی ہے جو {provider} نے آپ سے شیئر کی، سرکاری ویکسینیشن سرٹیفکیٹ نہیں۔ جہاں ویکسینیشن کا ثبوت ضروری ہو، جیسے بعض سرحدوں پر زرد بخار، وہاں اپنے ویکسینیشن سینٹر کا سرٹیفکیٹ دکھائیں۔",
+  "Vaccination history": "ویکسینیشن کی تاریخ",
+  "Not an official vaccination certificate": "سرکاری ویکسینیشن سرٹیفکیٹ نہیں",
+  "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "یہ کاپی مریض نے اپنے ہیلتھ ریکارڈ سے شیئر کی ہے۔ اس کی تصدیق نہیں ہو سکتی اور یہ سفر کے لیے ویکسینیشن کا ثبوت نہیں۔",
+  "Download (FHIR JSON)": "ڈاؤن لوڈ کریں (FHIR JSON)",
 };
 
 const vi: Dict = {
@@ -2092,6 +2207,20 @@ const vi: Dict = {
   "Open-source licence": "Giấy phép mã nguồn mở",
   "MPL 2.0 · version {v}": "MPL 2.0 · phiên bản {v}",
   "Sign out": "Đăng xuất",
+  // Vaccination history sharing
+  "Share vaccination history": "Chia sẻ lịch sử tiêm chủng",
+  "QR code for your vaccination history": "Mã QR lịch sử tiêm chủng của bạn",
+  "Show this code to a clinic or health worker. When they scan it, they’ll see the vaccines you choose below in their browser.": "Hãy đưa mã này cho phòng khám hoặc nhân viên y tế. Khi quét, họ sẽ thấy các vắc-xin bạn chọn bên dưới trên trình duyệt.",
+  "Choose at least one vaccine to share.": "Hãy chọn ít nhất một vắc-xin để chia sẻ.",
+  "Too many vaccines for one code. Choose fewer.": "Quá nhiều vắc-xin cho một mã. Hãy chọn ít hơn.",
+  "Vaccines to include": "Vắc-xin cần đưa vào",
+  "{n} dose": "{n} liều",
+  "{n} doses": "{n} liều",
+  "This is a copy of what {provider} shared with you, not an official vaccination certificate. Where proof of vaccination is required, such as yellow fever at some borders, show the certificate from your vaccination centre.": "Đây là bản sao những gì {provider} đã chia sẻ với bạn, không phải giấy chứng nhận tiêm chủng chính thức. Khi cần chứng minh tiêm chủng, như sốt vàng da tại một số cửa khẩu, hãy xuất trình giấy chứng nhận của cơ sở tiêm chủng.",
+  "Vaccination history": "Lịch sử tiêm chủng",
+  "Not an official vaccination certificate": "Không phải giấy chứng nhận tiêm chủng chính thức",
+  "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "Bản sao này do người bệnh chia sẻ từ hồ sơ sức khỏe của họ. Không thể xác minh và không phải bằng chứng tiêm chủng để đi lại quốc tế.",
+  "Download (FHIR JSON)": "Tải xuống (FHIR JSON)",
 };
 
 import { bn } from "./locales/bn";

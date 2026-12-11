@@ -228,4 +228,18 @@ export const ko: Dict = {
   "Open-source licence": "오픈소스 라이선스",
   "MPL 2.0 · version {v}": "MPL 2.0 · 버전 {v}",
   "Sign out": "로그아웃",
+  // Vaccination history sharing
+  "Share vaccination history": "예방접종 기록 공유",
+  "QR code for your vaccination history": "예방접종 기록 QR 코드",
+  "Show this code to a clinic or health worker. When they scan it, they’ll see the vaccines you choose below in their browser.": "이 코드를 병원이나 의료진에게 보여 주세요. 스캔하면 아래에서 선택한 백신이 브라우저에 표시됩니다.",
+  "Choose at least one vaccine to share.": "공유할 백신을 하나 이상 선택하세요.",
+  "Too many vaccines for one code. Choose fewer.": "백신이 너무 많아 코드 하나에 담을 수 없습니다. 더 적게 선택하세요.",
+  "Vaccines to include": "포함할 백신",
+  "{n} dose": "{n}회",
+  "{n} doses": "{n}회",
+  "This is a copy of what {provider} shared with you, not an official vaccination certificate. Where proof of vaccination is required, such as yellow fever at some borders, show the certificate from your vaccination centre.": "{provider}에서 공유한 기록의 사본이며, 공식 예방접종 증명서가 아닙니다. 일부 국경의 황열처럼 접종 증명이 필요한 경우에는 접종 기관에서 발급한 증명서를 제시하세요.",
+  "Vaccination history": "예방접종 기록",
+  "Not an official vaccination certificate": "공식 예방접종 증명서가 아님",
+  "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "환자가 자신의 건강 기록에서 공유한 사본입니다. 진위를 확인할 수 없으며 여행용 예방접종 증명이 아닙니다.",
+  "Download (FHIR JSON)": "다운로드(FHIR JSON)",
 };
