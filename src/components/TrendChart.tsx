@@ -1,8 +1,10 @@
 import { Box, useMediaQuery } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import { t } from "../i18n";
+import { decimalsOf, formatNumber } from "../fhir/numbers";
 
-interface Point { label: string; value: number }
+/** `value` is exact and places the point; `text` is the rounded value written above it. */
+interface Point { label: string; value: number; text?: string }
 
 /** Line chart of one result over time, with the lab's typical range shaded. */
 export default function TrendChart({ points, low, high, unit, height = 200 }: { points: Point[]; low?: number; high?: number; unit: string; height?: number }) {
@@ -24,21 +26,21 @@ export default function TrendChart({ points, low, high, unit, height = 200 }: { 
   const last = points.length - 1;
   return (
     <Box component="figure" dir="ltr" sx={{ m: 0 }}>
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={`${t("Trend")}: ${points.map((p) => `${p.label} ${p.value} ${unit}`).join(", ")}`}>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={`${t("Trend")}: ${points.map((p) => `${p.label} ${p.text ?? p.value} ${unit}`).join(", ")}`}>
         {(low !== undefined || high !== undefined) && (
           <rect x={padL} y={bandTop} width={W - padL - padR} height={Math.max(0, bandBottom - bandTop)} fill={r.secondaryContainer} opacity={0.6} />
         )}
         {ticks.map((t) => (
           <g key={t}>
             <line x1={padL} x2={W - padR} y1={y(t)} y2={y(t)} stroke={r.outlineVariant} />
-            <text x={4} y={y(t) + 4} fontSize={11} fill={r.onSurfaceVariant}>{t}</text>
+            <text x={4} y={y(t) + 4} fontSize={11} fill={r.onSurfaceVariant}>{formatNumber(t, decimalsOf(t))}</text>
           </g>
         ))}
         <path d={path} fill="none" stroke={r.primary} strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" />
         {points.map((p, i) => (
           <g key={i}>
             <circle cx={x(i)} cy={y(p.value)} r={i === last ? 6 : 4} fill={i === last ? r.error : r.primary} stroke={r.surfaceContainerLow} strokeWidth={2} />
-            <text x={x(i)} y={y(p.value) - 12} fontSize={12} textAnchor="middle" fill={i === last ? r.onSurface : r.onSurfaceVariant} fontWeight={i === last ? 600 : 400}>{p.value}</text>
+            <text x={x(i)} y={y(p.value) - 12} fontSize={12} textAnchor="middle" fill={i === last ? r.onSurface : r.onSurfaceVariant} fontWeight={i === last ? 600 : 400}>{p.text ?? formatNumber(p.value, decimalsOf(p.value))}</text>
             <text x={x(i)} y={H - 8} fontSize={11} textAnchor="middle" fill={r.onSurfaceVariant}>{p.label}</text>
           </g>
         ))}

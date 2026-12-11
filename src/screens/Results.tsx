@@ -81,7 +81,7 @@ export function ResultDetail() {
     .filter((h) => h.value !== null)
     .slice(0, 12)
     .reverse()
-    .map((h) => ({ label: formatDate(h.rawDate, { month: "short", year: "2-digit" }), value: h.value as number }));
+    .map((h) => ({ label: formatDate(h.rawDate, { month: "short", year: "2-digit" }), value: h.value as number, text: h.valueText }));
   return (
     <Page title={latest.name} back>
       <Stack spacing={1}>

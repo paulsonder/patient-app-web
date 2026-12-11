@@ -6,6 +6,7 @@ import { Card, EmptyState, IconBubble, LoadingRows, Note, Row, StatusChip } from
 import LanguageMenu from "../components/LanguageMenu";
 import { decodeSummary, toIpsBundle, type Summary } from "../ips/summary";
 import { formatDate, MED_STATUS, type Tone } from "../fhir/mappers";
+import { formatSharedResult } from "../fhir/numbers";
 import { t } from "../i18n";
 
 const SEX: Record<string, string> = { male: "Sex: male", female: "Sex: female", other: "Sex: other", unknown: "Sex: unknown" };
@@ -101,8 +102,9 @@ export default function SharedSummary() {
           </Section>
 
           <Section title={t("Results")} icon={<Science />} empty={!s.r.length}>
-            {s.r.map(([name, value, unit, interp, date, range], i) => {
+            {s.r.map(([name, rawValue, unit, interp, date, rawRange], i) => {
               const flag = FLAG[interp];
+              const { value, range } = formatSharedResult(rawValue, rawRange);
               return <Row key={i} icon={<Science />} title={name} subtitle={[`${value} ${unit}`.trim(), formatDate(date), range && t("Typical range {range}", { range })].filter(Boolean).join(" · ")}
                 trailing={flag ? <StatusChip tone={flag[1]} label={t(flag[0])} /> : undefined} />;
             })}
