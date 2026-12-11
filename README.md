@@ -168,6 +168,61 @@ Only the interface is translated. Everything from the health record (names, cond
 
 Strings live in `src/i18n/strings.ts` (the newer languages in `src/i18n/locales/`), keyed by the English text. Use `t("English text", { placeholder })` in components and mappers; a key missing from a language falls back to English. For counts, use `tn(n, "{n} result", "{n} results")`; languages with extra plural forms add them as `"{n} results|few"` (see Russian).
 
+## Numbers in results
+
+Lab systems send values with whatever precision they store, and test servers often send far
+more than a lab could measure (the SMART sandbox sends values like `78.24450178609376 mg/dL`).
+The app rounds values **for display only**, in `src/fhir/numbers.ts`:
+
+1. **Never more decimals than the lab sent.** `5.4` stays `5.4`. (JSON can't keep trailing zeros,
+   so a lab's `5.0` arrives as `5` and is shown as `5`.)
+2. **With a reference range, as many decimals as the range's limits use**, but at least 2
+   significant figures. Against `70–99 mg/dL`, `78.2445…` shows as `78`; against `0–1`, `0.45`
+   stays `0.45`. **Without a range, 3 significant figures**: `78.2`, `0.0346`, `1235`.
+3. **Never round across a range limit.** If rounding would move a value onto the other side of a
+   limit, more decimals are kept: `99.4` against `70–99` shows as `99.4` (flagged High), not `99`.
+
+What is **not** rounded:
+
+- High/Low flags are worked out from the exact value (or taken from the lab's own interpretation).
+- Trend charts plot exact values; only the numbers written on the chart are rounded.
+- Reference range limits keep the lab's precision. A range the lab sends as text is shown as written.
+- The shared summary link and the FHIR IPS download carry the exact values; the `/ips` page applies
+  the same display rules.
+
+### Number formats by language
+
+Values use the selected language's decimal mark through `Intl.NumberFormat`, always with
+Western (0–9) digits and no thousands separators. Lab values rarely need separators, and "4.500"
+or "4,500" is easy to misread as a decimal by someone used to the other convention.
+
+| Language | Intl locale | Decimal mark | Digits | 1234.5 shows as |
+| --- | --- | --- | --- | --- |
+| English | `en` | point | 0–9 | 1234.5 |
+| Deutsch | `de-DE` | comma | 0–9 | 1234,5 |
+| Español | `es` | comma | 0–9 | 1234,5 |
+| Français | `fr` | comma | 0–9 | 1234,5 |
+| Bahasa Indonesia | `id-ID` | comma | 0–9 | 1234,5 |
+| Kiswahili | `sw` | point | 0–9 | 1234.5 |
+| Português | `pt-BR` | comma | 0–9 | 1234,5 |
+| Tiếng Việt | `vi-VN` | comma | 0–9 | 1234,5 |
+| Türkçe | `tr-TR` | comma | 0–9 | 1234,5 |
+| Русский | `ru-RU` | comma | 0–9 | 1234,5 |
+| हिन्दी | `hi-IN` | point | 0–9 | 1234.5 |
+| বাংলা | `bn-BD-u-nu-latn` | point | 0–9 (Bengali digits switched off) | 1234.5 |
+| 中文（简体） | `zh-CN` | point | 0–9 | 1234.5 |
+| 日本語 | `ja-JP` | point | 0–9 | 1234.5 |
+| 한국어 | `ko-KR` | point | 0–9 | 1234.5 |
+| العربية | `ar-u-nu-latn` | point | 0–9 (Arabic-Indic digits switched off) | 1234.5 |
+| فارسی | `fa-IR-u-ca-gregory-nu-latn` | point | 0–9 (Persian digits switched off) | 1234.5 |
+| اردو | `ur-PK` | point | 0–9 | 1234.5 |
+
+Arabic, Persian and Bengali would use their own digits by default. The app switches them to
+Western digits so values match printed lab reports and the numbers in the record, and so a page
+never mixes two digit systems. In right-to-left languages, values are wrapped as left-to-right
+text so the number and its unit stay in order. The table is checked by `src/fhir/numbers.test.ts`:
+update both if you add a language or change a locale.
+
 ## Privacy and safety
 
 - Read-only: the app never writes to the provider's system

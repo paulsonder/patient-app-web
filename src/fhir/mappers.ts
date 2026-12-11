@@ -1,6 +1,7 @@
 // Turn FHIR R4 resources into small view models. Every mapper must cope with
 // missing fields: servers vary a lot in what they fill in.
 import { localeTag, t, tn } from "../i18n";
+import { formatLimit, formatResult } from "./numbers";
 
 export type Tone = "error" | "warning" | "success" | "neutral" | "info";
 
@@ -127,7 +128,9 @@ export function toPrescription(m: fhir4.MedicationRequest): PrescriptionVM {
 
 // ---------- lab results ----------
 export interface ResultVM {
-  id: string; name: string; code: string; value: number | null; display: string; unit: string;
+  id: string; name: string; code: string;
+  /** Exact value from the server (for flags and charts); `valueText` is it rounded for reading. */
+  value: number | null; valueText: string; display: string; unit: string;
   date: string; rawDate: string; flag: string; flagCode: "H" | "L" | "A" | "N" | ""; tone: Tone; range: string; low?: number; high?: number; lab: string;
 }
 export function toResult(o: fhir4.Observation): ResultVM {
@@ -141,13 +144,16 @@ export function toResult(o: fhir4.Observation): ResultVM {
   if (!interp && v !== null) interp = high !== undefined && v > high ? "H" : low !== undefined && v < low ? "L" : low !== undefined || high !== undefined ? "N" : undefined;
   const flagged = interp === "H" || interp === "HH" || interp === "L" || interp === "LL" || interp === "A";
   const flagCode = interp === "H" || interp === "HH" ? "H" : interp === "L" || interp === "LL" ? "L" : interp === "A" ? "A" : interp === "N" ? "N" : "";
-  const range = rr?.text ?? (low !== undefined && high !== undefined ? `${low}–${high} ${unit}` : high !== undefined ? `< ${high} ${unit}` : low !== undefined ? `> ${low} ${unit}` : "");
+  const lim = (x: number) => formatLimit(x);
+  const range = rr?.text ?? (low !== undefined && high !== undefined ? `${lim(low)}–${lim(high)} ${unit}` : high !== undefined ? `< ${lim(high)} ${unit}` : low !== undefined ? `> ${lim(low)} ${unit}` : "");
+  const valueText = v !== null ? formatResult(v, low, high) : "";
   return {
     id: o.id ?? "",
     name: text(o.code),
     code: o.code?.coding?.[0]?.code ?? text(o.code),
     value: v,
-    display: v !== null ? `${v} ${unit}`.trim() : o.valueString ?? (o.valueCodeableConcept ? text(o.valueCodeableConcept) : "—"),
+    valueText,
+    display: v !== null ? `${valueText} ${unit}`.trim() : o.valueString ?? (o.valueCodeableConcept ? text(o.valueCodeableConcept) : "—"),
     unit,
     date: formatDate(o.effectiveDateTime ?? o.issued),
     rawDate: o.effectiveDateTime ?? o.issued ?? "",
