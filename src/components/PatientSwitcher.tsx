@@ -5,17 +5,13 @@ import { useTheme } from "@mui/material/styles";
 import { useLocation, useNavigate } from "react-router-dom";
 import { usePatients, useSession, useSource } from "../session";
 import { initials } from "../fhir/mappers";
+import { avatarColours } from "../theme/tokens";
 import { Note } from "./ui";
 import { t } from "../i18n";
 
-/** Avatar colours by position in the list: you, then each person you can view. */
+/** Avatar colours by position in the list: you, then each person you can view (see `avatarColours`). */
 export function useAvatarColours() {
-  const r = useTheme().roles;
-  return [
-    [r.primaryContainer, r.onPrimaryContainer],
-    [r.tertiaryContainer, r.onTertiaryContainer],
-    [r.secondaryContainer, r.onSecondaryContainer],
-  ] as const;
+  return avatarColours[useTheme().palette.mode === "dark" ? "dark" : "light"];
 }
 
 export function PersonAvatar({ name, index, size = 40 }: { name: string; index: number; size?: number }) {

@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--primary:#005eb8;--on-primary:#ffffff;--primary-container:#ccdff1;--on-primary-container:#003087;--secondary:#4c6272;--on-secondary:#ffffff;--secondary-container:#ccdff1;--on-secondary-container:#003087;--tertiary-container:#fff1d2;--on-tertiary-container:#664a0b;--error:#d5281b;--error-container:#f7d4d1;--on-error-container:#801810;--success-container:#cce5d8;--on-success-container:#004c23;--primary-button:#007f3b;--on-primary-button:#ffffff;--surface:#f0f4f5;--on-surface:#212b32;--on-surface-variant:#4c6272;--surface-container:#ffffff;--surface-container-low:#ffffff;--surface-container-high:#e8edee;--surface-container-highest:#d8dde0;--outline:#768692;--outline-variant:#d8dde0;;color-scheme:light}
-[data-theme="dark"]{--primary:#9ccaff;--on-primary:#00315f;--primary-container:#173e66;--on-primary-container:#d3e5ff;--secondary:#b0c6d6;--on-secondary:#1b3442;--secondary-container:#1f3b58;--on-secondary-container:#d3e5ff;--tertiary-container:#4d3a0c;--on-tertiary-container:#ffe08c;--error:#ffb4ab;--error-container:#6b1d16;--on-error-container:#ffdad5;--success-container:#123f27;--on-success-container:#b2ecc8;--primary-button:#007f3b;--on-primary-button:#ffffff;--surface:#0f1417;--on-surface:#e2e7ea;--on-surface-variant:#b3c0c9;--surface-container:#1a2125;--surface-container-low:#1a2125;--surface-container-high:#263036;--surface-container-highest:#323d44;--outline:#8a99a4;--outline-variant:#3a464e;;color-scheme:dark}
+:root{--primary:#005eb8;--on-primary:#ffffff;--primary-container:#ccdff1;--on-primary-container:#003087;--secondary:#4c6272;--on-secondary:#ffffff;--secondary-container:#ccdff1;--on-secondary-container:#003087;--tertiary-container:#fff1d2;--on-tertiary-container:#664a0b;--error:#d5281b;--error-container:#f7d4d1;--on-error-container:#801810;--success-container:#cce5d8;--on-success-container:#004c23;--primary-button:#007f3b;--on-primary-button:#ffffff;--surface:#f0f4f5;--on-surface:#212b32;--on-surface-variant:#4c6272;--surface-container:#ffffff;--surface-container-low:#ffffff;--surface-container-high:#e8edee;--surface-container-highest:#d8dde0;--outline:#768692;--outline-variant:#d8dde0;;--avatar-0:#e9ddff;--on-avatar-0:#4a2a8a;--avatar-1:#c8ece9;--on-avatar-1:#00504b;--avatar-2:#fbd7ec;--on-avatar-2:#7a1d58;--avatar-3:#ffdcc6;--on-avatar-3:#7a3300;--avatar-4:#e2eebb;--on-avatar-4:#3c4a00;--avatar-5:#dde0ff;--on-avatar-5:#2f3b8f;color-scheme:light}
+[data-theme="dark"]{--primary:#9ccaff;--on-primary:#00315f;--primary-container:#173e66;--on-primary-container:#d3e5ff;--secondary:#b0c6d6;--on-secondary:#1b3442;--secondary-container:#1f3b58;--on-secondary-container:#d3e5ff;--tertiary-container:#4d3a0c;--on-tertiary-container:#ffe08c;--error:#ffb4ab;--error-container:#6b1d16;--on-error-container:#ffdad5;--success-container:#123f27;--on-success-container:#b2ecc8;--primary-button:#007f3b;--on-primary-button:#ffffff;--surface:#0f1417;--on-surface:#e2e7ea;--on-surface-variant:#b3c0c9;--surface-container:#1a2125;--surface-container-low:#1a2125;--surface-container-high:#263036;--surface-container-highest:#323d44;--outline:#8a99a4;--outline-variant:#3a464e;;--avatar-0:#4a3580;--on-avatar-0:#eadcff;--avatar-1:#0f4f4b;--on-avatar-1:#b8efe9;--avatar-2:#6b2453;--on-avatar-2:#ffd8ee;--avatar-3:#6e3510;--on-avatar-3:#ffdbc8;--avatar-4:#3d4a0d;--on-avatar-4:#dcef9e;--avatar-5:#313d85;--on-avatar-5:#dee0ff;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Noto Sans",system-ui,sans-serif;background:var(--surface);color:var(--on-surface);font-size:14px;line-height:20px}
 a{color:var(--primary)}
@@ -72,7 +72,8 @@ td:first-child{width:160px}td:nth-child(2){width:200px;color:var(--on-surface-va
 .nav-item .ind{width:64px;height:32px;border-radius:16px;display:grid;place-items:center}
 .nav-item.on{color:var(--on-surface)}.nav-item.on .ind{background:var(--secondary-container);color:var(--on-secondary-container)}
 .pill{display:inline-flex;align-items:center;gap:8px;background:var(--surface-container-high);border-radius:28px;padding:4px 12px 4px 4px}
-.avatar{width:40px;height:40px;border-radius:50%;background:var(--secondary-container);color:var(--on-secondary-container);display:grid;place-items:center;font-weight:500;font-size:16px}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--avatar-0);color:var(--on-avatar-0);display:grid;place-items:center;font-weight:500;font-size:16px}
+.avs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.av{margin:0;display:flex;gap:12px;align-items:center}.av figcaption{display:flex;flex-direction:column;font-size:12px}.av .hex{color:var(--on-surface-variant)}
 .pill .n{font-weight:500;display:block}.pill .k{font-size:12px;color:var(--on-surface-variant)}
 .note{display:flex;gap:12px;color:var(--on-surface-variant)}.note svg{width:20px;height:20px;flex-shrink:0}
 .icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
@@ -102,7 +103,7 @@ footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
 
 <section id="colour">
   <h2>Colour</h2>
-  <p class="lead">Two themes, light and dark, built from the same Material 3 colour roles. Components only use roles, never raw hex, so every screen works in both. Each role is paired with its “on” colour for text and icons on top of it. Light is the default; people can pick dark or follow their device in Settings. Use the toggle at the top to see this page in either theme.</p>
+  <p class="lead">Two themes, light and dark, built from the same Material 3 colour roles. Components only use roles, never raw hex, so every screen works in both. Each role is paired with its “on” colour for text and icons on top of it. The app follows the device setting by default; people can pick light or dark in Settings. Use the toggle at the top to see this page in either theme.</p>
   
   <h3>Primary</h3>
   <div class="swatches">
@@ -143,7 +144,7 @@ footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
     </figure>
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--secondary-container);color:var(--on-secondary-container)">Aa</div>
-      <figcaption><b>Secondary Container</b><code>--secondary-container</code><span class="hex">Light #ccdff1 · Dark #1f3b58</span><small>Next appointment card, avatars, active nav indicator</small></figcaption>
+      <figcaption><b>Secondary Container</b><code>--secondary-container</code><span class="hex">Light #ccdff1 · Dark #1f3b58</span><small>Next appointment card, active nav indicator</small></figcaption>
     </figure>
     <figure class="swatch">
       <div class="chip-colour" style="background:var(--on-secondary-container);color:var(--surface)">Aa</div>
@@ -223,6 +224,9 @@ footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
       <figcaption><b>Outline Variant</b><code>--outline-variant</code><span class="hex">Light #d8dde0 · Dark #3a464e</span><small>Dividers, card outlines</small></figcaption>
     </figure>
   </div>
+  <h3>Avatars</h3>
+  <p class="lead">Each person on an account gets their own avatar colour, in list order (you first), from a set kept away from the theme’s blue, amber, green and red, so an avatar never looks like a card, status or button. Six people get six different colours. Initials meet AAA (7:1) in both themes.</p>
+  <div class="avs"><figure class="av"><span class="avatar" style="background:var(--avatar-0);color:var(--on-avatar-0)">JD</span><figcaption><b>Violet</b><span class="hex">Light #e9ddff / #4a2a8a · Dark #4a3580 / #eadcff</span><small><span class="status aaa">8.2:1 AAA</span> light · <span class="status aaa">7.7:1 AAA</span> dark</small></figcaption></figure><figure class="av"><span class="avatar" style="background:var(--avatar-1);color:var(--on-avatar-1)">LD</span><figcaption><b>Teal</b><span class="hex">Light #c8ece9 / #00504b · Dark #0f4f4b / #b8efe9</span><small><span class="status aaa">7.4:1 AAA</span> light · <span class="status aaa">7.4:1 AAA</span> dark</small></figcaption></figure><figure class="av"><span class="avatar" style="background:var(--avatar-2);color:var(--on-avatar-2)">GD</span><figcaption><b>Magenta</b><span class="hex">Light #fbd7ec / #7a1d58 · Dark #6b2453 / #ffd8ee</span><small><span class="status aaa">7.5:1 AAA</span> light · <span class="status aaa">8.1:1 AAA</span> dark</small></figcaption></figure><figure class="av"><span class="avatar" style="background:var(--avatar-3);color:var(--on-avatar-3)">AB</span><figcaption><b>Orange</b><span class="hex">Light #ffdcc6 / #7a3300 · Dark #6e3510 / #ffdbc8</span><small><span class="status aaa">7.1:1 AAA</span> light · <span class="status aaa">7.4:1 AAA</span> dark</small></figcaption></figure><figure class="av"><span class="avatar" style="background:var(--avatar-4);color:var(--on-avatar-4)">CE</span><figcaption><b>Lime</b><span class="hex">Light #e2eebb / #3c4a00 · Dark #3d4a0d / #dcef9e</span><small><span class="status aaa">7.9:1 AAA</span> light · <span class="status aaa">7.7:1 AAA</span> dark</small></figcaption></figure><figure class="av"><span class="avatar" style="background:var(--avatar-5);color:var(--on-avatar-5)">FG</span><figcaption><b>Indigo</b><span class="hex">Light #dde0ff / #2f3b8f · Dark #313d85 / #dee0ff</span><small><span class="status aaa">7.6:1 AAA</span> light · <span class="status aaa">7.6:1 AAA</span> dark</small></figcaption></figure></div>
 </section>
 
 <section id="contrast">
