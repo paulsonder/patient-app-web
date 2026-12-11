@@ -1,13 +1,14 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import QRCode from "qrcode";
-import { Alert, Avatar, Box, Button, ButtonBase, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, FormGroup, IconButton, Skeleton, Stack, Typography, useMediaQuery } from "@mui/material";
+import { Alert, Box, Button, ButtonBase, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, FormGroup, IconButton, Skeleton, Stack, Typography, useMediaQuery } from "@mui/material";
 import { alpha, useTheme, type Theme } from "@mui/material/styles";
 import { useQuery } from "@tanstack/react-query";
 import { Close, LightMode, OpenInNew, QrCode } from "./icons";
 import { bidi, Note } from "./ui";
+import { PersonAvatar, usePersonIndex } from "./PatientSwitcher";
 import { useSource } from "../session";
 import type { DataSource } from "../fhir/source";
-import { formatDate, initials, patientName } from "../fhir/mappers";
+import { formatDate, patientName } from "../fhir/mappers";
 import { buildSummary, encodeSummary, summaryUrl } from "../ips/summary";
 import { buildVaxRecord, encodeVaxRecord, loadVaccinations, vaxUrl } from "../ips/vaccinations";
 import { t, tn } from "../i18n";
@@ -131,9 +132,9 @@ export function CodeViewer({ open, onClose, cards, start = 0 }: { open: boolean;
         touchX.current = null;
         if (x0 != null && x1 != null && Math.abs(x1 - x0) > 50) step(x1 < x0 ? 1 : -1);
       }}>
-      <CardBody key={key} card={card} desktop={desktop} left={left[key] ?? NONE} setLeft={(s) => setLeft((m) => ({ ...m, [key]: s }))} />
-      {n > 1 && (
-        <Stack direction="row" justifyContent="center" sx={{ mt: 1 }} role="group" aria-label={cardTitle(card.kind)}>
+      <CardBody key={key} card={card} desktop={desktop} onClose={onClose} left={left[key] ?? NONE} setLeft={(s) => setLeft((m) => ({ ...m, [key]: s }))}
+        dots={n > 1 ? (
+          <Stack direction="row" justifyContent="center" sx={{ mt: -1 }} role="group" aria-label={cardTitle(card.kind)}>
           {cards.map((c, j) => (
             <ButtonBase key={j} onClick={() => setI(j)} aria-label={`${cardTitle(c.kind)} · ${t("{n} of {m}", { n: j + 1, m: n })}`} aria-current={j === i || undefined}
               sx={{ width: 32, height: 32, borderRadius: 4 }}>
@@ -141,7 +142,7 @@ export function CodeViewer({ open, onClose, cards, start = 0 }: { open: boolean;
             </ButtonBase>
           ))}
         </Stack>
-      )}
+        ) : undefined} />
     </Box>
   );
 
@@ -177,10 +178,11 @@ export function CodeViewer({ open, onClose, cards, start = 0 }: { open: boolean;
 const NONE = new Set<string>();
 
 /** One card's code and explanation. Builds the code when shown. */
-function CardBody({ card, desktop, left, setLeft }: { card: CodeCard; desktop: boolean; left: Set<string>; setLeft: (s: Set<string>) => void }) {
+function CardBody({ card, desktop, left, setLeft, dots, onClose }: { card: CodeCard; desktop: boolean; left: Set<string>; setLeft: (s: Set<string>) => void; dots?: ReactNode; onClose: () => void }) {
   const r = useTheme().roles;
   const { source, kind } = card;
   const [bg, fg] = cardColours(r, kind);
+  const index = usePersonIndex(source.patientId);
   const patient = useQuery({ queryKey: [source.provider.id, source.patientId, "Patient"], queryFn: () => source.getPatient() });
   const name = patient.data ? patientName(patient.data) : "";
   const [code, setCode] = useState<Code | null>(null);
@@ -224,8 +226,8 @@ function CardBody({ card, desktop, left, setLeft }: { card: CodeCard; desktop: b
     <Stack spacing={2}>
       <Stack spacing={2} alignItems="center" sx={{ bgcolor: bg, color: fg, borderRadius: 7, p: 2.5 }}>
         <Stack direction="row" spacing={1.5} alignItems="center" sx={{ alignSelf: "stretch" }}>
-          {/* On the card colour, the avatar sits on the surface so it stays visible for everyone. */}
-          {name ? <Avatar sx={{ bgcolor: r.surface, color: r.primary, width: 40, height: 40, fontSize: 16, fontWeight: 500 }}>{initials(name)}</Avatar> : <Skeleton variant="circular" width={40} height={40} />}
+          {/* The person's own avatar colour, as everywhere else in the app. */}
+          {name ? <PersonAvatar name={name} index={index} /> : <Skeleton variant="circular" width={40} height={40} />}
           <Box sx={{ minWidth: 0 }}>
             <Typography variant="subtitle1" component="p" sx={{ fontWeight: 500 }} {...bidi(name)}>{name || <Skeleton width={120} />}</Typography>
             {born && <Typography variant="body2">{born}</Typography>}
@@ -239,6 +241,7 @@ function CardBody({ card, desktop, left, setLeft }: { card: CodeCard; desktop: b
           {t("Copy from {provider} · as of {date}", { provider: source.provider.name, date: formatDate(madeAt, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) })}
         </Typography>
       </Stack>
+      {dots}
 
       {failed && <Alert severity="error">{t("We couldn’t create the code. Try again.")}</Alert>}
       {!desktop && (
@@ -274,11 +277,11 @@ function CardBody({ card, desktop, left, setLeft }: { card: CodeCard; desktop: b
         </>
       )}
       <Note>{t("The summary is held in the code itself, so nothing is uploaded or stored online. Anyone who scans it can read it, so only show it to people you trust.")}</Note>
-      {code && (
-        <Box>
-          <Button startIcon={<OpenInNew />} href={code.url} target="_blank" rel="noopener" sx={{ minHeight: 48, ml: -1 }}>{t("Open summary page")}</Button>
-        </Box>
-      )}
+      {/* Phones: a large Close above the link (desktop dialogs have Close in their actions). */}
+      <Stack spacing={1} alignItems={desktop ? "flex-start" : "stretch"}>
+        {!desktop && <Button variant="contained" color="secondary" startIcon={<Close />} onClick={onClose} sx={recordButtonSx}>{t("Close")}</Button>}
+        {code && <Button startIcon={<OpenInNew />} href={code.url} target="_blank" rel="noopener" sx={{ minHeight: 48, ml: desktop ? -1 : 0 }}>{t("Open summary page")}</Button>}
+      </Stack>
     </Stack>
   );
 }
