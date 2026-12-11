@@ -51,3 +51,5 @@ export const CreditCard = make("CreditCard");
 export const CloudOff = make("CloudOff");
 export const CheckCircle = make("CheckCircle");
 export const ArrowBack = make("ArrowBack");
+export const Wallet = make("Wallet");
+export const LightMode = make("LightMode");

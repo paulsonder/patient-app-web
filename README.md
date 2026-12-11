@@ -152,7 +152,7 @@ Every text/background pairing must meet WCAG AA (4.5:1) in both themes; the test
 
 ## Sharing a patient summary
 
-Under **Share or download your summary**, *Share summary with provider* opens a sheet with a QR code. A healthcare provider scans it and sees the patient's summary in their browser at `/ips`, laid out by the HL7 International Patient Summary (IPS) sections: allergies and intolerances, problem list, medication summary, immunizations and recent results. They can print it or download it as a FHIR IPS document Bundle (`Composition` type LOINC 60591-5).
+Under **Share or download your summary**, *Share summary with provider* opens the code view (see Wallet) with a QR code. A healthcare provider scans it and sees the patient's summary in their browser at `/ips`, laid out by the HL7 International Patient Summary (IPS) sections: allergies and intolerances, problem list, medication summary, immunizations and recent results. They can print it or download it as a FHIR IPS document Bundle (`Composition` type LOINC 60591-5).
 
 The summary travels inside the link, after the `#` (compressed JSON, see `src/ips/summary.ts`). Browsers never send that part to a server, so nothing is uploaded or stored, and the `/ips` page needs no sign-in. The trade-offs: anyone who scans the code can read it, it can't be revoked or expire, and it has to stay small enough to scan (older results are dropped if needed). A production deployment would more likely use [SMART Health Links](https://docs.smarthealthit.org/smart-health-links/), with an encrypted payload hosted by the provider.
 
@@ -178,6 +178,28 @@ code per dose. A patient-side app can't sign records. If a provider or registry 
 signed credentials (digital ICVP or SMART Health Cards), the next step is for the app to fetch and
 show those signed codes unchanged, like a wallet, rather than generating its own. Never style the
 shared page like the yellow card or use WHO marks.
+
+## Wallet
+
+A fourth tab, between Medical history and Inbox, with share codes for everyone this sign-in can
+see (the same list as the person switcher), two cards each: **Patient summary** and **Vaccination
+history**. On phones the cards are tiles, two per row; on desktop each person gets a column of full
+cards. Designs: Figma page "Wallet concept (Dec 2026)".
+
+- **Code view** (`CodeViewer` in `src/components/ShareSummary.tsx`). Tapping a card opens its code full
+  screen on phones, in the card's colour, with the person's name and birth date, "Copy from
+  {provider} · as of {time}", and a hint to turn up the brightness. Swipe or use the dots to move
+  between the person's cards. Desktop uses a dialog, with the arrow keys moving between cards. The
+  screen is kept on while a code is showing (Screen Wake Lock API, where supported). The share
+  buttons on My care, Medical history and Immunizations open the same view.
+- **Copies, not certificates.** Each card says where it came from, and the tab says the cards aren't
+  official certificates. Credentials signed by an authorised issuer (digital ICVP, SMART Health
+  Cards) would appear as separate "Verified" cards; the app never makes its own.
+- **Dependents on real servers.** People appear only if the server's `listPatients()` returns them.
+  With a SMART sign-in that's usually just the signed-in person; parent and carer access depends on
+  the server and its identity provider.
+- **Offline** is shown as coming soon. Keeping codes on the device stores health data there, so it
+  needs its own policy (expiry, clearing on sign-out) before it's built.
 
 ## Languages
 

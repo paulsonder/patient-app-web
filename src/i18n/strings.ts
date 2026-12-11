@@ -258,6 +258,23 @@ const fr: Dict = {
   "Not an official vaccination certificate": "Pas un certificat de vaccination officiel",
   "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "Cette copie a été partagée par le patient depuis son dossier de santé. Elle ne peut pas être vérifiée et ne constitue pas une preuve de vaccination pour voyager.",
   "Download (FHIR JSON)": "Télécharger (FHIR JSON)",
+  // Wallet and code view
+  "Wallet": "Portefeuille",
+  "Choose a card to show its code. Cards are copies from {provider}.": "Choisissez une carte pour afficher son code. Les cartes sont des copies de {provider}.",
+  "Use your cards without signal": "Utiliser vos cartes sans réseau",
+  "Coming soon": "Bientôt",
+  "Keeping the latest codes on this phone for places with poor connection will come in a later version.": "Garder les derniers codes sur ce téléphone pour les endroits mal connectés arrivera dans une prochaine version.",
+  "These cards aren’t official certificates. In future, signed certificates from a vaccination centre or health ministry could appear here, marked Verified.": "Ces cartes ne sont pas des certificats officiels. À l’avenir, des certificats signés par un centre de vaccination ou un ministère de la Santé pourraient apparaître ici, avec la mention Vérifié.",
+  "Allergies, conditions, medicines, vaccines and recent results": "Allergies, maladies, médicaments, vaccins et résultats récents",
+  "For healthcare providers": "Pour les professionnels de santé",
+  "{n} vaccine": "{n} vaccin",
+  "{n} vaccines": "{n} vaccins",
+  "Show code: {card}, {name}": "Afficher le code : {card}, {name}",
+  "Copy from {provider}": "Copie de {provider}",
+  "{n} of {m}": "{n} sur {m}",
+  "Copy from {provider} · as of {date}": "Copie de {provider} · au {date}",
+  "Born {date}": "Né(e) le {date}",
+  "Turn up your screen brightness so the code scans easily.": "Augmentez la luminosité de l’écran pour que le code se scanne facilement.",
 };
 
 const es: Dict = {
@@ -501,6 +518,23 @@ const es: Dict = {
   "Not an official vaccination certificate": "No es un certificado de vacunación oficial",
   "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "Esta copia la compartió el paciente desde su historia clínica. No se puede verificar y no sirve como prueba de vacunación para viajar.",
   "Download (FHIR JSON)": "Descargar (FHIR JSON)",
+  // Wallet and code view
+  "Wallet": "Cartera",
+  "Choose a card to show its code. Cards are copies from {provider}.": "Elige una tarjeta para mostrar su código. Las tarjetas son copias de {provider}.",
+  "Use your cards without signal": "Usa tus tarjetas sin señal",
+  "Coming soon": "Próximamente",
+  "Keeping the latest codes on this phone for places with poor connection will come in a later version.": "Guardar los últimos códigos en este teléfono para lugares con poca conexión llegará en una versión futura.",
+  "These cards aren’t official certificates. In future, signed certificates from a vaccination centre or health ministry could appear here, marked Verified.": "Estas tarjetas no son certificados oficiales. En el futuro, aquí podrían aparecer certificados firmados por un centro de vacunación o un ministerio de salud, marcados como Verificado.",
+  "Allergies, conditions, medicines, vaccines and recent results": "Alergias, enfermedades, medicamentos, vacunas y resultados recientes",
+  "For healthcare providers": "Para profesionales de la salud",
+  "{n} vaccine": "{n} vacuna",
+  "{n} vaccines": "{n} vacunas",
+  "Show code: {card}, {name}": "Mostrar código: {card}, {name}",
+  "Copy from {provider}": "Copia de {provider}",
+  "{n} of {m}": "{n} de {m}",
+  "Copy from {provider} · as of {date}": "Copia de {provider} · a {date}",
+  "Born {date}": "Nacimiento: {date}",
+  "Turn up your screen brightness so the code scans easily.": "Sube el brillo de la pantalla para que el código se escanee fácilmente.",
 };
 
 const pt: Dict = {
@@ -744,6 +778,23 @@ const pt: Dict = {
   "Not an official vaccination certificate": "Não é um certificado de vacinação oficial",
   "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "Esta cópia foi compartilhada pelo paciente a partir do seu prontuário. Não pode ser verificada e não é prova de vacinação para viagem.",
   "Download (FHIR JSON)": "Baixar (FHIR JSON)",
+  // Wallet and code view
+  "Wallet": "Carteira",
+  "Choose a card to show its code. Cards are copies from {provider}.": "Escolha um cartão para mostrar o código. Os cartões são cópias de {provider}.",
+  "Use your cards without signal": "Use seus cartões sem sinal",
+  "Coming soon": "Em breve",
+  "Keeping the latest codes on this phone for places with poor connection will come in a later version.": "Guardar os códigos mais recentes neste celular para lugares com pouca conexão virá em uma versão futura.",
+  "These cards aren’t official certificates. In future, signed certificates from a vaccination centre or health ministry could appear here, marked Verified.": "Estes cartões não são certificados oficiais. No futuro, certificados assinados por um posto de vacinação ou ministério da saúde poderão aparecer aqui, marcados como Verificado.",
+  "Allergies, conditions, medicines, vaccines and recent results": "Alergias, condições, medicamentos, vacinas e resultados recentes",
+  "For healthcare providers": "Para profissionais de saúde",
+  "{n} vaccine": "{n} vacina",
+  "{n} vaccines": "{n} vacinas",
+  "Show code: {card}, {name}": "Mostrar código: {card}, {name}",
+  "Copy from {provider}": "Cópia de {provider}",
+  "{n} of {m}": "{n} de {m}",
+  "Copy from {provider} · as of {date}": "Cópia de {provider} · em {date}",
+  "Born {date}": "Nascimento: {date}",
+  "Turn up your screen brightness so the code scans easily.": "Aumente o brilho da tela para o código ser lido com facilidade.",
 };
 
 const zh: Dict = {
@@ -987,6 +1038,23 @@ const zh: Dict = {
   "Not an official vaccination certificate": "不是官方疫苗接种证书",
   "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "此副本由患者从其健康记录中分享，无法验证，不能作为旅行的疫苗接种证明。",
   "Download (FHIR JSON)": "下载（FHIR JSON）",
+  // Wallet and code view
+  "Wallet": "卡包",
+  "Choose a card to show its code. Cards are copies from {provider}.": "选择一张卡片以显示二维码。卡片是来自{provider}的副本。",
+  "Use your cards without signal": "无网络时使用卡片",
+  "Coming soon": "即将推出",
+  "Keeping the latest codes on this phone for places with poor connection will come in a later version.": "在此手机上保存最新二维码、供网络不佳时使用的功能将在后续版本中推出。",
+  "These cards aren’t official certificates. In future, signed certificates from a vaccination centre or health ministry could appear here, marked Verified.": "这些卡片不是官方证书。今后，接种单位或卫生部门签发的签名证书可能会显示在这里，并标记为“已验证”。",
+  "Allergies, conditions, medicines, vaccines and recent results": "过敏、疾病、药物、疫苗和近期检查结果",
+  "For healthcare providers": "供医务人员查看",
+  "{n} vaccine": "{n}种疫苗",
+  "{n} vaccines": "{n}种疫苗",
+  "Show code: {card}, {name}": "显示二维码：{card}，{name}",
+  "Copy from {provider}": "来自{provider}的副本",
+  "{n} of {m}": "第{n}张，共{m}张",
+  "Copy from {provider} · as of {date}": "来自{provider}的副本 · 截至{date}",
+  "Born {date}": "出生日期：{date}",
+  "Turn up your screen brightness so the code scans easily.": "请调高屏幕亮度，以便顺利扫码。",
 };
 
 const ru: Dict = {
@@ -1235,6 +1303,24 @@ const ru: Dict = {
   "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "Эту копию передал пациент из своей медицинской карты. Её нельзя проверить, и она не подтверждает вакцинацию для поездок.",
   "Download (FHIR JSON)": "Скачать (FHIR JSON)",
   "{n} doses|few": "{n} дозы",
+  // Wallet and code view
+  "Wallet": "Кошелёк",
+  "Choose a card to show its code. Cards are copies from {provider}.": "Выберите карточку, чтобы показать её код. Карточки — копии данных из {provider}.",
+  "Use your cards without signal": "Карточки без связи",
+  "Coming soon": "Скоро",
+  "Keeping the latest codes on this phone for places with poor connection will come in a later version.": "Хранение последних кодов на телефоне для мест с плохой связью появится в следующей версии.",
+  "These cards aren’t official certificates. In future, signed certificates from a vaccination centre or health ministry could appear here, marked Verified.": "Эти карточки не являются официальными сертификатами. В будущем здесь могут появиться подписанные сертификаты от прививочного пункта или министерства здравоохранения с отметкой «Проверено».",
+  "Allergies, conditions, medicines, vaccines and recent results": "Аллергии, заболевания, лекарства, прививки и последние результаты",
+  "For healthcare providers": "Для медработников",
+  "{n} vaccine": "{n} прививка",
+  "{n} vaccines": "{n} прививок",
+  "Show code: {card}, {name}": "Показать код: {card}, {name}",
+  "Copy from {provider}": "Копия из {provider}",
+  "{n} of {m}": "{n} из {m}",
+  "Copy from {provider} · as of {date}": "Копия из {provider} · на {date}",
+  "Born {date}": "Дата рождения: {date}",
+  "Turn up your screen brightness so the code scans easily.": "Увеличьте яркость экрана, чтобы код легко считывался.",
+  "{n} vaccines|few": "{n} прививки",
 };
 
 const hi: Dict = {
@@ -1478,6 +1564,23 @@ const hi: Dict = {
   "Not an official vaccination certificate": "आधिकारिक टीकाकरण प्रमाणपत्र नहीं",
   "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "यह कॉपी मरीज़ ने अपने स्वास्थ्य रिकॉर्ड से शेयर की है। इसकी पुष्टि नहीं की जा सकती और यह यात्रा के लिए टीकाकरण का प्रमाण नहीं है।",
   "Download (FHIR JSON)": "डाउनलोड करें (FHIR JSON)",
+  // Wallet and code view
+  "Wallet": "वॉलेट",
+  "Choose a card to show its code. Cards are copies from {provider}.": "कोड दिखाने के लिए कोई कार्ड चुनें। कार्ड {provider} की जानकारी की कॉपी हैं।",
+  "Use your cards without signal": "बिना सिग्नल के कार्ड इस्तेमाल करें",
+  "Coming soon": "जल्द आ रहा है",
+  "Keeping the latest codes on this phone for places with poor connection will come in a later version.": "कमज़ोर कनेक्शन वाली जगहों के लिए इस फ़ोन पर नए कोड सहेजने की सुविधा आगे के संस्करण में आएगी।",
+  "These cards aren’t official certificates. In future, signed certificates from a vaccination centre or health ministry could appear here, marked Verified.": "ये कार्ड आधिकारिक प्रमाणपत्र नहीं हैं। आगे चलकर टीकाकरण केंद्र या स्वास्थ्य मंत्रालय के हस्ताक्षरित प्रमाणपत्र यहाँ “सत्यापित” के निशान के साथ दिख सकते हैं।",
+  "Allergies, conditions, medicines, vaccines and recent results": "एलर्जी, बीमारियाँ, दवाएँ, टीके और हाल के नतीजे",
+  "For healthcare providers": "स्वास्थ्यकर्मियों के लिए",
+  "{n} vaccine": "{n} टीका",
+  "{n} vaccines": "{n} टीके",
+  "Show code: {card}, {name}": "कोड दिखाएँ: {card}, {name}",
+  "Copy from {provider}": "{provider} से कॉपी",
+  "{n} of {m}": "{m} में से {n}",
+  "Copy from {provider} · as of {date}": "{provider} से कॉपी · {date} तक",
+  "Born {date}": "जन्म {date}",
+  "Turn up your screen brightness so the code scans easily.": "स्क्रीन की चमक बढ़ाएँ ताकि कोड आसानी से स्कैन हो।",
 };
 
 const ar: Dict = {
@@ -1735,6 +1838,25 @@ const ar: Dict = {
   "Download (FHIR JSON)": "تنزيل (FHIR JSON)",
   "{n} doses|two": "جرعتان",
   "{n} doses|few": "{n} جرعات",
+  // Wallet and code view
+  "Wallet": "المحفظة",
+  "Choose a card to show its code. Cards are copies from {provider}.": "اختر بطاقة لعرض رمزها. البطاقات نسخ مما يشاركه {provider}.",
+  "Use your cards without signal": "استخدم بطاقاتك دون اتصال",
+  "Coming soon": "قريبًا",
+  "Keeping the latest codes on this phone for places with poor connection will come in a later version.": "سيأتي حفظ أحدث الرموز على هذا الهاتف للأماكن ضعيفة الاتصال في إصدار لاحق.",
+  "These cards aren’t official certificates. In future, signed certificates from a vaccination centre or health ministry could appear here, marked Verified.": "هذه البطاقات ليست شهادات رسمية. قد تظهر هنا مستقبلًا شهادات موقّعة من مركز تطعيم أو وزارة صحة، وعليها علامة «موثّقة».",
+  "Allergies, conditions, medicines, vaccines and recent results": "الحساسية والأمراض والأدوية والتطعيمات والنتائج الأخيرة",
+  "For healthcare providers": "لمقدمي الرعاية الصحية",
+  "{n} vaccine": "تطعيم واحد",
+  "{n} vaccines": "{n} تطعيمًا",
+  "Show code: {card}, {name}": "عرض الرمز: {card}، {name}",
+  "Copy from {provider}": "نسخة من {provider}",
+  "{n} of {m}": "{n} من {m}",
+  "Copy from {provider} · as of {date}": "نسخة من {provider} · حتى {date}",
+  "Born {date}": "تاريخ الميلاد: {date}",
+  "Turn up your screen brightness so the code scans easily.": "ارفع سطوع الشاشة ليُمسح الرمز بسهولة.",
+  "{n} vaccines|two": "تطعيمان",
+  "{n} vaccines|few": "{n} تطعيمات",
 };
 
 const ur: Dict = {
@@ -1978,6 +2100,23 @@ const ur: Dict = {
   "Not an official vaccination certificate": "سرکاری ویکسینیشن سرٹیفکیٹ نہیں",
   "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "یہ کاپی مریض نے اپنے ہیلتھ ریکارڈ سے شیئر کی ہے۔ اس کی تصدیق نہیں ہو سکتی اور یہ سفر کے لیے ویکسینیشن کا ثبوت نہیں۔",
   "Download (FHIR JSON)": "ڈاؤن لوڈ کریں (FHIR JSON)",
+  // Wallet and code view
+  "Wallet": "والٹ",
+  "Choose a card to show its code. Cards are copies from {provider}.": "کوڈ دکھانے کے لیے کوئی کارڈ منتخب کریں۔ کارڈ {provider} کی معلومات کی کاپی ہیں۔",
+  "Use your cards without signal": "بغیر سگنل کے کارڈ استعمال کریں",
+  "Coming soon": "جلد آ رہا ہے",
+  "Keeping the latest codes on this phone for places with poor connection will come in a later version.": "کمزور کنکشن والی جگہوں کے لیے اس فون پر تازہ کوڈ محفوظ رکھنے کی سہولت اگلے ورژن میں آئے گی۔",
+  "These cards aren’t official certificates. In future, signed certificates from a vaccination centre or health ministry could appear here, marked Verified.": "یہ کارڈ سرکاری سرٹیفکیٹ نہیں ہیں۔ آئندہ ویکسینیشن سینٹر یا وزارتِ صحت کے دستخط شدہ سرٹیفکیٹ یہاں ”تصدیق شدہ“ کے نشان کے ساتھ نظر آ سکتے ہیں۔",
+  "Allergies, conditions, medicines, vaccines and recent results": "الرجی، بیماریاں، دوائیں، ویکسینز اور حالیہ نتائج",
+  "For healthcare providers": "ہیلتھ کیئر فراہم کنندگان کے لیے",
+  "{n} vaccine": "{n} ویکسین",
+  "{n} vaccines": "{n} ویکسینز",
+  "Show code: {card}, {name}": "کوڈ دکھائیں: {card}، {name}",
+  "Copy from {provider}": "{provider} سے کاپی",
+  "{n} of {m}": "{m} میں سے {n}",
+  "Copy from {provider} · as of {date}": "{provider} سے کاپی · {date} تک",
+  "Born {date}": "تاریخِ پیدائش: {date}",
+  "Turn up your screen brightness so the code scans easily.": "اسکرین کی روشنی بڑھائیں تاکہ کوڈ آسانی سے اسکین ہو۔",
 };
 
 const vi: Dict = {
@@ -2221,6 +2360,23 @@ const vi: Dict = {
   "Not an official vaccination certificate": "Không phải giấy chứng nhận tiêm chủng chính thức",
   "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "Bản sao này do người bệnh chia sẻ từ hồ sơ sức khỏe của họ. Không thể xác minh và không phải bằng chứng tiêm chủng để đi lại quốc tế.",
   "Download (FHIR JSON)": "Tải xuống (FHIR JSON)",
+  // Wallet and code view
+  "Wallet": "Ví",
+  "Choose a card to show its code. Cards are copies from {provider}.": "Chọn một thẻ để hiện mã. Thẻ là bản sao từ {provider}.",
+  "Use your cards without signal": "Dùng thẻ khi không có sóng",
+  "Coming soon": "Sắp ra mắt",
+  "Keeping the latest codes on this phone for places with poor connection will come in a later version.": "Tính năng lưu mã mới nhất trên điện thoại này cho nơi mạng yếu sẽ có trong phiên bản sau.",
+  "These cards aren’t official certificates. In future, signed certificates from a vaccination centre or health ministry could appear here, marked Verified.": "Các thẻ này không phải giấy chứng nhận chính thức. Sau này, giấy chứng nhận có chữ ký của cơ sở tiêm chủng hoặc bộ y tế có thể xuất hiện ở đây, được đánh dấu Đã xác minh.",
+  "Allergies, conditions, medicines, vaccines and recent results": "Dị ứng, bệnh, thuốc, vắc-xin và kết quả gần đây",
+  "For healthcare providers": "Dành cho nhân viên y tế",
+  "{n} vaccine": "{n} vắc-xin",
+  "{n} vaccines": "{n} vắc-xin",
+  "Show code: {card}, {name}": "Hiện mã: {card}, {name}",
+  "Copy from {provider}": "Bản sao từ {provider}",
+  "{n} of {m}": "{n}/{m}",
+  "Copy from {provider} · as of {date}": "Bản sao từ {provider} · lúc {date}",
+  "Born {date}": "Sinh ngày {date}",
+  "Turn up your screen brightness so the code scans easily.": "Hãy tăng độ sáng màn hình để mã dễ quét.",
 };
 
 import { bn } from "./locales/bn";

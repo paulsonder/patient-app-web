@@ -1,7 +1,7 @@
 import { Box, BottomNavigation, BottomNavigationAction, Stack, Typography, useMediaQuery } from "@mui/material";
 import { Favorite } from "./icons";
 import { useTheme } from "@mui/material/styles";
-import { Inbox as InboxIcon, MedicalHistory as MedicalHistoryIcon, MyCare as MyCareIcon } from "./icons";
+import { Inbox as InboxIcon, MedicalHistory as MedicalHistoryIcon, MyCare as MyCareIcon, Wallet as WalletIcon } from "./icons";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import ScrollManager from "./ScrollManager";
 import { appName } from "../config";
@@ -10,6 +10,7 @@ import { t } from "../i18n";
 const getDestinations = () => [
   { label: t("My care"), to: "/care", icon: <MyCareIcon /> },
   { label: t("Medical history"), to: "/health", icon: <MedicalHistoryIcon /> },
+  { label: t("Wallet"), to: "/wallet", icon: <WalletIcon /> },
   { label: t("Inbox"), to: "/inbox", icon: <InboxIcon /> },
 ];
 
@@ -67,7 +68,7 @@ export default function AppShell() {
   return (
     <Box sx={{ pb: "96px" }}>
       <><ScrollManager /><Outlet /></>
-      <BottomNavigation component="nav" aria-label={t("Main")} value={current} showLabels sx={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 10 }}>
+      <BottomNavigation component="nav" aria-label={t("Main")} value={current} showLabels sx={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 10, height: 80, alignItems: "stretch" }}>
         {destinations.map((d) => (
           <BottomNavigationAction
             key={d.to}
@@ -76,9 +77,14 @@ export default function AppShell() {
             label={d.label}
             icon={d.icon}
             sx={{
+              // Icons stay on one line even when a translated label wraps onto two.
+              justifyContent: "flex-start", pt: "12px", px: 0.5, minWidth: 0,
+              "& .MuiBottomNavigationAction-label": { lineHeight: "16px", textAlign: "center" },
               "&.Mui-selected": { color: r.onSurface },
               "& .MuiBottomNavigationAction-label, & .MuiBottomNavigationAction-label.Mui-selected": { fontSize: 12, fontWeight: 500, mt: 0.5 },
-              "&.Mui-selected .MuiSvgIcon-root": { bgcolor: r.secondaryContainer, color: r.onSecondaryContainer, borderRadius: 4, width: 64, px: 2.5, py: 0.5, boxSizing: "content-box" },
+              // Every icon sits in the same 64×32 indicator box, so labels line up; only the selected one is filled.
+              "& .MuiSvgIcon-root": { borderRadius: 4, width: 24, px: 2.5, py: 0.5, boxSizing: "content-box" },
+              "&.Mui-selected .MuiSvgIcon-root": { bgcolor: r.secondaryContainer, color: r.onSecondaryContainer },
             }}
           />
         ))}
