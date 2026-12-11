@@ -14,6 +14,7 @@ import Settings from "./screens/Settings";
 import { t } from "./i18n";
 import SharedSummary from "./screens/SharedSummary";
 import SharedVaccinations from "./screens/SharedVaccinations";
+import Wallet from "./screens/Wallet";
 
 function Busy({ label }: { label: string }) {
   return (
@@ -72,6 +73,7 @@ export default function App() {
         <Route path="/care" element={<Care />} />
         <Route path="/care/:tab" element={<Care />} />
         <Route path="/inbox" element={<Inbox />} />
+        <Route path="/wallet" element={<Wallet />} />
         <Route path="/settings" element={<Settings />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

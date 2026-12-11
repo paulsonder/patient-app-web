@@ -18,7 +18,7 @@ export function useAvatarColours() {
   ] as const;
 }
 
-function PersonAvatar({ name, index, size = 40 }: { name: string; index: number; size?: number }) {
+export function PersonAvatar({ name, index, size = 40 }: { name: string; index: number; size?: number }) {
   const colours = useAvatarColours();
   const [bg, fg] = colours[index % colours.length]!;
   return <Avatar sx={{ bgcolor: bg, color: fg, width: size, height: size, fontSize: size * 0.4, fontWeight: 500 }}>{initials(name)}</Avatar>;
@@ -117,4 +117,10 @@ export function useViewingSelf() {
   const patients = usePatients();
   const me = patients.data?.find((p) => p.isSelf);
   return !me || me.id === source.patientId;
+}
+
+/** Position of a person in the list (for their avatar colour); 0 while loading or for unknown ids. */
+export function usePersonIndex(id: string) {
+  const patients = usePatients();
+  return Math.max(0, patients.data?.findIndex((p) => p.id === id) ?? 0);
 }

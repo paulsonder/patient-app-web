@@ -46,6 +46,8 @@ export const NAMES: Record<string, string> = {
   CloudOff: "cloud_off",
   CheckCircle: "check_circle",
   ArrowBack: "arrow_back",
+  Wallet: "wallet",
+  LightMode: "light_mode",
 };
 
 const out = Object.entries(NAMES).map(([comp, sym]) => {
