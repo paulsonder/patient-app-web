@@ -3,7 +3,7 @@
  * can't drift from the code. Run: npm run design-system (also runs on build).
  */
 import { writeFileSync } from "node:fs";
-import { contrastPairs, themes, typeScale, type ColourRoles } from "../src/theme/tokens";
+import { avatarColours, contrastPairs, themes, typeScale, type ColourRoles } from "../src/theme/tokens";
 import { contrast } from "../src/theme/contrast";
 
 const colours = themes.light;
@@ -36,7 +36,7 @@ const inkFor = (k: keyof ColourRoles): keyof ColourRoles => {
 const usage: Partial<Record<keyof ColourRoles, string>> = {
   primary: "Links, text buttons, focus",
   primaryButton: "Main call to action",
-  secondaryContainer: "Next appointment card, avatars, active nav indicator",
+  secondaryContainer: "Next appointment card, active nav indicator",
   primaryContainer: "Info chips",
   secondary: "Selected filter chip",
   tertiaryContainer: "Warning chips",
@@ -61,6 +61,9 @@ const swatches = roleGroups.map(([g, keys]) => `
   </div>`).join("");
 
 const grade = (r: number) => `<span class="status ${r >= 7 ? "aaa" : "s-info"}">${r.toFixed(1)}:1 ${r >= 7 ? "AAA" : "AA"}</span>`;
+const AVATAR_NAMES = ["Violet", "Teal", "Magenta", "Orange", "Lime", "Indigo"];
+const avatarVars = (t: "light" | "dark") => avatarColours[t].map(([bg, fg], i) => `--avatar-${i}:${bg};--on-avatar-${i}:${fg}`).join(";");
+const avatarSwatches = avatarColours.light.map((_, i) => `<figure class="av"><span class="avatar" style="background:var(--avatar-${i});color:var(--on-avatar-${i})">${["JD", "LD", "GD", "AB", "CE", "FG"][i]}</span><figcaption><b>${AVATAR_NAMES[i]}</b><span class="hex">Light ${avatarColours.light[i]![0]} / ${avatarColours.light[i]![1]} · Dark ${avatarColours.dark[i]![0]} / ${avatarColours.dark[i]![1]}</span><small>${grade(contrast(avatarColours.light[i]![1], avatarColours.light[i]![0]))} light · ${grade(contrast(avatarColours.dark[i]![1], avatarColours.dark[i]![0]))} dark</small></figcaption></figure>`).join("");
 const contrastRows = contrastPairs.map(([fg, bg]) => `<tr><td>${label(fg)} on ${label(bg)}</td><td>${grade(contrast(themes.light[fg], themes.light[bg]))}</td><td>${grade(contrast(themes.dark[fg], themes.dark[bg]))}</td></tr>`).join("");
 
 const typeRows = Object.entries(typeScale).map(([k, t]) => `
@@ -81,8 +84,8 @@ const html = `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{${cssVars(themes.light)};color-scheme:light}
-[data-theme="dark"]{${cssVars(themes.dark)};color-scheme:dark}
+:root{${cssVars(themes.light)};${avatarVars("light")};color-scheme:light}
+[data-theme="dark"]{${cssVars(themes.dark)};${avatarVars("dark")};color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Noto Sans",system-ui,sans-serif;background:var(--surface);color:var(--on-surface);font-size:14px;line-height:20px}
 a{color:var(--primary)}
@@ -146,7 +149,8 @@ td:first-child{width:160px}td:nth-child(2){width:200px;color:var(--on-surface-va
 .nav-item .ind{width:64px;height:32px;border-radius:16px;display:grid;place-items:center}
 .nav-item.on{color:var(--on-surface)}.nav-item.on .ind{background:var(--secondary-container);color:var(--on-secondary-container)}
 .pill{display:inline-flex;align-items:center;gap:8px;background:var(--surface-container-high);border-radius:28px;padding:4px 12px 4px 4px}
-.avatar{width:40px;height:40px;border-radius:50%;background:var(--secondary-container);color:var(--on-secondary-container);display:grid;place-items:center;font-weight:500;font-size:16px}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--avatar-0);color:var(--on-avatar-0);display:grid;place-items:center;font-weight:500;font-size:16px}
+.avs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.av{margin:0;display:flex;gap:12px;align-items:center}.av figcaption{display:flex;flex-direction:column;font-size:12px}.av .hex{color:var(--on-surface-variant)}
 .pill .n{font-weight:500;display:block}.pill .k{font-size:12px;color:var(--on-surface-variant)}
 .note{display:flex;gap:12px;color:var(--on-surface-variant)}.note svg{width:20px;height:20px;flex-shrink:0}
 .icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
@@ -176,8 +180,11 @@ footer{padding:48px 0;color:var(--on-surface-variant);font-size:12px}
 
 <section id="colour">
   <h2>Colour</h2>
-  <p class="lead">Two themes, light and dark, built from the same Material 3 colour roles. Components only use roles, never raw hex, so every screen works in both. Each role is paired with its “on” colour for text and icons on top of it. Light is the default; people can pick dark or follow their device in Settings. Use the toggle at the top to see this page in either theme.</p>
+  <p class="lead">Two themes, light and dark, built from the same Material 3 colour roles. Components only use roles, never raw hex, so every screen works in both. Each role is paired with its “on” colour for text and icons on top of it. The app follows the device setting by default; people can pick light or dark in Settings. Use the toggle at the top to see this page in either theme.</p>
   ${swatches}
+  <h3>Avatars</h3>
+  <p class="lead">Each person on an account gets their own avatar colour, in list order (you first), from a set kept away from the theme’s blue, amber, green and red, so an avatar never looks like a card, status or button. Six people get six different colours. Initials meet AAA (7:1) in both themes.</p>
+  <div class="avs">${avatarSwatches}</div>
 </section>
 
 <section id="contrast">

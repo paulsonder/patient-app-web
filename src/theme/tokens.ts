@@ -98,6 +98,31 @@ export const themes: Record<ThemeName, ColourRoles> = {
   },
 };
 
+/**
+ * Avatar colours for the people on an account, in list order (you first). Their own hues
+ * (violet, teal, magenta, orange, lime, indigo), kept away from the theme's blue, amber, green and
+ * red so an avatar never looks like a card, status or button. Each pair is [background, initials];
+ * initials meet 7:1 in both themes. Six people get six different colours; a seventh starts again.
+ */
+export const avatarColours: Record<ThemeName, readonly (readonly [string, string])[]> = {
+  light: [
+    ["#e9ddff", "#4a2a8a"], // violet
+    ["#c8ece9", "#00504b"], // teal
+    ["#fbd7ec", "#7a1d58"], // magenta
+    ["#ffdcc6", "#7a3300"], // orange
+    ["#e2eebb", "#3c4a00"], // lime
+    ["#dde0ff", "#2f3b8f"], // indigo
+  ],
+  dark: [
+    ["#4a3580", "#eadcff"],
+    ["#0f4f4b", "#b8efe9"],
+    ["#6b2453", "#ffd8ee"],
+    ["#6e3510", "#ffdbc8"],
+    ["#3d4a0d", "#dcef9e"],
+    ["#313d85", "#dee0ff"],
+  ],
+};
+
 /** Text/background pairs checked by `npm run contrast` (text roles need 4.5:1). */
 export const contrastPairs: [keyof ColourRoles, keyof ColourRoles][] = [
   ["onSurface", "surface"], ["onSurface", "surfaceContainerLow"], ["onSurface", "surfaceContainerHigh"],
