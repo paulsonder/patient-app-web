@@ -2,8 +2,8 @@ import { useState } from "react";
 import { Box, ButtonBase, Skeleton, Stack, Typography, useMediaQuery } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import { useQuery } from "@tanstack/react-query";
-import { Description, QrCode, Vaccines, CloudOff } from "../components/icons";
-import { bidi, Note, Page, StatusChip } from "../components/ui";
+import { Description, QrCode, Vaccines } from "../components/icons";
+import { bidi, Note, Page } from "../components/ui";
 import { PersonAvatar } from "../components/PatientSwitcher";
 import { CodeViewer, cardColours, cardTitle, type CodeCard } from "../components/ShareSummary";
 import { usePatients, useSource } from "../session";
@@ -15,12 +15,11 @@ import { t, tn } from "../i18n";
  * copies of what the provider shares; tapping one opens the code view. Signed credentials
  * (digital ICVP, SMART Health Cards) would be added here as "Verified" cards once issuers offer
  * them; the app never makes its own. Offline keeping is planned separately (it stores health data
- * on the device), so it shows as coming soon.
+ * on the device).
  */
 export default function Wallet() {
   const source = useSource();
   const patients = usePatients();
-  const r = useTheme().roles;
   const [open, setOpen] = useState<{ cards: CodeCard[]; start: number } | null>(null);
 
   return (
@@ -33,16 +32,6 @@ export default function Wallet() {
         ))}
       </Box>
 
-      <Stack direction="row" spacing={2} sx={{ bgcolor: r.surfaceContainerLow, borderRadius: 4, p: 2, maxWidth: 560 }}>
-        <CloudOff sx={{ color: r.onSurfaceVariant, mt: "2px" }} />
-        <Box sx={{ flex: 1 }}>
-          <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
-            <Typography variant="h5" component="h2">{t("Use your cards without signal")}</Typography>
-            <StatusChip tone="neutral" label={t("Coming soon")} />
-          </Stack>
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>{t("Keeping the latest codes on this phone for places with poor connection will come in a later version.")}</Typography>
-        </Box>
-      </Stack>
       <Box sx={{ maxWidth: 560 }}>
         <Note>{t("These cards aren’t official certificates. In future, signed certificates from a vaccination centre or health ministry could appear here, marked Verified.")}</Note>
       </Box>

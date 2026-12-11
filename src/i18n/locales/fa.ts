@@ -245,9 +245,6 @@ export const fa: Dict = {
   // Wallet and code view
   "Wallet": "کیف پول",
   "Choose a card to show its code. Cards are copies from {provider}.": "برای نمایش کد، یک کارت انتخاب کنید. کارت‌ها نسخه‌ای از اطلاعات {provider} هستند.",
-  "Use your cards without signal": "استفاده از کارت‌ها بدون اینترنت",
-  "Coming soon": "به‌زودی",
-  "Keeping the latest codes on this phone for places with poor connection will come in a later version.": "نگهداری آخرین کدها روی این گوشی برای جاهایی با اتصال ضعیف در نسخه‌های بعدی می‌آید.",
   "These cards aren’t official certificates. In future, signed certificates from a vaccination centre or health ministry could appear here, marked Verified.": "این کارت‌ها گواهی رسمی نیستند. در آینده ممکن است گواهی‌های امضاشده مرکز واکسیناسیون یا وزارت بهداشت با نشان «تأییدشده» اینجا نمایش داده شوند.",
   "Allergies, conditions, medicines, vaccines and recent results": "آلرژی‌ها، بیماری‌ها، داروها، واکسن‌ها و نتایج اخیر",
   "For healthcare providers": "برای کادر درمان",

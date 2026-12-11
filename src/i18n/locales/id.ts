@@ -245,9 +245,6 @@ export const id: Dict = {
   // Wallet and code view
   "Wallet": "Dompet",
   "Choose a card to show its code. Cards are copies from {provider}.": "Pilih kartu untuk menampilkan kodenya. Kartu adalah salinan dari {provider}.",
-  "Use your cards without signal": "Gunakan kartu tanpa sinyal",
-  "Coming soon": "Segera hadir",
-  "Keeping the latest codes on this phone for places with poor connection will come in a later version.": "Menyimpan kode terbaru di ponsel ini untuk tempat dengan koneksi buruk akan hadir di versi berikutnya.",
   "These cards aren’t official certificates. In future, signed certificates from a vaccination centre or health ministry could appear here, marked Verified.": "Kartu ini bukan sertifikat resmi. Nantinya, sertifikat bertanda tangan dari tempat vaksinasi atau kementerian kesehatan bisa muncul di sini dengan tanda Terverifikasi.",
   "Allergies, conditions, medicines, vaccines and recent results": "Alergi, penyakit, obat, vaksin, dan hasil terbaru",
   "For healthcare providers": "Untuk tenaga kesehatan",

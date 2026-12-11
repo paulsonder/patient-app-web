@@ -245,9 +245,6 @@ export const ko: Dict = {
   // Wallet and code view
   "Wallet": "지갑",
   "Choose a card to show its code. Cards are copies from {provider}.": "카드를 선택하면 코드가 표시됩니다. 카드는 {provider} 기록의 사본입니다.",
-  "Use your cards without signal": "신호 없이 카드 사용",
-  "Coming soon": "출시 예정",
-  "Keeping the latest codes on this phone for places with poor connection will come in a later version.": "연결이 약한 곳을 위해 최신 코드를 이 휴대전화에 보관하는 기능은 이후 버전에서 제공됩니다.",
   "These cards aren’t official certificates. In future, signed certificates from a vaccination centre or health ministry could appear here, marked Verified.": "이 카드는 공식 증명서가 아닙니다. 앞으로 접종 기관이나 보건부에서 서명한 증명서가 '인증됨' 표시와 함께 여기에 나타날 수 있습니다.",
   "Allergies, conditions, medicines, vaccines and recent results": "알레르기, 질환, 약, 백신, 최근 결과",
   "For healthcare providers": "의료진용",

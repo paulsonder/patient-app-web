@@ -245,9 +245,6 @@ export const tr: Dict = {
   // Wallet and code view
   "Wallet": "Cüzdan",
   "Choose a card to show its code. Cards are copies from {provider}.": "Kodunu göstermek için bir kart seçin. Kartlar {provider} kaynağından kopyalardır.",
-  "Use your cards without signal": "Kartlarınızı çekmeyen yerlerde kullanın",
-  "Coming soon": "Yakında",
-  "Keeping the latest codes on this phone for places with poor connection will come in a later version.": "Bağlantının zayıf olduğu yerler için en son kodları bu telefonda saklama özelliği sonraki bir sürümde gelecek.",
   "These cards aren’t official certificates. In future, signed certificates from a vaccination centre or health ministry could appear here, marked Verified.": "Bu kartlar resmi sertifika değildir. İleride bir aşı merkezinin veya sağlık bakanlığının imzalı sertifikaları burada Doğrulandı işaretiyle görünebilir.",
   "Allergies, conditions, medicines, vaccines and recent results": "Alerjiler, hastalıklar, ilaçlar, aşılar ve son sonuçlar",
   "For healthcare providers": "Sağlık çalışanları için",

@@ -245,9 +245,6 @@ export const de: Dict = {
   // Wallet and code view
   "Wallet": "Wallet",
   "Choose a card to show its code. Cards are copies from {provider}.": "Wählen Sie eine Karte, um ihren Code zu zeigen. Die Karten sind Kopien von {provider}.",
-  "Use your cards without signal": "Karten ohne Empfang nutzen",
-  "Coming soon": "Demnächst",
-  "Keeping the latest codes on this phone for places with poor connection will come in a later version.": "Die neuesten Codes für Orte mit schlechter Verbindung auf diesem Telefon zu speichern, kommt in einer späteren Version.",
   "These cards aren’t official certificates. In future, signed certificates from a vaccination centre or health ministry could appear here, marked Verified.": "Diese Karten sind keine offiziellen Nachweise. Künftig könnten hier signierte Zertifikate einer Impfstelle oder eines Gesundheitsministeriums erscheinen, markiert als Verifiziert.",
   "Allergies, conditions, medicines, vaccines and recent results": "Allergien, Erkrankungen, Medikamente, Impfungen und aktuelle Ergebnisse",
   "For healthcare providers": "Für Gesundheitsfachkräfte",
