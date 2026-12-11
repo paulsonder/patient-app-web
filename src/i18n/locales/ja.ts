@@ -245,9 +245,6 @@ export const ja: Dict = {
   // Wallet and code view
   "Wallet": "ウォレット",
   "Choose a card to show its code. Cards are copies from {provider}.": "カードを選ぶとコードが表示されます。カードは{provider}の記録の写しです。",
-  "Use your cards without signal": "電波のない場所でカードを使う",
-  "Coming soon": "近日公開",
-  "Keeping the latest codes on this phone for places with poor connection will come in a later version.": "電波の弱い場所に備えて最新のコードをこのスマートフォンに保存する機能は、今後のバージョンで提供予定です。",
   "These cards aren’t official certificates. In future, signed certificates from a vaccination centre or health ministry could appear here, marked Verified.": "これらのカードは公式の証明書ではありません。今後、接種機関や保健省が署名した証明書が「検証済み」として表示される可能性があります。",
   "Allergies, conditions, medicines, vaccines and recent results": "アレルギー、病気、薬、予防接種、最近の検査結果",
   "For healthcare providers": "医療機関の方へ",

@@ -198,8 +198,8 @@ cards. Designs: Figma page "Wallet concept (Dec 2026)".
 - **Dependents on real servers.** People appear only if the server's `listPatients()` returns them.
   With a SMART sign-in that's usually just the signed-in person; parent and carer access depends on
   the server and its identity provider.
-- **Offline** is shown as coming soon. Keeping codes on the device stores health data there, so it
-  needs its own policy (expiry, clearing on sign-out) before it's built.
+- **Offline** isn't built yet. Keeping codes on the device stores health data there, so it needs its
+  own policy (expiry, clearing on sign-out) first.
 
 ## Languages
 

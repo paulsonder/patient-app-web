@@ -245,9 +245,6 @@ export const bn: Dict = {
   // Wallet and code view
   "Wallet": "ওয়ালেট",
   "Choose a card to show its code. Cards are copies from {provider}.": "কোড দেখাতে একটি কার্ড বেছে নিন। কার্ডগুলো {provider}-এর তথ্যের কপি।",
-  "Use your cards without signal": "সিগন্যাল ছাড়াই কার্ড ব্যবহার করুন",
-  "Coming soon": "শীঘ্রই আসছে",
-  "Keeping the latest codes on this phone for places with poor connection will come in a later version.": "দুর্বল সংযোগের জায়গার জন্য এই ফোনে সর্বশেষ কোড রাখার সুবিধা পরবর্তী সংস্করণে আসবে।",
   "These cards aren’t official certificates. In future, signed certificates from a vaccination centre or health ministry could appear here, marked Verified.": "এই কার্ডগুলো সরকারি সনদ নয়। ভবিষ্যতে টিকাকেন্দ্র বা স্বাস্থ্য মন্ত্রণালয়ের স্বাক্ষরিত সনদ এখানে “যাচাইকৃত” চিহ্নসহ দেখা যেতে পারে।",
   "Allergies, conditions, medicines, vaccines and recent results": "অ্যালার্জি, রোগ, ওষুধ, টিকা ও সাম্প্রতিক ফলাফল",
   "For healthcare providers": "স্বাস্থ্যসেবা প্রদানকারীদের জন্য",

@@ -245,9 +245,6 @@ export const sw: Dict = {
   // Wallet and code view
   "Wallet": "Pochi",
   "Choose a card to show its code. Cards are copies from {provider}.": "Chagua kadi ili kuonyesha msimbo wake. Kadi ni nakala kutoka {provider}.",
-  "Use your cards without signal": "Tumia kadi zako bila mtandao",
-  "Coming soon": "Inakuja hivi karibuni",
-  "Keeping the latest codes on this phone for places with poor connection will come in a later version.": "Kuhifadhi misimbo ya hivi karibuni kwenye simu hii kwa maeneo yenye mtandao hafifu kutakuja katika toleo lijalo.",
   "These cards aren’t official certificates. In future, signed certificates from a vaccination centre or health ministry could appear here, marked Verified.": "Kadi hizi si vyeti rasmi. Siku zijazo, vyeti vilivyotiwa saini na kituo cha chanjo au wizara ya afya vinaweza kuonekana hapa, vikiwa na alama ya Imethibitishwa.",
   "Allergies, conditions, medicines, vaccines and recent results": "Mzio, magonjwa, dawa, chanjo na matokeo ya hivi karibuni",
   "For healthcare providers": "Kwa wahudumu wa afya",
