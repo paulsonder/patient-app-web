@@ -228,4 +228,18 @@ export const id: Dict = {
   "Open-source licence": "Lisensi sumber terbuka",
   "MPL 2.0 · version {v}": "MPL 2.0 · versi {v}",
   "Sign out": "Keluar",
+  // Vaccination history sharing
+  "Share vaccination history": "Bagikan riwayat imunisasi",
+  "QR code for your vaccination history": "Kode QR riwayat imunisasi Anda",
+  "Show this code to a clinic or health worker. When they scan it, they’ll see the vaccines you choose below in their browser.": "Tunjukkan kode ini ke klinik atau tenaga kesehatan. Saat dipindai, mereka akan melihat vaksin yang Anda pilih di bawah pada browser mereka.",
+  "Choose at least one vaccine to share.": "Pilih setidaknya satu vaksin untuk dibagikan.",
+  "Too many vaccines for one code. Choose fewer.": "Terlalu banyak vaksin untuk satu kode. Pilih lebih sedikit.",
+  "Vaccines to include": "Vaksin yang disertakan",
+  "{n} dose": "{n} dosis",
+  "{n} doses": "{n} dosis",
+  "This is a copy of what {provider} shared with you, not an official vaccination certificate. Where proof of vaccination is required, such as yellow fever at some borders, show the certificate from your vaccination centre.": "Ini salinan dari yang dibagikan {provider} kepada Anda, bukan sertifikat vaksinasi resmi. Jika bukti vaksinasi diwajibkan, seperti demam kuning di beberapa perbatasan, tunjukkan sertifikat dari tempat vaksinasi Anda.",
+  "Vaccination history": "Riwayat imunisasi",
+  "Not an official vaccination certificate": "Bukan sertifikat vaksinasi resmi",
+  "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "Salinan ini dibagikan oleh pasien dari rekam kesehatannya. Tidak dapat diverifikasi dan bukan bukti vaksinasi untuk perjalanan.",
+  "Download (FHIR JSON)": "Unduh (FHIR JSON)",
 };

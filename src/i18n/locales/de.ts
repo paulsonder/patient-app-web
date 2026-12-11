@@ -228,4 +228,18 @@ export const de: Dict = {
   "Open-source licence": "Open-Source-Lizenz",
   "MPL 2.0 · version {v}": "MPL 2.0 · Version {v}",
   "Sign out": "Abmelden",
+  // Vaccination history sharing
+  "Share vaccination history": "Impfhistorie teilen",
+  "QR code for your vaccination history": "QR-Code für Ihre Impfhistorie",
+  "Show this code to a clinic or health worker. When they scan it, they’ll see the vaccines you choose below in their browser.": "Zeigen Sie diesen Code einer Praxis oder Gesundheitsfachkraft. Nach dem Scannen sieht sie im Browser die Impfungen, die Sie unten auswählen.",
+  "Choose at least one vaccine to share.": "Wählen Sie mindestens eine Impfung zum Teilen.",
+  "Too many vaccines for one code. Choose fewer.": "Zu viele Impfungen für einen Code. Wählen Sie weniger aus.",
+  "Vaccines to include": "Enthaltene Impfungen",
+  "{n} dose": "{n} Dosis",
+  "{n} doses": "{n} Dosen",
+  "This is a copy of what {provider} shared with you, not an official vaccination certificate. Where proof of vaccination is required, such as yellow fever at some borders, show the certificate from your vaccination centre.": "Dies ist eine Kopie dessen, was {provider} mit Ihnen geteilt hat, kein offizielles Impfzertifikat. Wo ein Impfnachweis verlangt wird, etwa für Gelbfieber an manchen Grenzen, zeigen Sie das Zertifikat Ihrer Impfstelle.",
+  "Vaccination history": "Impfhistorie",
+  "Not an official vaccination certificate": "Kein offizielles Impfzertifikat",
+  "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "Diese Kopie hat der Patient aus seiner Gesundheitsakte geteilt. Sie kann nicht überprüft werden und ist kein Impfnachweis für Reisen.",
+  "Download (FHIR JSON)": "Herunterladen (FHIR JSON)",
 };

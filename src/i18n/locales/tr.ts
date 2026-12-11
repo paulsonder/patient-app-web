@@ -228,4 +228,18 @@ export const tr: Dict = {
   "Open-source licence": "Açık kaynak lisansı",
   "MPL 2.0 · version {v}": "MPL 2.0 · sürüm {v}",
   "Sign out": "Çıkış yap",
+  // Vaccination history sharing
+  "Share vaccination history": "Aşı geçmişini paylaş",
+  "QR code for your vaccination history": "Aşı geçmişiniz için QR kod",
+  "Show this code to a clinic or health worker. When they scan it, they’ll see the vaccines you choose below in their browser.": "Bu kodu bir kliniğe veya sağlık çalışanına gösterin. Kodu taradıklarında aşağıda seçtiğiniz aşıları tarayıcılarında görürler.",
+  "Choose at least one vaccine to share.": "Paylaşmak için en az bir aşı seçin.",
+  "Too many vaccines for one code. Choose fewer.": "Tek bir kod için çok fazla aşı var. Daha az seçin.",
+  "Vaccines to include": "Eklenecek aşılar",
+  "{n} dose": "{n} doz",
+  "{n} doses": "{n} doz",
+  "This is a copy of what {provider} shared with you, not an official vaccination certificate. Where proof of vaccination is required, such as yellow fever at some borders, show the certificate from your vaccination centre.": "Bu, {provider} kurumunun sizinle paylaştıklarının bir kopyasıdır, resmi aşı sertifikası değildir. Bazı sınırlarda sarı humma gibi aşı kanıtı istendiğinde aşı merkezinizin verdiği sertifikayı gösterin.",
+  "Vaccination history": "Aşı geçmişi",
+  "Not an official vaccination certificate": "Resmi aşı sertifikası değildir",
+  "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "Bu kopya hasta tarafından sağlık kaydından paylaşıldı. Doğrulanamaz ve seyahat için aşı kanıtı değildir.",
+  "Download (FHIR JSON)": "İndir (FHIR JSON)",
 };

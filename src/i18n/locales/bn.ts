@@ -228,4 +228,18 @@ export const bn: Dict = {
   "Open-source licence": "ওপেন-সোর্স লাইসেন্স",
   "MPL 2.0 · version {v}": "MPL 2.0 · সংস্করণ {v}",
   "Sign out": "সাইন আউট",
+  // Vaccination history sharing
+  "Share vaccination history": "টিকার ইতিহাস শেয়ার করুন",
+  "QR code for your vaccination history": "আপনার টিকার ইতিহাসের QR কোড",
+  "Show this code to a clinic or health worker. When they scan it, they’ll see the vaccines you choose below in their browser.": "এই কোডটি কোনো ক্লিনিক বা স্বাস্থ্যকর্মীকে দেখান। স্ক্যান করলে তারা ব্রাউজারে নিচে আপনার বেছে নেওয়া টিকাগুলো দেখতে পাবেন।",
+  "Choose at least one vaccine to share.": "শেয়ার করতে অন্তত একটি টিকা বেছে নিন।",
+  "Too many vaccines for one code. Choose fewer.": "একটি কোডের জন্য টিকা অনেক বেশি। কম বেছে নিন।",
+  "Vaccines to include": "যে টিকাগুলো থাকবে",
+  "{n} dose": "{n}টি ডোজ",
+  "{n} doses": "{n}টি ডোজ",
+  "This is a copy of what {provider} shared with you, not an official vaccination certificate. Where proof of vaccination is required, such as yellow fever at some borders, show the certificate from your vaccination centre.": "এটি {provider} আপনার সাথে যা শেয়ার করেছে তার কপি, সরকারি টিকা সনদ নয়। যেখানে টিকার প্রমাণ লাগে, যেমন কিছু সীমান্তে পীতজ্বর, সেখানে আপনার টিকাকেন্দ্রের সনদ দেখান।",
+  "Vaccination history": "টিকার ইতিহাস",
+  "Not an official vaccination certificate": "সরকারি টিকা সনদ নয়",
+  "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "এই কপিটি রোগী তার স্বাস্থ্য রেকর্ড থেকে শেয়ার করেছেন। এটি যাচাই করা যায় না এবং ভ্রমণের জন্য টিকার প্রমাণ নয়।",
+  "Download (FHIR JSON)": "ডাউনলোড করুন (FHIR JSON)",
 };

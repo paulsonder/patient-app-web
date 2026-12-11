@@ -228,4 +228,18 @@ export const sw: Dict = {
   "Open-source licence": "Leseni ya chanzo huria",
   "MPL 2.0 · version {v}": "MPL 2.0 · toleo {v}",
   "Sign out": "Ondoka",
+  // Vaccination history sharing
+  "Share vaccination history": "Shiriki historia ya chanjo",
+  "QR code for your vaccination history": "Msimbo wa QR wa historia yako ya chanjo",
+  "Show this code to a clinic or health worker. When they scan it, they’ll see the vaccines you choose below in their browser.": "Onyesha msimbo huu kwa kliniki au mhudumu wa afya. Wakiuchanganua, wataona kwenye kivinjari chao chanjo unazochagua hapa chini.",
+  "Choose at least one vaccine to share.": "Chagua angalau chanjo moja ya kushiriki.",
+  "Too many vaccines for one code. Choose fewer.": "Chanjo ni nyingi mno kwa msimbo mmoja. Chagua chache.",
+  "Vaccines to include": "Chanjo za kujumuisha",
+  "{n} dose": "Dozi {n}",
+  "{n} doses": "Dozi {n}",
+  "This is a copy of what {provider} shared with you, not an official vaccination certificate. Where proof of vaccination is required, such as yellow fever at some borders, show the certificate from your vaccination centre.": "Hii ni nakala ya kile ambacho {provider} kimeshiriki nawe, si cheti rasmi cha chanjo. Pale uthibitisho wa chanjo unapohitajika, kama homa ya manjano kwenye baadhi ya mipaka, onyesha cheti kutoka kituo chako cha chanjo.",
+  "Vaccination history": "Historia ya chanjo",
+  "Not an official vaccination certificate": "Si cheti rasmi cha chanjo",
+  "This copy was shared by the patient from their health record. It can’t be verified and is not proof of vaccination for travel.": "Nakala hii imeshirikiwa na mgonjwa kutoka kwenye rekodi yake ya afya. Haiwezi kuthibitishwa na si uthibitisho wa chanjo kwa safari.",
+  "Download (FHIR JSON)": "Pakua (FHIR JSON)",
 };

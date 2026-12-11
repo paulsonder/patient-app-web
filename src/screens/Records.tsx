@@ -8,6 +8,7 @@ import { byDateDesc, isImaging, sameDrug, toAllergy, toCondition, toDocument, to
 import { bidi, Card, ListCard, LoadingRows, Note, Page, QueryState, Row, SectionTitle, StatusChip } from "../components/ui";
 import { DownloadRecord } from "./MyHealth";
 import { t } from "../i18n";
+import { ShareVaccinationsButton } from "../components/ShareSummary";
 
 export function Allergies() {
   const source = useSource();
@@ -158,7 +159,7 @@ export function Immunizations() {
       <QueryState q={q} what={t("Immunizations")} icon={<Vaccines />} provider={source.provider.name}>
         {(items) => <ListCard label={t("Immunizations")}>{items.map((i) => <Row key={i.id} icon={<Vaccines />} title={i.name} subtitle={[i.date, i.dose].filter(Boolean).join(" · ")} meta={i.lot || i.place ? <Typography variant="caption" color="text.secondary">{[i.lot, i.place].filter(Boolean).join(" · ")}</Typography> : undefined} />)}</ListCard>}
       </QueryState>
-      <DownloadRecord note={t("Download a record to share with a school, employer or travel clinic.")} />
+      <DownloadRecord note={t("Download a record to share with a school, employer or travel clinic.")} first={<ShareVaccinationsButton />} />
     </Page>
   );
 }

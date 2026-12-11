@@ -87,18 +87,24 @@ async function pipe(bytes: Uint8Array, stream: CompressionStream | Decompression
   return new Uint8Array(out);
 }
 
-export async function encodeSummary(s: Summary): Promise<string> {
-  return b64url(await pipe(new TextEncoder().encode(JSON.stringify(s)), new CompressionStream("deflate-raw")));
+/** Any shared payload (patient summary or vaccination history) → compressed base64url for a link. */
+export async function encodePayload(value: unknown): Promise<string> {
+  return b64url(await pipe(new TextEncoder().encode(JSON.stringify(value)), new CompressionStream("deflate-raw")));
 }
 
-export async function decodeSummary(data: string): Promise<Summary | null> {
+export async function decodePayload<T>(data: string): Promise<T | null> {
   try {
-    const json = new TextDecoder().decode(await pipe(fromB64url(data), new DecompressionStream("deflate-raw")));
-    const s = JSON.parse(json) as Summary;
-    return s?.v === 1 && s.p ? s : null;
+    return JSON.parse(new TextDecoder().decode(await pipe(fromB64url(data), new DecompressionStream("deflate-raw")))) as T;
   } catch {
     return null;
   }
+}
+
+export const encodeSummary = (s: Summary) => encodePayload(s);
+
+export async function decodeSummary(data: string): Promise<Summary | null> {
+  const s = await decodePayload<Summary & { k?: string }>(data);
+  return s?.v === 1 && s.p && !s.k ? s : null;
 }
 
 /** The link the QR code opens: the provider's view, with the summary after the "#". */

@@ -9,12 +9,14 @@ import { t, tn } from "../i18n";
 import { recordButtonSx, ShareSummaryButton } from "../components/ShareSummary";
 
 /** "Share or download your summary" — sits at the bottom of a page. */
-export function DownloadRecord({ note }: { note?: ReactNode }) {
+/** The "Share or download your summary" group. `first` puts a page-specific share button above the others. */
+export function DownloadRecord({ note, first }: { note?: ReactNode; first?: ReactNode }) {
   return (
     <Stack spacing={2} className="no-print" sx={{ pt: 1 }}>
       <SectionTitle>{t("Share or download your summary")}</SectionTitle>
       {note && <Note>{note}</Note>}
       <Stack spacing={1.5} alignItems={{ xs: "stretch", md: "flex-start" }}>
+        {first}
         <ShareSummaryButton />
         <Button variant="contained" color="secondary" startIcon={<Download />} onClick={exportSummary} sx={recordButtonSx}>{t("Download summary (PDF)")}</Button>
       </Stack>
