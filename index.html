@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="See your appointments, results and records from your healthcare provider." />
-    <meta name="theme-color" content="#f0f4f5" />
+    <meta name="theme-color" content="%THEME_LIGHT_SURFACE%" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Your health record</title>
     <script>
@@ -12,7 +12,7 @@
       try {
         var p = localStorage.getItem("patient-app.theme");
         if (p === "dark" || ((p === "system" || !p) && matchMedia("(prefers-color-scheme: dark)").matches)) {
-          document.documentElement.style.background = "#0f1417";
+          document.documentElement.style.background = "%THEME_DARK_SURFACE%";
           document.documentElement.style.colorScheme = "dark";
         }
       } catch (e) {}
