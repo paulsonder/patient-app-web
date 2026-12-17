@@ -1,5 +1,7 @@
-// Colour roles exported from the Figma "Theme" variable collection (file "App").
-// Keep the two in sync; components only use roles, never raw hex.
+// Colour roles. The values live in theme.json (W3C Design Tokens), matching the Figma "Theme"
+// variable collection; components only use roles, never raw hex.
+import themeFile from "./theme.json";
+import rules from "./contrast-rules.json";
 
 export interface ColourRoles {
   primary: string;
@@ -31,108 +33,63 @@ export interface ColourRoles {
 }
 
 export type ThemeName = "light" | "dark";
+export const roleNames = [
+  "primary", "onPrimary", "primaryContainer", "onPrimaryContainer", "secondary", "onSecondary", "secondaryContainer", "onSecondaryContainer",
+  "tertiaryContainer", "onTertiaryContainer", "error", "errorContainer", "onErrorContainer", "successContainer", "onSuccessContainer",
+  "primaryButton", "onPrimaryButton", "surface", "onSurface", "onSurfaceVariant", "surfaceContainer", "surfaceContainerLow",
+  "surfaceContainerHigh", "surfaceContainerHighest", "outline", "outlineVariant",
+] as const satisfies readonly (keyof ColourRoles)[];
+
+/** A theme file (src/theme/theme.json) in the W3C Design Tokens format. */
+export interface ThemeFile {
+  $description?: string;
+  color: {
+    $type?: "color";
+    light: Record<string, { $value: string }>;
+    dark: Record<string, { $value: string }>;
+    avatar: Record<ThemeName, Record<string, { background: { $value: string }; text: { $value: string } }>>;
+  };
+}
+
+const HEX = /^#[0-9a-f]{6}$/i;
+
+/** Reads a theme file into colour roles and avatar colours; throws a readable error if a colour is missing or malformed. */
+export function readTheme(file: ThemeFile) {
+  const roles = (t: ThemeName): ColourRoles => {
+    const out = {} as ColourRoles;
+    for (const name of roleNames) {
+      const v = file.color?.[t]?.[name]?.$value;
+      if (!v || !HEX.test(v)) throw new Error(`theme.json: color.${t}.${name} must be a colour like "#005eb8" (got ${JSON.stringify(v)})`);
+      out[name] = v.toLowerCase();
+    }
+    return out;
+  };
+  const avatars = (t: ThemeName) => Object.entries(file.color?.avatar?.[t] ?? {}).map(([name, a]) => {
+    const pair = [a?.background?.$value, a?.text?.$value] as const;
+    if (!pair.every((v) => v && HEX.test(v))) throw new Error(`theme.json: color.avatar.${t}.${name} needs a background and a text colour`);
+    return [pair[0]!.toLowerCase(), pair[1]!.toLowerCase()] as const;
+  });
+  const result = { themes: { light: roles("light"), dark: roles("dark") }, avatarColours: { light: avatars("light"), dark: avatars("dark") } };
+  if (!result.avatarColours.light.length || result.avatarColours.light.length !== result.avatarColours.dark.length) throw new Error("theme.json: give the same avatar colours (at least one) for light and dark");
+  return result;
+}
 
 /**
- * The two themes, as Material 3 colour roles. Every text role meets WCAG AA
- * (4.5:1) on the surfaces it is used on, in both themes; run
- * `npm run contrast` to check after changing a value.
+ * The two themes, as Material 3 colour roles, and the avatar colours (people on an account, in list
+ * order; a seventh person starts again). All colours come from src/theme/theme.json; every pairing
+ * must pass src/theme/contrast-rules.json (`npm run contrast`, and the test suite).
  */
-export const themes: Record<ThemeName, ColourRoles> = {
-  light: {
-    primary: "#005eb8",
-    onPrimary: "#ffffff",
-    primaryContainer: "#ccdff1",
-    onPrimaryContainer: "#003087",
-    secondary: "#4c6272",
-    onSecondary: "#ffffff",
-    secondaryContainer: "#ccdff1",
-    onSecondaryContainer: "#003087",
-    tertiaryContainer: "#fff1d2",
-    onTertiaryContainer: "#664a0b",
-    error: "#d5281b",
-    errorContainer: "#f7d4d1",
-    onErrorContainer: "#801810",
-    successContainer: "#cce5d8",
-    onSuccessContainer: "#004c23",
-    primaryButton: "#007f3b",
-    onPrimaryButton: "#ffffff",
-    surface: "#f0f4f5",
-    onSurface: "#212b32",
-    onSurfaceVariant: "#4c6272",
-    surfaceContainer: "#ffffff",
-    surfaceContainerLow: "#ffffff",
-    surfaceContainerHigh: "#e8edee",
-    surfaceContainerHighest: "#d8dde0",
-    outline: "#768692",
-    outlineVariant: "#d8dde0",
-  },
-  // Dark: light tints of the same hues on blue-grey surfaces. The green
-  // call-to-action keeps white text (5.1:1) so it reads the same in both.
-  dark: {
-    primary: "#9ccaff",
-    onPrimary: "#00315f",
-    primaryContainer: "#173e66",
-    onPrimaryContainer: "#d3e5ff",
-    secondary: "#b0c6d6",
-    onSecondary: "#1b3442",
-    secondaryContainer: "#1f3b58",
-    onSecondaryContainer: "#d3e5ff",
-    tertiaryContainer: "#4d3a0c",
-    onTertiaryContainer: "#ffe08c",
-    error: "#ffb4ab",
-    errorContainer: "#6b1d16",
-    onErrorContainer: "#ffdad5",
-    successContainer: "#123f27",
-    onSuccessContainer: "#b2ecc8",
-    primaryButton: "#007f3b",
-    onPrimaryButton: "#ffffff",
-    surface: "#0f1417",
-    onSurface: "#e2e7ea",
-    onSurfaceVariant: "#b3c0c9",
-    surfaceContainer: "#1a2125",
-    surfaceContainerLow: "#1a2125",
-    surfaceContainerHigh: "#263036",
-    surfaceContainerHighest: "#323d44",
-    outline: "#8a99a4",
-    outlineVariant: "#3a464e",
-  },
+export const { themes, avatarColours } = readTheme(themeFile as ThemeFile);
+
+/** Accessibility rules every theme must pass, shared with the generator and any theme-editing tool. */
+export const contrastRules = rules as unknown as {
+  text: { minimum: number; pairs: [keyof ColourRoles, keyof ColourRoles][] };
+  nonText: { minimum: number; pairs: [keyof ColourRoles, keyof ColourRoles][] };
+  avatar: { minimum: number; distinctFrom: (keyof ColourRoles)[] };
 };
 
-/**
- * Avatar colours for the people on an account, in list order (you first). Their own hues
- * (violet, teal, magenta, orange, lime, indigo), kept away from the theme's blue, amber, green and
- * red so an avatar never looks like a card, status or button. Each pair is [background, initials];
- * initials meet 7:1 in both themes. Six people get six different colours; a seventh starts again.
- */
-export const avatarColours: Record<ThemeName, readonly (readonly [string, string])[]> = {
-  light: [
-    ["#e9ddff", "#4a2a8a"], // violet
-    ["#c8ece9", "#00504b"], // teal
-    ["#fbd7ec", "#7a1d58"], // magenta
-    ["#ffdcc6", "#7a3300"], // orange
-    ["#e2eebb", "#3c4a00"], // lime
-    ["#dde0ff", "#2f3b8f"], // indigo
-  ],
-  dark: [
-    ["#4a3580", "#eadcff"],
-    ["#0f4f4b", "#b8efe9"],
-    ["#6b2453", "#ffd8ee"],
-    ["#6e3510", "#ffdbc8"],
-    ["#3d4a0d", "#dcef9e"],
-    ["#313d85", "#dee0ff"],
-  ],
-};
-
-/** Text/background pairs checked by `npm run contrast` (text roles need 4.5:1). */
-export const contrastPairs: [keyof ColourRoles, keyof ColourRoles][] = [
-  ["onSurface", "surface"], ["onSurface", "surfaceContainerLow"], ["onSurface", "surfaceContainerHigh"],
-  ["onSurfaceVariant", "surface"], ["onSurfaceVariant", "surfaceContainerLow"], ["onSurfaceVariant", "surfaceContainerHigh"],
-  ["onSurfaceVariant", "surfaceContainerHighest"], ["onSurfaceVariant", "secondaryContainer"],
-  ["onPrimaryContainer", "primaryContainer"], ["onSecondaryContainer", "secondaryContainer"], ["onTertiaryContainer", "tertiaryContainer"],
-  ["onErrorContainer", "errorContainer"], ["onSuccessContainer", "successContainer"],
-  ["primary", "surface"], ["primary", "surfaceContainerLow"], ["error", "surfaceContainerLow"],
-  ["onPrimary", "primary"], ["primary", "secondaryContainer"], ["onSecondary", "secondary"], ["onPrimaryButton", "primaryButton"],
-];
+/** Text/background pairs that need 4.5:1 (kept for existing callers). */
+export const contrastPairs = contrastRules.text.pairs;
 
 // Material 3 type scale, set in Noto Sans (matches the Figma "Noto Sans/…" styles).
 // Headings (page, sheet and dialog titles) are Medium so they lead the Medium card titles below them.

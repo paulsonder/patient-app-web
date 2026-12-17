@@ -1,30 +1,25 @@
 import { describe, expect, it } from "vitest";
-import { avatarColours, contrastPairs, themes } from "./tokens";
-import { contrast } from "./contrast";
-import indexHtml from "../../index.html?raw";
+import { avatarColours, readTheme, themes, type ThemeFile } from "./tokens";
+import { checkTheme } from "./check";
+import themeFile from "./theme.json";
 
-describe.each(Object.entries(themes))("%s theme", (_, roles) => {
-  it.each(contrastPairs)("%s on %s meets WCAG AA (4.5:1)", (fg, bg) => {
-    expect(contrast(roles[fg], roles[bg])).toBeGreaterThanOrEqual(4.5);
-  });
-  it("outlines and the main button stand out from the page (3:1)", () => {
-    expect(contrast(roles.outline, roles.surface)).toBeGreaterThanOrEqual(3);
-    expect(contrast(roles.primaryButton, roles.surface)).toBeGreaterThanOrEqual(3);
+// Every rule in contrast-rules.json, for both themes and the avatar colours in theme.json.
+describe("theme.json meets contrast-rules.json", () => {
+  it.each(checkTheme(themes, avatarColours).map((c) => [c.theme, c.label, c] as const))("%s: %s", (_t, _l, c) => {
+    expect(c.ratio, `${c.label} is ${c.ratio.toFixed(2)}:1, needs ${c.minimum}:1`).toBeGreaterThanOrEqual(c.minimum);
+    expect(c.pass, c.label).toBe(true);
   });
 });
 
-it("the pre-load background in index.html matches the dark surface", () => {
-  expect(indexHtml).toContain(`"${themes.dark.surface}"`);
-});
-
-describe.each(Object.entries(avatarColours))("%s avatar colours", (_, pairs) => {
-  it.each(pairs.map((p, i) => [i, ...p] as const))("avatar %i: initials %s on %s meet 7:1", (_i, bg, fg) => {
-    expect(contrast(fg, bg)).toBeGreaterThanOrEqual(7);
+describe("reading a theme file", () => {
+  it("names the missing colour", () => {
+    const broken = structuredClone(themeFile) as ThemeFile;
+    delete (broken.color.dark as Record<string, unknown>).outline;
+    expect(() => readTheme(broken)).toThrow("color.dark.outline");
   });
-  it("every person gets a different colour, none of them a theme container colour", () => {
-    const bgs = pairs.map((p) => p[0]);
-    expect(new Set(bgs).size).toBe(bgs.length);
-    const roles = themes[_ as keyof typeof themes];
-    for (const c of [roles.primaryContainer, roles.secondaryContainer, roles.tertiaryContainer, roles.successContainer, roles.errorContainer]) expect(bgs).not.toContain(c);
+  it("rejects a colour that isn't a hex value", () => {
+    const broken = structuredClone(themeFile) as ThemeFile;
+    broken.color.light.primary = { $value: "blue" };
+    expect(() => readTheme(broken)).toThrow("color.light.primary");
   });
 });

@@ -1,11 +1,12 @@
-/** Prints the contrast of every checked colour pair in both themes. Run: npm run contrast */
-import { contrastPairs, themes } from "../src/theme/tokens";
-import { contrast } from "../src/theme/contrast";
+/** Prints every accessibility check for src/theme/theme.json. Run: npm run contrast (exits 1 if any fail). */
+import { avatarColours, themes } from "../src/theme/tokens";
+import { checkTheme } from "../src/theme/check";
 
-for (const [name, roles] of Object.entries(themes)) {
-  console.log(`\n${name}`);
-  for (const [fg, bg] of contrastPairs) {
-    const r = contrast(roles[fg], roles[bg]);
-    console.log(`  ${r >= 7 ? "AAA" : r >= 4.5 ? "AA " : "FAIL"}  ${r.toFixed(2).padStart(5)}  ${fg} on ${bg}`);
-  }
+const checks = checkTheme(themes, avatarColours);
+for (const t of ["light", "dark"] as const) {
+  console.log(`\n${t}`);
+  for (const c of checks.filter((c) => c.theme === t)) console.log(`  ${!c.pass ? "FAIL" : c.ratio >= 7 ? "AAA " : "AA  "}  ${c.ratio.toFixed(2).padStart(5)}  (needs ${c.minimum})  ${c.label}`);
 }
+const failed = checks.filter((c) => !c.pass).length;
+console.log(failed ? `\n${failed} check(s) failed.` : `\nAll ${checks.length} checks pass.`);
+process.exit(failed ? 1 : 0);

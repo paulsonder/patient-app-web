@@ -129,7 +129,9 @@ src/
   fhir/demoCodes.ts   SNOMED CT / ATC / CVX / LOINC / UCUM codes for the demo data
 scripts/              FHIR Bundle export and validation
 fhir/demo/            exported FHIR transaction Bundles
-  theme/tokens.ts     colour roles exported from the Figma "Theme" variables
+  theme/theme.json    all colours (W3C Design Tokens): light, dark and avatar colours
+  theme/contrast-rules.json  accessibility rules every theme must pass
+  theme/tokens.ts     reads theme.json; type scale
   components/         app shell, shared UI, trend chart
   screens/            one file per area
 ```
@@ -137,18 +139,41 @@ fhir/demo/            exported FHIR transaction Bundles
 ## Design
 
 Designs live in Figma (file "App"; the current screens are on the page "Version 3 – As built").
-Colour roles in `src/theme/tokens.ts` mirror the Figma "Theme" variable collection; keep the two in sync.
+Colour roles in `src/theme/theme.json` mirror the Figma "Theme" variable collection; keep the two in sync.
 
 **Design system page:** [`public/design-system.html`](public/design-system.html), live at
 [/design-system.html](https://patient-app-web.vercel.app/design-system.html). It covers colour roles,
 the type scale, shape and spacing, components and icons. It is generated from
-`src/theme/tokens.ts` and `src/theme/symbols.ts` by `npm run design-system`, which also runs on every
+`src/theme/theme.json`, `src/theme/tokens.ts` and `src/theme/symbols.ts` by `npm run design-system`, which also runs on every
 build, so it can't drift from the app. Don't edit the HTML by hand.
 
-**Themes:** light and dark, following the device setting by default, defined as two sets of the same colour roles in
-`src/theme/tokens.ts`. People choose Light, Dark or "Use device setting" in **Settings → Theme**.
-Every text/background pairing must meet WCAG AA (4.5:1) in both themes; the test suite checks this
-(`src/theme/contrast.test.ts`), and `npm run contrast` prints the ratios.
+**Themes:** light and dark, following the device setting by default. People choose Light, Dark or
+"Use device setting" in **Settings → Theme**.
+
+### Changing the colours
+
+All colours are in one file, [`src/theme/theme.json`](src/theme/theme.json), in the
+[W3C Design Tokens](https://www.designtokens.org/) format: the Material 3 colour roles for the light
+and dark themes (`color.light`, `color.dark`), and the avatar colours (`color.avatar`). Components
+only use these roles, never raw colours, and `index.html` takes its two colours from the same file
+when the app is built. To change the colours:
+
+1. **From one brand colour:** `npm run theme -- "#7b1fa2"` builds a full light and dark theme with
+   Google's [Material Color Utilities](https://github.com/material-foundation/material-color-utilities)
+   (the standard Material 3 "tonal spot" scheme), checks it, and writes `theme.json` only if every
+   check passes. If one fails it tries Material's medium and then high contrast levels. Add
+   `--out file.json` to try a colour without replacing the current theme. Avatar colours are kept.
+2. **By hand:** edit any value in `theme.json`, for example to match a brand's exact colour.
+3. **Check:** `npm run contrast` lists every check with its ratio and exits with an error if one fails.
+   The test suite runs the same checks, so a build with an inaccessible theme fails.
+
+The rules are data, in [`src/theme/contrast-rules.json`](src/theme/contrast-rules.json): text on its
+background needs 4.5:1 (WCAG AA), outlines and the main button need 3:1 against the page, and avatar
+initials need 7:1, with every avatar colour different from the others and from the container
+colours. `src/theme/check.ts` applies them; a theme-editing tool can use the same two files so it
+checks exactly what the app does.
+
+After changing colours, update the Figma "Theme" variables to match.
 
 ## Sharing a patient summary
 
