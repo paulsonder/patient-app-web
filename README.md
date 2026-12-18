@@ -301,6 +301,29 @@ update both if you add a language or change a locale.
 - Use synthetic data only on public demos
 - Results show the lab's typical range but no clinical interpretation
 
+## Terminology licences
+
+The app shows medical codes from five code systems, and the demo data contains a few dozen of
+them. None is "open source" in the software sense; each has its own terms. The notices are in
+[`NOTICE`](NOTICE) and in the app under **Settings → About → Terminology notices**
+(`src/terminologyNotices.ts`).
+
+| Code system | Used for | Terms |
+| --- | --- | --- |
+| LOINC | Lab tests, document and imaging types | Free worldwide; include the LOINC notice |
+| SNOMED CT | Conditions, allergy substances | Free in SNOMED International Member countries and low-income countries; a fee may apply elsewhere. The free IPS Terminology covers patient summary content |
+| WHO ATC | Medicine classes | Free to use as reference codes with attribution; no commercial copying or changes to the index |
+| CVX | Vaccines | Public domain (US CDC) |
+| UCUM | Units | Free under the UCUM licence; include the UCUM notice |
+
+For a deployment, the provider's data and its SNOMED CT licence are the provider's or country's
+responsibility; the app only displays what the server sends. Before deploying in a country, check
+SNOMED CT with its national release centre or SNOMED International.
+
+**Still to check by hand:** whether the 12 SNOMED CT codes in the demo data (`src/fhir/demoCodes.ts`,
+conditions and allergy substances) are all in the SNOMED CT IPS Terminology, so the demo needs no
+SNOMED licence anywhere. The SNOMED browser and FHIR terminology servers don't allow automated checks.
+
 ## Licence
 
 [Mozilla Public License 2.0](LICENSE) (MPL 2.0). You can use the app in open or closed products; changes to its own files must be shared under the same licence.

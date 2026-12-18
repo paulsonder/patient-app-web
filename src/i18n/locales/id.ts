@@ -256,4 +256,6 @@ export const id: Dict = {
   "Copy from {provider} · as of {date}": "Salinan dari {provider} · per {date}",
   "Born {date}": "Lahir {date}",
   "Turn up your screen brightness so the code scans easily.": "Naikkan kecerahan layar agar kode mudah dipindai.",
+  // Settings: terminology notices
+  "Terminology notices": "Pemberitahuan terminologi",
 };

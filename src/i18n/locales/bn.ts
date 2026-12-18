@@ -256,4 +256,6 @@ export const bn: Dict = {
   "Copy from {provider} · as of {date}": "{provider} থেকে কপি · {date} অনুযায়ী",
   "Born {date}": "জন্ম {date}",
   "Turn up your screen brightness so the code scans easily.": "কোড সহজে স্ক্যান করতে স্ক্রিনের উজ্জ্বলতা বাড়ান।",
+  // Settings: terminology notices
+  "Terminology notices": "পরিভাষা বিষয়ক বিজ্ঞপ্তি",
 };

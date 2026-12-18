@@ -256,4 +256,6 @@ export const de: Dict = {
   "Copy from {provider} · as of {date}": "Kopie von {provider} · Stand {date}",
   "Born {date}": "Geboren am {date}",
   "Turn up your screen brightness so the code scans easily.": "Erhöhen Sie die Bildschirmhelligkeit, damit sich der Code leicht scannen lässt.",
+  // Settings: terminology notices
+  "Terminology notices": "Hinweise zu Terminologien",
 };

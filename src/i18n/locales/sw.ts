@@ -256,4 +256,6 @@ export const sw: Dict = {
   "Copy from {provider} · as of {date}": "Nakala kutoka {provider} · hadi {date}",
   "Born {date}": "Alizaliwa {date}",
   "Turn up your screen brightness so the code scans easily.": "Ongeza mwangaza wa skrini ili msimbo uchanganuliwe kwa urahisi.",
+  // Settings: terminology notices
+  "Terminology notices": "Taarifa za istilahi",
 };

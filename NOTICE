@@ -1,0 +1,38 @@
+Patient app
+Copyright the Patient app contributors. Licensed under the Mozilla Public License 2.0 (see LICENSE).
+
+The app displays medical codes from the following code systems, and its demo data
+(src/fhir/demoCodes.ts, fhir/demo/) contains a small number of them. Each is owned by
+a third party and has its own terms. These notices are also shown in the app under
+Settings → About → Terminology notices.
+
+LOINC (lab tests, document and imaging types)
+  This material contains content from LOINC (https://loinc.org). LOINC is copyright
+  © 1995-2026, Regenstrief Institute, Inc. and the Logical Observation Identifiers Names
+  and Codes (LOINC) Committee and is available at no cost under the license at
+  https://loinc.org/license. LOINC® is a registered United States trademark of
+  Regenstrief Institute, Inc.
+
+SNOMED CT (conditions, allergy substances)
+  SNOMED CT® is a registered trademark of SNOMED International. Use of SNOMED CT in a
+  deployment is subject to SNOMED International's licence terms
+  (https://www.snomed.org/get-snomed): free in Member countries and low-income countries,
+  and may need a fee elsewhere. SNOMED International's free IPS Terminology covers
+  patient summary content.
+
+WHO ATC (medicine classes)
+  Anatomical Therapeutic Chemical (ATC) classification, WHO Collaborating Centre for Drug
+  Statistics Methodology, Oslo, Norway (https://atcddd.fhi.no). Used as reference codes
+  only and not modified. Copying and distributing the ATC index for commercial purposes
+  is not allowed.
+
+CVX (vaccines)
+  Developed and maintained by the US Centers for Disease Control and Prevention (CDC);
+  public domain.
+
+UCUM (units of measure)
+  This product includes all or a portion of the UCUM table, UCUM codes, and UCUM
+  definitions or is derived from it, subject to a license from Regenstrief Institute,
+  Inc. and The UCUM Organization. Your use of the UCUM table, UCUM codes, UCUM definitions
+  also is subject to this license, a copy of which is available at https://ucum.org/license.
+  UCUM is copyright © 1999-2024, Regenstrief Institute, Inc.

@@ -272,6 +272,8 @@ const fr: Dict = {
   "Copy from {provider} · as of {date}": "Copie de {provider} · au {date}",
   "Born {date}": "Né(e) le {date}",
   "Turn up your screen brightness so the code scans easily.": "Augmentez la luminosité de l’écran pour que le code se scanne facilement.",
+  // Settings: terminology notices
+  "Terminology notices": "Mentions sur les terminologies",
 };
 
 const es: Dict = {
@@ -529,6 +531,8 @@ const es: Dict = {
   "Copy from {provider} · as of {date}": "Copia de {provider} · a {date}",
   "Born {date}": "Nacimiento: {date}",
   "Turn up your screen brightness so the code scans easily.": "Sube el brillo de la pantalla para que el código se escanee fácilmente.",
+  // Settings: terminology notices
+  "Terminology notices": "Avisos sobre terminologías",
 };
 
 const pt: Dict = {
@@ -786,6 +790,8 @@ const pt: Dict = {
   "Copy from {provider} · as of {date}": "Cópia de {provider} · em {date}",
   "Born {date}": "Nascimento: {date}",
   "Turn up your screen brightness so the code scans easily.": "Aumente o brilho da tela para o código ser lido com facilidade.",
+  // Settings: terminology notices
+  "Terminology notices": "Avisos de terminologias",
 };
 
 const zh: Dict = {
@@ -1043,6 +1049,8 @@ const zh: Dict = {
   "Copy from {provider} · as of {date}": "来自{provider}的副本 · 截至{date}",
   "Born {date}": "出生日期：{date}",
   "Turn up your screen brightness so the code scans easily.": "请调高屏幕亮度，以便顺利扫码。",
+  // Settings: terminology notices
+  "Terminology notices": "术语许可声明",
 };
 
 const ru: Dict = {
@@ -1306,6 +1314,8 @@ const ru: Dict = {
   "Born {date}": "Дата рождения: {date}",
   "Turn up your screen brightness so the code scans easily.": "Увеличьте яркость экрана, чтобы код легко считывался.",
   "{n} vaccines|few": "{n} прививки",
+  // Settings: terminology notices
+  "Terminology notices": "Уведомления о терминологиях",
 };
 
 const hi: Dict = {
@@ -1563,6 +1573,8 @@ const hi: Dict = {
   "Copy from {provider} · as of {date}": "{provider} से कॉपी · {date} तक",
   "Born {date}": "जन्म {date}",
   "Turn up your screen brightness so the code scans easily.": "स्क्रीन की चमक बढ़ाएँ ताकि कोड आसानी से स्कैन हो।",
+  // Settings: terminology notices
+  "Terminology notices": "शब्दावली सूचनाएँ",
 };
 
 const ar: Dict = {
@@ -1836,6 +1848,8 @@ const ar: Dict = {
   "Turn up your screen brightness so the code scans easily.": "ارفع سطوع الشاشة ليُمسح الرمز بسهولة.",
   "{n} vaccines|two": "تطعيمان",
   "{n} vaccines|few": "{n} تطعيمات",
+  // Settings: terminology notices
+  "Terminology notices": "إشعارات المصطلحات",
 };
 
 const ur: Dict = {
@@ -2093,6 +2107,8 @@ const ur: Dict = {
   "Copy from {provider} · as of {date}": "{provider} سے کاپی · {date} تک",
   "Born {date}": "تاریخِ پیدائش: {date}",
   "Turn up your screen brightness so the code scans easily.": "اسکرین کی روشنی بڑھائیں تاکہ کوڈ آسانی سے اسکین ہو۔",
+  // Settings: terminology notices
+  "Terminology notices": "اصطلاحات کے نوٹس",
 };
 
 const vi: Dict = {
@@ -2350,6 +2366,8 @@ const vi: Dict = {
   "Copy from {provider} · as of {date}": "Bản sao từ {provider} · lúc {date}",
   "Born {date}": "Sinh ngày {date}",
   "Turn up your screen brightness so the code scans easily.": "Hãy tăng độ sáng màn hình để mã dễ quét.",
+  // Settings: terminology notices
+  "Terminology notices": "Thông báo về bộ thuật ngữ",
 };
 
 import { bn } from "./locales/bn";
