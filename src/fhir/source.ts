@@ -86,6 +86,16 @@ class SmartSource implements DataSource {
   kind = "smart" as const;
   private capability?: Promise<Set<string>>;
   constructor(public provider: Provider, private client: Client) {}
+  /** A 401 means the session has ended (token expired or revoked): go back to sign-in. */
+  private request<T>(url: string, options?: Parameters<Client["request"]>[1]) {
+    return this.client.request<T>(url, options).catch((e: { statusCode?: number }) => {
+      if (e?.statusCode === 401) {
+        endSession();
+        window.location.replace("/");
+      }
+      throw e;
+    });
+  }
   get patientId() {
     return this.client.patient.id ?? "";
   }
@@ -104,12 +114,12 @@ class SmartSource implements DataSource {
   async search<T extends fhir4.Resource>(type: T["resourceType"], query = "") {
     const sep = query ? "&" : "";
     const url = `${type}?patient=${encodeURIComponent(this.patientId)}${sep}${query}`;
-    const result = await this.client.request<T[]>(url, { pageLimit: 3, flat: true });
+    const result = await this.request<T[]>(url, { pageLimit: 3, flat: true });
     return (Array.isArray(result) ? result : []).filter((r) => r && r.resourceType === type);
   }
   supports(type: string) {
     if (!this.capability) {
-      this.capability = this.client
+      this.capability = this
         .request<fhir4.CapabilityStatement>("metadata")
         .then((cs) => new Set((cs.rest?.[0]?.resource ?? []).map((r) => r.type)))
         .catch(() => new Set<string>(["*"]));
@@ -127,7 +137,7 @@ export async function startLaunch(provider: Provider) {
     clientId: provider.clientId,
     scope: provider.scope,
     redirectUri: `${window.location.origin}/callback`,
-    pkceMode: "ifSupported",
+    pkceMode: "required",
   });
 }
 
@@ -138,6 +148,12 @@ export async function resumeSession(): Promise<DataSource | null> {
   if (provider.kind === "demo") return new DemoSource(provider, read(PATIENT_KEY) ?? DEMO_PATIENT_ID);
   try {
     const client = await FHIR.oauth2.ready();
+    // Without a refresh token, an expired access token means signing in again.
+    const { expiresAt, tokenResponse } = client.state;
+    if (expiresAt && expiresAt * 1000 <= Date.now() && !tokenResponse?.refresh_token) {
+      endSession();
+      return null;
+    }
     return new SmartSource(provider, client);
   } catch {
     store(PROVIDER_KEY, null);

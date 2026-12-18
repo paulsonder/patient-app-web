@@ -92,9 +92,34 @@ export async function encodePayload(value: unknown): Promise<string> {
   return b64url(await pipe(new TextEncoder().encode(JSON.stringify(value)), new CompressionStream("deflate-raw")));
 }
 
+/** Far more than any real summary; stops a crafted link from expanding until the tab freezes. */
+const MAX_LINK_CHARS = 20_000;
+const MAX_DECODED_BYTES = 1_000_000;
+
+async function inflate(bytes: Uint8Array): Promise<Uint8Array> {
+  const reader = new Blob([bytes as BlobPart]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader();
+  const parts: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.length;
+    if (size > MAX_DECODED_BYTES) {
+      await reader.cancel();
+      throw new Error("Shared link is too large");
+    }
+    parts.push(value);
+  }
+  const out = new Uint8Array(size);
+  let at = 0;
+  for (const p of parts) { out.set(p, at); at += p.length; }
+  return out;
+}
+
 export async function decodePayload<T>(data: string): Promise<T | null> {
   try {
-    return JSON.parse(new TextDecoder().decode(await pipe(fromB64url(data), new DecompressionStream("deflate-raw")))) as T;
+    if (data.length > MAX_LINK_CHARS) return null;
+    return JSON.parse(new TextDecoder().decode(await inflate(fromB64url(data)))) as T;
   } catch {
     return null;
   }

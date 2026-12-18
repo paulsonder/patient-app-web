@@ -215,6 +215,16 @@ export function toReferral(s: fhir4.ServiceRequest): ReferralVM {
 }
 
 // ---------- documents & imaging ----------
+/** Only https links are opened, so a server can't send a javascript: or data: address. */
+export function safeLink(url?: string): string | undefined {
+  if (!url) return undefined;
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" ? u.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
 export interface DocumentVM { id: string; title: string; date: string; rawDate: string; author: string; contentType: string; url?: string; }
 export function toDocument(d: fhir4.DocumentReference): DocumentVM {
   const att = d.content?.[0]?.attachment;
@@ -225,7 +235,7 @@ export function toDocument(d: fhir4.DocumentReference): DocumentVM {
     rawDate: d.date ?? "",
     author: d.author?.[0]?.display ?? "",
     contentType: att?.contentType === "application/pdf" ? "PDF" : att?.contentType?.split("/")[1]?.toUpperCase() ?? "",
-    url: att?.url,
+    url: safeLink(att?.url),
   };
 }
 export interface ImagingVM { id: string; name: string; date: string; conclusion: string; reporter: string; final: boolean; }
