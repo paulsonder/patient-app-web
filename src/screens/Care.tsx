@@ -22,7 +22,10 @@ function icsFor(title: string, start: string) {
   const dt = (d: Date) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
   const s = new Date(start);
   const e = new Date(s.getTime() + 30 * 60000);
-  const body = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:${dt(s)}\nDTEND:${dt(e)}\nSUMMARY:${title}\nEND:VEVENT\nEND:VCALENDAR`;
+  // Escape text as iCalendar requires, so a title can't add lines of its own.
+  const text = title.replace(/[\\;,]/g, (c) => `\\${c}`).replace(/\r?\n|\r/g, "\\n");
+  const body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//patient-app//EN", "BEGIN:VEVENT", `UID:${dt(s)}-${crypto.randomUUID()}`, `DTSTAMP:${dt(new Date())}`,
+    `DTSTART:${dt(s)}`, `DTEND:${dt(e)}`, `SUMMARY:${text}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   return `data:text/calendar;charset=utf-8,${encodeURIComponent(body)}`;
 }
 

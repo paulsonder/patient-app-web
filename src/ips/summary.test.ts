@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { demoFamily } from "../fhir/demoFamily";
 import type { DataSource } from "../fhir/source";
-import { buildSummary, decodeSummary, encodeSummary, toIpsBundle } from "./summary";
+import { buildSummary, decodePayload, decodeSummary, encodePayload, encodeSummary, toIpsBundle } from "./summary";
 
 const john = demoFamily[0]!;
 const source = {
@@ -42,5 +42,19 @@ describe("shared patient summary", () => {
     expect(codes).toEqual(expect.arrayContaining(["48765-2", "11450-4", "10160-0"]));
     const urls = new Set(b.entry!.map((e) => e.fullUrl));
     for (const s of comp.section!) for (const e of s.entry ?? []) expect(urls.has(e.reference)).toBe(true);
+  });
+});
+
+describe("shared link limits", () => {
+  it("refuses a link that expands to more than 1 MB", async () => {
+    const bomb = await encodePayload({ v: 1, x: "a".repeat(2_000_000) });
+    expect(bomb.length).toBeLessThan(20_000);
+    expect(await decodePayload(bomb)).toBeNull();
+  });
+  it("refuses a link that is too long", async () => {
+    expect(await decodePayload("A".repeat(20_001))).toBeNull();
+  });
+  it("still reads an ordinary payload", async () => {
+    expect(await decodePayload(await encodePayload({ v: 1, n: "x" }))).toEqual({ v: 1, n: "x" });
   });
 });

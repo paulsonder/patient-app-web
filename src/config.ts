@@ -1,4 +1,5 @@
 import { t } from "./i18n";
+import { SANDBOX_ISS } from "./sandbox";
 
 // Deployment configuration. Everything here can be set per deployment with
 // environment variables (see .env.example) — no code changes needed.
@@ -17,7 +18,7 @@ export type Provider =
 
 const env = import.meta.env;
 
-const DEFAULT_SCOPE = "openid fhirUser launch/patient patient/*.read offline_access";
+const DEFAULT_SCOPE = "openid fhirUser launch/patient patient/*.read";
 
 function smartProvider(
   id: string,
@@ -52,10 +53,7 @@ export const providers: Provider[] = [
     "smart-sandbox",
     "SMART Health IT sandbox",
     "Public test server · test patients",
-    env.VITE_SANDBOX_ISS ??
-      // Patient standalone launch, public client, patient picker.
-      // The /sim/<…>/ segment is the SMART launcher's base64url launch options.
-      "https://launch.smarthealthit.org/v/r4/sim/WzMsIiIsIiIsIkFVVE8iLDAsMCwwLCIiLCIiLCIiLCIiLCIiLCIiLCIiLDAsMSwiIl0/fhir",
+    env.VITE_SANDBOX_ISS ?? SANDBOX_ISS,
     env.VITE_SANDBOX_CLIENT_ID,
     env.VITE_SANDBOX_SCOPE,
   ),

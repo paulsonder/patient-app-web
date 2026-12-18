@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { demoResources } from "./demoData";
-import { initials, patientName, sameDrug, text, toAllergy, toAppointment, toCondition, toMedicationStatement, toResult } from "./mappers";
+import { initials, patientName, safeLink, toDocument, sameDrug, text, toAllergy, toAppointment, toCondition, toMedicationStatement, toResult } from "./mappers";
 
 const of = <T extends fhir4.FhirResource>(type: T["resourceType"]) => demoResources.filter((r) => r.resourceType === type) as T[];
 
@@ -65,5 +65,21 @@ describe("medication detail", () => {
   it("matches a medicine to its prescription by drug name", () => {
     expect(sameDrug("Metformin 500 mg", "Metformin 500 mg tablets")).toBe(true);
     expect(sameDrug("Ramipril 5 mg", "Metformin 500 mg tablets")).toBe(false);
+  });
+});
+
+describe("document links", () => {
+  it("opens only https addresses", () => {
+    expect(safeLink("https://example.org/doc.pdf")).toBe("https://example.org/doc.pdf");
+    expect(safeLink("javascript:alert(1)")).toBeUndefined();
+    expect(safeLink("JaVaScRiPt:alert(1)")).toBeUndefined();
+    expect(safeLink("data:text/html,<script>alert(1)</script>")).toBeUndefined();
+    expect(safeLink("http://example.org/doc.pdf")).toBeUndefined();
+    expect(safeLink("Binary/123")).toBeUndefined();
+    expect(safeLink(undefined)).toBeUndefined();
+  });
+  it("drops an unsafe attachment address from a document", () => {
+    const d = toDocument({ resourceType: "DocumentReference", status: "current", content: [{ attachment: { url: "javascript:alert(1)" } }] });
+    expect(d.url).toBeUndefined();
   });
 });

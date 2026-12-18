@@ -1,6 +1,8 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { SANDBOX_ISS } from "./src/sandbox";
 
 /** Fills the colours index.html needs before the app loads (browser bar, dark pre-paint) from src/theme/theme.json. */
 function themeInHtml(): Plugin {
@@ -15,9 +17,53 @@ function themeInHtml(): Plugin {
   };
 }
 
-export default defineConfig({
-  plugins: [react(), themeInHtml()],
+/** The origin of a configured server address, or nothing if it isn't a valid https address. */
+const originOf = (url?: string) => {
+  try {
+    const u = new URL(url ?? "");
+    return u.protocol === "https:" ? u.origin : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
+/**
+ * Content Security Policy for the built app, as a <meta> tag in index.html.
+ * The app may only load its own files, and may only talk to the FHIR servers it's
+ * configured for, plus any extra hosts in VITE_CSP_CONNECT (such as a separate
+ * sign-in server). Built here, not in vercel.json, because the servers differ per deployment.
+ */
+function contentSecurityPolicy(env: Record<string, string>): Plugin {
+  return {
+    name: "content-security-policy",
+    apply: "build",
+    enforce: "post",
+    transformIndexHtml(html) {
+      // Allow the one inline script (the dark-mode pre-paint) by its hash, and nothing else inline.
+      const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+        .map((m) => `'sha256-${createHash("sha256").update(m[1]).digest("base64")}'`);
+      const extra = (env.VITE_CSP_CONNECT ?? "").split(/\s+/).map(originOf);
+      const connect = new Set(["'self'", ...[env.VITE_SANDBOX_ISS ?? SANDBOX_ISS, env.VITE_PROVIDER_ISS, ...extra].map(originOf).filter(Boolean)]);
+      const policy = [
+        "default-src 'self'",
+        `script-src 'self' ${hashes.join(" ")}`,
+        "style-src 'self' 'unsafe-inline'", // MUI adds its styles at runtime
+        "img-src 'self' data: blob:",
+        "font-src 'self'",
+        `connect-src ${[...connect].join(" ")}`,
+        "object-src 'none'",
+        "base-uri 'none'",
+        "form-action 'self'",
+        "upgrade-insecure-requests",
+      ].join("; ");
+      return html.replace("<head>", `<head>\n    <meta http-equiv="Content-Security-Policy" content="${policy}" />`);
+    },
+  };
+}
+
+export default defineConfig(({ mode }) => ({
+  plugins: [react(), themeInHtml(), contentSecurityPolicy(loadEnv(mode, process.cwd(), "VITE_"))],
   build: {
     chunkSizeWarningLimit: 900,
   },
-});
+}));

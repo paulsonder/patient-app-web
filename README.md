@@ -42,7 +42,8 @@ Values are compiled into the browser bundle, so **never put secrets here**.
 | `VITE_PROVIDER_NAME` / `_DESCRIPTION` | Your provider's display name | – |
 | `VITE_PROVIDER_ISS` | Your provider's FHIR base URL | – |
 | `VITE_PROVIDER_CLIENT_ID` | Client ID registered with your identity server | `fhir-patient-app` |
-| `VITE_PROVIDER_SCOPE` | SMART scopes | `openid fhirUser launch/patient patient/*.read offline_access` |
+| `VITE_PROVIDER_SCOPE` | SMART scopes | `openid fhirUser launch/patient patient/*.read` |
+| `VITE_CSP_CONNECT` | Extra https hosts the app may call, space-separated, e.g. a sign-in server on a different host from the FHIR server | – |
 
 ## Deploy to Vercel
 
@@ -62,7 +63,8 @@ identity server supports it). The SMART Health IT sandbox accepts any redirect U
 
 The server needs:
 
-- FHIR R4 with SMART App Launch (standalone patient launch, public client with PKCE)
+- FHIR R4 with SMART App Launch (standalone patient launch, public client). PKCE with S256 is required: the app won't sign in to a server that doesn't support it
+- If the token endpoint is on a different host from the FHIR server, add that host to `VITE_CSP_CONNECT`
 - Patient-scoped read access, e.g. `patient/*.read`
 - CORS allowing your app's domain
 - Search by `patient` on the resources below
@@ -297,9 +299,19 @@ update both if you add a language or change a locale.
 
 - Read-only: the app never writes to the provider's system
 - Session data stays in the browser tab (`sessionStorage`) and is cleared on sign-out
+- No refresh token by default (the scope leaves out `offline_access`). When the access token expires, or the server answers 401, the app goes back to sign-in. Add `offline_access` to the scope only if you accept a long-lived token in browser storage
 - No analytics or third-party calls by default
 - Use synthetic data only on public demos
 - Results show the lab's typical range but no clinical interpretation
+
+### Security measures
+
+- **Content Security Policy.** The build adds a policy to `index.html`: the app runs only its own scripts, and may only call its own origin, the configured FHIR servers and any hosts in `VITE_CSP_CONNECT`. `vercel.json` adds `frame-ancestors 'none'`, HSTS and other headers
+- **Sign-in.** SMART standalone launch with PKCE required; servers come only from configuration, never from a link
+- **Server data is shown as text**, never as HTML. Document links open only if they're `https:` addresses
+- **Shared links** are refused if they're over 20,000 characters or expand to more than 1 MB, so a crafted link can't freeze the viewer's browser
+- **Calendar files** escape appointment text as iCalendar requires
+- **Dependencies.** `npm audit --omit=dev` reports what ships to users; run it before each release
 
 ## Terminology licences
 
