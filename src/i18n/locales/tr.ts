@@ -256,4 +256,6 @@ export const tr: Dict = {
   "Copy from {provider} · as of {date}": "Kaynak: {provider} · {date} itibarıyla",
   "Born {date}": "Doğum: {date}",
   "Turn up your screen brightness so the code scans easily.": "Kodun kolay taranması için ekran parlaklığını artırın.",
+  // Settings: terminology notices
+  "Terminology notices": "Terminoloji bildirimleri",
 };

@@ -256,4 +256,6 @@ export const fa: Dict = {
   "Copy from {provider} · as of {date}": "نسخه‌ای از {provider} · تا {date}",
   "Born {date}": "تولد {date}",
   "Turn up your screen brightness so the code scans easily.": "روشنایی صفحه را زیاد کنید تا کد راحت اسکن شود.",
+  // Settings: terminology notices
+  "Terminology notices": "اطلاعیه‌های اصطلاح‌نامه‌ها",
 };

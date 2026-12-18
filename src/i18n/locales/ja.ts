@@ -256,4 +256,6 @@ export const ja: Dict = {
   "Copy from {provider} · as of {date}": "{provider}の記録の写し · {date}時点",
   "Born {date}": "{date}生まれ",
   "Turn up your screen brightness so the code scans easily.": "コードを読み取りやすくするため、画面の明るさを上げてください。",
+  // Settings: terminology notices
+  "Terminology notices": "用語集に関する表示",
 };

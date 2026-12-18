@@ -256,4 +256,6 @@ export const ko: Dict = {
   "Copy from {provider} · as of {date}": "{provider} 기록의 사본 · {date} 기준",
   "Born {date}": "{date} 출생",
   "Turn up your screen brightness so the code scans easily.": "코드가 잘 스캔되도록 화면 밝기를 높이세요.",
+  // Settings: terminology notices
+  "Terminology notices": "용어 체계 고지",
 };
