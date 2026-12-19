@@ -78,7 +78,6 @@ The server needs:
 | Imaging | DiagnosticReport (radiology categories) |
 | Documents | DocumentReference |
 | My care | Appointment, MedicationRequest, ServiceRequest |
-| Payments | Invoice (not yet implemented) |
 
 The app reads the server's CapabilityStatement and shows a
 "not available from your provider" message for any resource the server doesn't support.
