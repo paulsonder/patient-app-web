@@ -1,5 +1,5 @@
 import { Box, BottomNavigation, BottomNavigationAction, Stack, Typography, useMediaQuery } from "@mui/material";
-import { Favorite } from "./icons";
+import { AppLogo } from "./AppLogo";
 import { useTheme } from "@mui/material/styles";
 import { Inbox as InboxIcon, MedicalHistory as MedicalHistoryIcon, MyCare as MyCareIcon, Wallet as WalletIcon } from "./icons";
 import { Link, Outlet, useLocation } from "react-router-dom";
@@ -33,7 +33,7 @@ export default function AppShell() {
           <Box component="nav" aria-label={t("Main")} sx={{ width: 256, flexShrink: 0, bgcolor: r.surfaceContainer, px: 1.5, pt: 3, position: "sticky", top: 0, height: "100vh", display: "flex", flexDirection: "column", gap: 0.5 }}>
             <Stack direction="row" alignItems="center" spacing={1.5} sx={{ px: 1, pb: 3 }}>
               <Box sx={{ width: 48, height: 48, borderRadius: 4, bgcolor: r.primaryContainer, color: r.onPrimaryContainer, display: "grid", placeItems: "center", flexShrink: 0 }} aria-hidden>
-                <Favorite />
+                <AppLogo />
               </Box>
               <Typography variant="h4" component="span" noWrap>{appName()}</Typography>
             </Stack>
@@ -48,7 +48,7 @@ export default function AppShell() {
         ) : (
           <Stack component="nav" aria-label={t("Main")} alignItems="center" spacing={1.5} sx={{ width: 96, flexShrink: 0, bgcolor: r.surfaceContainer, pt: 3, position: "sticky", top: 0, height: "100vh" }}>
             <Box sx={{ width: 48, height: 48, borderRadius: 4, bgcolor: r.primaryContainer, color: r.onPrimaryContainer, display: "grid", placeItems: "center", mb: 3 }} aria-hidden>
-              <Favorite />
+              <AppLogo />
             </Box>
             {destinations.map((d, i) => (
               <Stack key={d.to} component={Link} to={d.to} alignItems="center" spacing={0.5} aria-current={sel(i) ? "page" : undefined} sx={{ textDecoration: "none", color: sel(i) ? r.onSurface : r.onSurfaceVariant, pb: 1 }}>
