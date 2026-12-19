@@ -1,3 +1,4 @@
+import { execSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { defineConfig, loadEnv, type Plugin } from "vite";
@@ -61,7 +62,27 @@ function contentSecurityPolicy(env: Record<string, string>): Plugin {
   };
 }
 
+/**
+ * The version shown in Settings → About. It comes from package.json, so it changes when
+ * the version is bumped for a release. Production builds show just the version; preview
+ * and local builds add the commit, so you can tell which build you're looking at.
+ */
+function appVersion(): string {
+  const { version } = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
+  if (process.env.VERCEL_ENV === "production") return version;
+  let commit = process.env.VERCEL_GIT_COMMIT_SHA;
+  if (!commit) {
+    try {
+      commit = execSync("git rev-parse HEAD", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+    } catch {
+      commit = undefined;
+    }
+  }
+  return commit ? `${version} · ${commit.slice(0, 7)}` : version;
+}
+
 export default defineConfig(({ mode }) => ({
+  define: { __APP_VERSION__: JSON.stringify(appVersion()) },
   plugins: [react(), themeInHtml(), contentSecurityPolicy(loadEnv(mode, process.cwd(), "VITE_"))],
   build: {
     chunkSizeWarningLimit: 900,

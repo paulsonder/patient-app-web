@@ -48,6 +48,7 @@ export const NAMES: Record<string, string> = {
   ArrowBack: "arrow_back",
   Wallet: "wallet",
   LightMode: "light_mode",
+  License: "license",
 };
 
 const out = Object.entries(NAMES).map(([comp, sym]) => {
