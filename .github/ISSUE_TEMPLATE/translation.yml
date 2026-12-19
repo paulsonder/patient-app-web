@@ -1,0 +1,62 @@
+name: Translation
+description: Fix a translation, review a language, or ask for a new one
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping with translations. Health wording matters, so reviews by native speakers are especially welcome.
+        If you're comfortable editing files, you can also open a pull request directly. [CONTRIBUTING.md](https://github.com/paulsonder/patient-app-web/blob/main/CONTRIBUTING.md#translations) explains where each language lives.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What would you like to do?
+      options:
+        - Fix a wrong or unclear translation
+        - Review a whole language
+        - Add a new language
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - Arabic
+        - Bengali
+        - Chinese (Simplified)
+        - French
+        - German
+        - Hindi
+        - Indonesian
+        - Japanese
+        - Korean
+        - Persian
+        - Portuguese (Brazil)
+        - Russian
+        - Spanish
+        - Swahili
+        - Turkish
+        - Urdu
+        - Vietnamese
+        - English
+        - A new language (say which below)
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: |
+        For a fix: where it appears in the app, the current text, and your suggested text.
+        For a new language: which language and region, and roughly how many people would benefit.
+    validations:
+      required: true
+  - type: checkboxes
+    id: speaker
+    attributes:
+      label: About you
+      description: Optional, but it helps reviewers.
+      options:
+        - label: I'm a native speaker of this language
+        - label: I work in health care

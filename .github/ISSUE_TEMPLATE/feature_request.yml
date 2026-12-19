@@ -1,0 +1,36 @@
+name: Feature request
+description: Suggest something new or a change to how the app works
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion. The app is deliberately **read-only** and gives **no clinical advice or interpretation**, so ideas within those limits are the most likely to be taken up.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Who has the problem, and in what situation? For example, "Carers in rural clinics can't…"
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: fhir
+    attributes:
+      label: FHIR resources or standards involved
+      description: If you know them, for example Communication, Invoice, IPS or SMART Health Cards.
+  - type: input
+    id: context
+    attributes:
+      label: Where would this be used?
+      description: Country, type of health system or organisation, if you can share it.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything else?
+      description: Other ways you've considered, or examples from other apps.

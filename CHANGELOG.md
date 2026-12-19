@@ -9,6 +9,7 @@ system, an accessibility check and a clinical safety note.
 ## [Unreleased]
 
 - Settings → About shows the app version. Preview and local builds also show the commit
+- Contributing guide, code of conduct, security policy, and issue forms for bugs, features and translations
 
 ## [0.1.0] – 2026-12-19
 

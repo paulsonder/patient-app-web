@@ -1,0 +1,61 @@
+name: Bug report
+description: Something in the app doesn't work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug.
+
+        **Never include real patient data** in this issue: no names, dates of birth, record numbers or screenshots of real records. Reproduce the problem with the demo provider or the SMART sandbox if you can.
+
+        **Security problem?** Don't report it here. Follow the [security policy](https://github.com/paulsonder/patient-app-web/security/policy) instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect to see instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Sign in with Demo District Hospital
+        2. Go to Medical history → Lab results
+        3. …
+    validations:
+      required: true
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Which FHIR server?
+      options:
+        - Demo District Hospital (built-in demo)
+        - SMART Health IT sandbox
+        - Ozone HIS / OpenMRS
+        - Another FHIR server
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Shown in Settings → About → Version.
+      placeholder: "0.1.0"
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: "Android 14, Chrome 131"
+  - type: input
+    id: language
+    attributes:
+      label: App language
+      placeholder: "English"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots of the demo or sandbox, console errors, or the shape of the FHIR data involved (without patient details).
