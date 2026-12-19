@@ -226,7 +226,7 @@ export const id: Dict = {
   "Language": "Bahasa",
   "About": "Tentang",
   "Open-source licence": "Lisensi sumber terbuka",
-  "MPL 2.0 · version {v}": "MPL 2.0 · versi {v}",
+  "Version": "Versi",
   "Sign out": "Keluar",
   // Vaccination history sharing
   "Share vaccination history": "Bagikan riwayat imunisasi",

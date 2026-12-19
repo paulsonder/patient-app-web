@@ -226,7 +226,7 @@ export const de: Dict = {
   "Language": "Sprache",
   "About": "Über",
   "Open-source licence": "Open-Source-Lizenz",
-  "MPL 2.0 · version {v}": "MPL 2.0 · Version {v}",
+  "Version": "Version",
   "Sign out": "Abmelden",
   // Vaccination history sharing
   "Share vaccination history": "Impfhistorie teilen",

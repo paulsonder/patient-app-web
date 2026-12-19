@@ -242,7 +242,7 @@ const fr: Dict = {
   Language: "Langue",
   About: "À propos",
   "Open-source licence": "Licence open source",
-  "MPL 2.0 · version {v}": "MPL 2.0 · version {v}",
+  "Version": "Version",
   "Sign out": "Se déconnecter",
   // Vaccination history sharing
   "Share vaccination history": "Partager l’historique vaccinal",
@@ -501,7 +501,7 @@ const es: Dict = {
   Language: "Idioma",
   About: "Acerca de",
   "Open-source licence": "Licencia de código abierto",
-  "MPL 2.0 · version {v}": "MPL 2.0 · versión {v}",
+  "Version": "Versión",
   "Sign out": "Cerrar sesión",
   // Vaccination history sharing
   "Share vaccination history": "Compartir historial de vacunas",
@@ -760,7 +760,7 @@ const pt: Dict = {
   Language: "Idioma",
   About: "Sobre",
   "Open-source licence": "Licença de código aberto",
-  "MPL 2.0 · version {v}": "MPL 2.0 · versão {v}",
+  "Version": "Versão",
   "Sign out": "Sair",
   // Vaccination history sharing
   "Share vaccination history": "Compartilhar histórico de vacinas",
@@ -1019,7 +1019,7 @@ const zh: Dict = {
   Language: "语言",
   About: "关于",
   "Open-source licence": "开源许可证",
-  "MPL 2.0 · version {v}": "MPL 2.0 · 版本 {v}",
+  "Version": "版本",
   "Sign out": "退出登录",
   // Vaccination history sharing
   "Share vaccination history": "分享疫苗接种记录",
@@ -1282,7 +1282,7 @@ const ru: Dict = {
   Language: "Язык",
   About: "О приложении",
   "Open-source licence": "Лицензия open source",
-  "MPL 2.0 · version {v}": "MPL 2.0 · версия {v}",
+  "Version": "Версия",
   "Sign out": "Выйти",
   // Vaccination history sharing
   "Share vaccination history": "Поделиться историей прививок",
@@ -1543,7 +1543,7 @@ const hi: Dict = {
   Language: "भाषा",
   About: "जानकारी",
   "Open-source licence": "ओपन-सोर्स लाइसेंस",
-  "MPL 2.0 · version {v}": "MPL 2.0 · संस्करण {v}",
+  "Version": "संस्करण",
   "Sign out": "साइन आउट",
   // Vaccination history sharing
   "Share vaccination history": "टीकाकरण इतिहास शेयर करें",
@@ -1814,7 +1814,7 @@ const ar: Dict = {
   "Language": "اللغة",
   "About": "حول التطبيق",
   "Open-source licence": "ترخيص مفتوح المصدر",
-  "MPL 2.0 · version {v}": "MPL 2.0 · الإصدار {v}",
+  "Version": "الإصدار",
   "Sign out": "تسجيل الخروج",
   // Vaccination history sharing
   "Share vaccination history": "مشاركة سجل التطعيمات",
@@ -2077,7 +2077,7 @@ const ur: Dict = {
   "Language": "زبان",
   "About": "ایپ کے بارے میں",
   "Open-source licence": "اوپن سورس لائسنس",
-  "MPL 2.0 · version {v}": "MPL 2.0 · ورژن {v}",
+  "Version": "ورژن",
   "Sign out": "سائن آؤٹ",
   // Vaccination history sharing
   "Share vaccination history": "ویکسینیشن کی تاریخ شیئر کریں",
@@ -2336,7 +2336,7 @@ const vi: Dict = {
   "Language": "Ngôn ngữ",
   "About": "Giới thiệu",
   "Open-source licence": "Giấy phép mã nguồn mở",
-  "MPL 2.0 · version {v}": "MPL 2.0 · phiên bản {v}",
+  "Version": "Phiên bản",
   "Sign out": "Đăng xuất",
   // Vaccination history sharing
   "Share vaccination history": "Chia sẻ lịch sử tiêm chủng",

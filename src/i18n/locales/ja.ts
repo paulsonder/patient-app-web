@@ -226,7 +226,7 @@ export const ja: Dict = {
   "Language": "言語",
   "About": "このアプリについて",
   "Open-source licence": "オープンソースライセンス",
-  "MPL 2.0 · version {v}": "MPL 2.0 · バージョン {v}",
+  "Version": "バージョン",
   "Sign out": "サインアウト",
   // Vaccination history sharing
   "Share vaccination history": "予防接種歴を共有",

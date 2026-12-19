@@ -226,7 +226,7 @@ export const tr: Dict = {
   "Language": "Dil",
   "About": "Hakkında",
   "Open-source licence": "Açık kaynak lisansı",
-  "MPL 2.0 · version {v}": "MPL 2.0 · sürüm {v}",
+  "Version": "Sürüm",
   "Sign out": "Çıkış yap",
   // Vaccination history sharing
   "Share vaccination history": "Aşı geçmişini paylaş",

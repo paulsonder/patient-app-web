@@ -226,7 +226,7 @@ export const fa: Dict = {
   "Language": "زبان",
   "About": "درباره",
   "Open-source licence": "مجوز متن‌باز",
-  "MPL 2.0 · version {v}": "MPL 2.0 · نسخه {v}",
+  "Version": "نسخه",
   "Sign out": "خروج",
   // Vaccination history sharing
   "Share vaccination history": "اشتراک سابقه واکسیناسیون",

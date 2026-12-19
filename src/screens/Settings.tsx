@@ -1,6 +1,6 @@
 import { Avatar, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Link, List, ListItemButton, Stack, Typography, useMediaQuery } from "@mui/material";
 import { useState } from "react";
-import { Close, Contrast, Description, Group, Info, Language, LocalHospital, Logout } from "../components/icons";
+import { Close, Contrast, Description, Group, Info, Language, License, LocalHospital, Logout } from "../components/icons";
 import { terminologyNotices } from "../terminologyNotices";
 import { useTheme } from "@mui/material/styles";
 import { useNavigate } from "react-router-dom";
@@ -48,7 +48,8 @@ export default function Settings() {
         <LanguageMenu trigger={(open, current) => <Row icon={<Language />} title={t("Language")} subtitle={current} onClick={(e) => open(e.currentTarget)} />} />
       </List>
       <SectionLabel>{t("About")}</SectionLabel>
-      <Row icon={<Info />} title={t("Open-source licence")} subtitle={t("MPL 2.0 · version {v}", { v: "0.1.0" })} />
+      <Row icon={<Info />} title={t("Version")} subtitle={<span dir="ltr">{__APP_VERSION__}</span>} />
+      <Row icon={<License />} title={t("Open-source licence")} subtitle="Mozilla Public License 2.0" />
       <List disablePadding>
         <Row icon={<Description />} title={t("Terminology notices")} subtitle={terminologyNotices.map((n) => n.name).join(", ")} onClick={() => setNotices(true)} />
       </List>
