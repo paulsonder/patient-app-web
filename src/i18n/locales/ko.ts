@@ -226,7 +226,7 @@ export const ko: Dict = {
   "Language": "언어",
   "About": "정보",
   "Open-source licence": "오픈소스 라이선스",
-  "MPL 2.0 · version {v}": "MPL 2.0 · 버전 {v}",
+  "Version": "버전",
   "Sign out": "로그아웃",
   // Vaccination history sharing
   "Share vaccination history": "예방접종 기록 공유",

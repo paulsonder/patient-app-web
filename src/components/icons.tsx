@@ -53,3 +53,4 @@ export const CheckCircle = make("CheckCircle");
 export const ArrowBack = make("ArrowBack");
 export const Wallet = make("Wallet");
 export const LightMode = make("LightMode");
+export const License = make("License");
