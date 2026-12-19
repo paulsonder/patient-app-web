@@ -135,8 +135,9 @@ fhir/demo/            exported FHIR transaction Bundles
   theme/theme.json    all colours (W3C Design Tokens): light, dark and avatar colours
   theme/contrast-rules.json  accessibility rules every theme must pass
   theme/tokens.ts     reads theme.json; type scale
-  components/         app shell, shared UI, trend chart
+  components/         app shell, shared UI, trend chart; AppLogo.tsx is the logo mark
   screens/            one file per area
+brand/app-icon.svg    the logo mark (source); public/favicon.svg is the browser icon
 ```
 
 ## Design
