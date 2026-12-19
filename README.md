@@ -345,6 +345,13 @@ subsumption, value sets built from them) needs a full SNOMED CT licence. This ap
   (not the International Edition) aren't in the GPS. Before deploying in a country, check with its
   national release centre or SNOMED International.
 
+## Contributing
+
+Bug reports, translation reviews, testing with real FHIR servers and code are all welcome.
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how to help, and everyone taking part follows the
+[Code of Conduct](CODE_OF_CONDUCT.md). Please report security problems privately, as described in
+[SECURITY.md](SECURITY.md), not in a public issue.
+
 ## Licence
 
 [Mozilla Public License 2.0](LICENSE) (MPL 2.0). You can use the app in open or closed products; changes to its own files must be shared under the same licence.
