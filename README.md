@@ -357,6 +357,13 @@ To release:
 2. Bump the version with `npm version minor --no-git-tag-version` (or `patch` for fixes only), in the same pull request.
 3. After merging, publish a GitHub release with a `v` tag, such as `v0.2.0`, using the changelog notes.
 
+## Contributing
+
+Bug reports, translation reviews, testing with real FHIR servers and code are all welcome.
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how to help, and everyone taking part follows the
+[Code of Conduct](CODE_OF_CONDUCT.md). Please report security problems privately, as described in
+[SECURITY.md](SECURITY.md), not in a public issue.
+
 ## Licence
 
 [Mozilla Public License 2.0](LICENSE) (MPL 2.0). You can use the app in open or closed products; changes to its own files must be shared under the same licence.
