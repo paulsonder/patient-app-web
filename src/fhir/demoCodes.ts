@@ -1,6 +1,7 @@
 // Standard codes for the demo data, so it behaves like data from a real
 // FHIR server. Every code here was checked against a published source.
-//   SNOMED CT  http://snomed.info/sct          conditions, allergy substances
+//   SNOMED CT  http://snomed.info/sct          conditions, allergy substances (all active in the
+//                                              International Edition, so in the free Global Patient Set)
 //   ATC        http://www.whocc.no/atc         medicines (WHO, international)
 //   CVX        http://hl7.org/fhir/sid/cvx     vaccines
 //   LOINC      http://loinc.org                document and imaging types

@@ -14,8 +14,8 @@ export const terminologyNotices: TerminologyNotice[] = [
   {
     name: "SNOMED CT",
     use: "Conditions and allergy substances",
-    notice: "SNOMED CT® is a registered trademark of SNOMED International. The demo data uses a small number of SNOMED CT concept identifiers. Use of SNOMED CT in a deployment is subject to SNOMED International's licence terms: it is free in Member countries and low-income countries, and may need a fee elsewhere. SNOMED International's free IPS Terminology covers patient summary content.",
-    link: "https://www.snomed.org/get-snomed",
+    notice: "SNOMED CT® is a registered trademark of SNOMED International. This app uses SNOMED CT concept identifiers and terms from the SNOMED International Global Patient Set (GPS), © SNOMED International, available free under a Creative Commons licence. The app only stores and displays codes and terms, which the GPS allows without a SNOMED CT licence. Uses that depend on SNOMED CT's hierarchies or logic need a licence from SNOMED International.",
+    link: "https://gps.snomed.org",
   },
   {
     name: "WHO ATC",

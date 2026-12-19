@@ -324,18 +324,26 @@ them. None is "open source" in the software sense; each has its own terms. The n
 | Code system | Used for | Terms |
 | --- | --- | --- |
 | LOINC | Lab tests, document and imaging types | Free worldwide; include the LOINC notice |
-| SNOMED CT | Conditions, allergy substances | Free in SNOMED International Member countries and low-income countries; a fee may apply elsewhere. The free IPS Terminology covers patient summary content |
+| SNOMED CT | Conditions, allergy substances | Showing codes and their names is free everywhere under the Global Patient Set (GPS). Hierarchies and reasoning need a SNOMED CT licence, which the app doesn't use |
 | WHO ATC | Medicine classes | Free to use as reference codes with attribution; no commercial copying or changes to the index |
 | CVX | Vaccines | Public domain (US CDC) |
 | UCUM | Units | Free under the UCUM licence; include the UCUM notice |
 
-For a deployment, the provider's data and its SNOMED CT licence are the provider's or country's
-responsibility; the app only displays what the server sends. Before deploying in a country, check
-SNOMED CT with its national release centre or SNOMED International.
+**SNOMED CT and the Global Patient Set.** SNOMED International's [Global Patient Set](https://gps.snomed.org)
+(GPS) is a free set, under a Creative Commons licence, of every active concept in the SNOMED CT
+International Edition: its code, fully specified name and preferred term. It replaces the older,
+smaller IPS Terminology. With the GPS, anyone in any country may receive, store, exchange and display
+SNOMED CT codes and their names. Anything that uses SNOMED CT's hierarchies (parent and child concepts,
+subsumption, value sets built from them) needs a full SNOMED CT licence. This app does none of that.
 
-**Still to check by hand:** whether the 12 SNOMED CT codes in the demo data (`src/fhir/demoCodes.ts`,
-conditions and allergy substances) are all in the SNOMED CT IPS Terminology, so the demo needs no
-SNOMED licence anywhere. The SNOMED browser and FHIR terminology servers don't allow automated checks.
+- **Demo data:** all 12 SNOMED CT codes in `src/fhir/demoCodes.ts` (6 conditions, 6 allergy substances)
+  were checked on 19 December 2026 and are active concepts in the International Edition's core module,
+  so they're all in the GPS. The demo needs no SNOMED CT licence anywhere.
+- **Deployments:** the app only displays the codes the provider's server sends, which the GPS covers.
+  The provider's own systems may still need a SNOMED CT licence for what they do with the full
+  terminology; that's the provider's or country's responsibility. Codes from a national extension
+  (not the International Edition) aren't in the GPS. Before deploying in a country, check with its
+  national release centre or SNOMED International.
 
 ## Licence
 
