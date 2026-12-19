@@ -226,7 +226,7 @@ export const bn: Dict = {
   "Language": "ভাষা",
   "About": "সম্পর্কে",
   "Open-source licence": "ওপেন-সোর্স লাইসেন্স",
-  "MPL 2.0 · version {v}": "MPL 2.0 · সংস্করণ {v}",
+  "Version": "সংস্করণ",
   "Sign out": "সাইন আউট",
   // Vaccination history sharing
   "Share vaccination history": "টিকার ইতিহাস শেয়ার করুন",

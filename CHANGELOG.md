@@ -6,6 +6,11 @@ can be tried, but screens, settings and data formats may still change between re
 Version 1.0 will follow translation reviews by native speakers, a pilot with a real health
 system, an accessibility check and a clinical safety note.
 
+## [Unreleased]
+
+- Settings → About shows the app version. Preview and local builds also show the commit
+- Contributing guide, code of conduct, security policy, and issue forms for bugs, features and translations
+
 ## [0.1.0] – 2026-12-19
 
 First public preview.

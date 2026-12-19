@@ -226,7 +226,7 @@ export const sw: Dict = {
   "Language": "Lugha",
   "About": "Kuhusu",
   "Open-source licence": "Leseni ya chanzo huria",
-  "MPL 2.0 · version {v}": "MPL 2.0 · toleo {v}",
+  "Version": "Toleo",
   "Sign out": "Ondoka",
   // Vaccination history sharing
   "Share vaccination history": "Shiriki historia ya chanjo",

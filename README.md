@@ -345,6 +345,18 @@ subsumption, value sets built from them) needs a full SNOMED CT licence. This ap
   (not the International Edition) aren't in the GPS. Before deploying in a country, check with its
   national release centre or SNOMED International.
 
+## Versions and releases
+
+The version lives in one place: `version` in `package.json`. The app shows it under
+**Settings → About → Version**. Production builds show just the number (`0.1.0`); preview and local
+builds add the commit (`0.1.0 · 8db441e`), so you can tell which build you're testing.
+
+To release:
+
+1. Move the **Unreleased** notes in [`CHANGELOG.md`](CHANGELOG.md) under a new version heading.
+2. Bump the version with `npm version minor --no-git-tag-version` (or `patch` for fixes only), in the same pull request.
+3. After merging, publish a GitHub release with a `v` tag, such as `v0.2.0`, using the changelog notes.
+
 ## Contributing
 
 Bug reports, translation reviews, testing with real FHIR servers and code are all welcome.
