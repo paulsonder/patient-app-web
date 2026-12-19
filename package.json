@@ -41,13 +41,13 @@
     "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
     "@types/stylis": "^4.2.7",
-    "@vitejs/plugin-react": "^4.7.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
-    "vite": "^5.4.21",
-    "vitest": "^2.1.9"
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=20"
+    "node": "^20.19.0 || >=22.12.0"
   }
 }

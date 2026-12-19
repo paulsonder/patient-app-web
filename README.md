@@ -13,6 +13,8 @@ and records. The app knows nothing about the system behind the server; Ozone HIS
 
 ## Quick start
 
+Needs Node 20.19 or later, or Node 22.12 or later.
+
 ```bash
 npm install
 cp .env.example .env.local   # optional
