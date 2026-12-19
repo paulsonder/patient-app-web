@@ -8,6 +8,7 @@ system, an accessibility check and a clinical safety note.
 
 ## [Unreleased]
 
+- New app icon, replacing the heart, in the app and the browser tab. It uses the same theme colour as before, in light and dark mode
 - Settings → About shows the app version. Preview and local builds also show the commit
 - Contributing guide, code of conduct, security policy, and issue forms for bugs, features and translations
 

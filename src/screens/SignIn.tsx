@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ChevronRight, Favorite, Language, LocalHospital, Search } from "../components/icons";
+import { AppLogo } from "../components/AppLogo";
+import { ChevronRight, Language, LocalHospital, Search } from "../components/icons";
 import { Alert, Box, Button, List, ListItemButton, Paper, Stack, TextField, InputAdornment, Typography } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import { useNavigate } from "react-router-dom";
@@ -42,8 +43,8 @@ export default function SignIn() {
       <Box sx={{ position: "absolute", top: { xs: 16, md: 24 }, right: 16 }}>
         <LanguageMenu trigger={(open, current) => <Button startIcon={<Language />} onClick={(e) => open(e.currentTarget)} aria-label={`${t("Language")}: ${current}`} sx={{ minHeight: 48, px: 2 }}>{current}</Button>} />
       </Box>
-      <Box sx={{ width: 64, height: 64, borderRadius: 5, bgcolor: r.primaryContainer, color: r.onPrimaryContainer, display: "grid", placeItems: "center", "& svg": { fontSize: 32 } }} aria-hidden>
-        <Favorite />
+      <Box sx={{ width: 64, height: 64, borderRadius: 5, bgcolor: r.primaryContainer, color: r.onPrimaryContainer, display: "grid", placeItems: "center" }} aria-hidden>
+        <AppLogo width={30} />
       </Box>
       <Stack spacing={1}>
         <Typography variant="h1">{appName()}</Typography>
